@@ -1,0 +1,5 @@
+# Large CAD exchange files tracked with Git LFS (GitHub rejects blobs >100 MB)
+*.step filter=lfs diff=lfs merge=lfs -text
+*.STEP filter=lfs diff=lfs merge=lfs -text
+*.stp filter=lfs diff=lfs merge=lfs -text
+*.STP filter=lfs diff=lfs merge=lfs -text
