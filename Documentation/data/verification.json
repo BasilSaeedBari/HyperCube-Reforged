@@ -1,0 +1,60 @@
+{
+  "z_carriage_drop_in": {
+    "rod_offset_delta_mm": 0.0,
+    "mount_pitch_delta_mm": 0.0,
+    "flange_thickness_delta_mm": 0.0,
+    "axial_length_orig_mm": 63.0,
+    "axial_length_redesign_mm": 45.0,
+    "axial_delta_mm": -18.0,
+    "mount_hole_dia_orig_mm": 5.3,
+    "mount_hole_dia_redesign_mm": 5.4,
+    "status": "PASS (exact interface match; verify axial stiffness & rod fit)"
+  },
+  "xy_belt_plane_alignment": {
+    "xy_idler_slot_lower_z_local_mm": [
+      5.0,
+      14.0
+    ],
+    "xy_idler_slot_upper_z_local_mm": [
+      19.0,
+      28.0
+    ],
+    "xy_idler_plane_gap_mm": 14.0,
+    "xy_joiner_idler_gap_mm": 13.0,
+    "delta_mm": 1.0,
+    "status": "WARN (1.00 mm difference between XY_Idler 14.00 mm and XY_Joiner 13.00 mm \u2014 verify washer/spacer stack)"
+  },
+  "screw_totals_active": {
+    "M5x10": 37,
+    "M3x10": 22,
+    "M3x40": 2,
+    "M3x16": 25,
+    "M3x20": 4,
+    "M3x12": 12,
+    "M3x25": 4,
+    "M3x30": 5,
+    "M4x20": 1
+  },
+  "nut_totals_active": {
+    "M5 T-nut": 37,
+    "M3 Nyloc": 6,
+    "M3 hex nut": 48,
+    "M3 wing/thumb nut": 4,
+    "M4 hex nut": 1
+  },
+  "non_watertight_stls": [
+    "Original/Bowden_Motor_v1.1.stl"
+  ],
+  "reference_travel_check": {
+    "x_inner_mm": 300.0,
+    "y_inner_mm": 303.0,
+    "z_inner_mm": 310.0,
+    "x_carriage_width_mm": 63.5,
+    "x_joiner_clearance_each_side_mm": 26.5,
+    "est_max_x_travel_mm": 217.0,
+    "firmware_x_bed_mm": 200,
+    "firmware_y_bed_mm": 195,
+    "firmware_z_max_mm": 155,
+    "status": "EST ONLY \u2014 requires physical frame cut lengths & rod lengths"
+  }
+}

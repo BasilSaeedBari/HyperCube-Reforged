@@ -1,0 +1,92 @@
+Category,ID,Item,Spec / Source File,Qty,Status,Source Tag,Notes
+Printed Part,XY-001,Left XY motor mount,Original/XY_Motor_left.stl,1,active,STL,Installed in olive green on user's printer. Motor has an un-modeled cylindrical rear cap/damper.
+Printed Part,XY-002,Right XY motor mount,Original/XY_Motor_right.stl,1,active,STL,Installed in olive green on user's printer.
+Printed Part,XY-003,XY idler mount,Original/XY_Idler.stl,2,active,STL,"Installed in olive green on both rear corners. Slot heights: lower Z=[5.00,14.00] (9 mm), upper Z=[19.00,28.00] (9 mm)."
+Printed Part,XY-004,XY joiner,Original/XY_Joiner_v1.1.stl,2,active,STL,"Installed in white on user's printer. Measures X-rod bore 10.30 mm (10 mm rod intent), X-rod vertical spacing 51.50 mm, Y LM8UU seat 15.45 mm."
+Printed Part,XY-005,XY Y-bearing clamp,Original/XY_Clamp_v1.1.stl,2,active,STL,Installed in olive green on user's printer.
+Printed Part,XY-006,Y shaft clamp (standard),Original/Y_Shaft_Clamp.stl,3,active,STL,Installed in white. Bore 8.20 mm (intent: 8 mm smooth rod). M5 mount holes 5.20 mm at 22.50 mm pitch.
+Printed Part,XY-007,Y shaft clamp (left motor side),Original/Y_Shaft_Clamp_Left_Motor.stl,1,active,STL,Asymmetric M5 pitch: 29.75 mm (-11.25 to +18.50) to clear XY_Motor_left. Bore 8.20 mm.
+Printed Part,XY-008,Y endstop mount,Original/Y_EndStop.stl,1,active,STL,Installed in white on user's printer (appears mounted near rear/left Y rod in 9.29.15 PM and 9.29.20 PM).
+Printed Part,XY-009,X carriage,Original/X_Carriage_v1.2.stl,1,active,STL,"Installed in olive green. Two X-rod bearing seats at Y=+/-25.75 (51.50 mm pitch), dia 15.50 mm."
+Printed Part,XY-010,X carriage belt clamp,Original/X_Carriage_beltclamp.stl,1,active,STL,Verify qty (1 vs 2) — Original X_carriage.jpg shows 1 clamp bar with 3 M3 screws and zip-tied belt loops.
+Printed Part,XY-011,Dual bushing holder (X carriage),Original/Dual_bushing_holder.stl,2,active,STL,Not directly visible in MyOwn photos; verify whether installed printer uses bushings or LM8UU on 8 mm X rods.
+Printed Part,Z-001,Z carriage (original — currently installed),Original/Z_Carriage_v1.1.stl,2,installed_legacy,STL,Currently installed in olive green with zip-ties holding LM12LUU bearings. Superseded by Z-003 redesign.
+Printed Part,Z-002,Z carriage clamp (original — currently installed),Original/Z_Carriage_clamp_v1.1.stl,4,installed_legacy,STL,"21.00 mm inner cradle dia, 26.00 mm hole pitch. Replaced by monolithic Z-003."
+Printed Part,Z-003,Z carriage with printed compliant bushing (REDESIGN),HyperCube_Z_Carriage_Printed_Bushing.stl,2,redesign_target,STL/CAD,CAD source: HyperCube_Z_Carriage_Printed_Bushing.sc / .step (outranks STL). Exact copy of stl/L45/HyperCube_Z_Carriage_12mm_L45_bore_12.45mm.stl.
+Printed Part,Z-004,Z motor mount,Original/Z_Motor_v1.1.stl,1,active,STL,Not clearly visible in MyOwn photos; verify mounting orientation on user's bottom rear rail.
+Printed Part,Z-005,Z leadscrew nut mount,Original/Z_nut_mount_v1.1.stl,1,active,STL,"Exact match to CAD/LeadScrew Nut 8mm x 2mmPitch.STEP (22.00 mm flange OD, 10.20 mm barrel OD)."
+Printed Part,Z-006,Z shaft clamp,Original/Z_Shaft_Clamp_v1.2.stl,4,active,STL,Top clamps installed in olive green. Bore 12.30 mm (intent: 12 mm smooth rod).
+Printed Part,Z-007,Z endstop mount,Original/Z_EndStop_v1.2.stl,1,active,STL,Not clearly visible in MyOwn photos; verify whether user uses mechanical Z-min switch.
+Printed Part,Z-008,Z endstop adjust block,Original/Z_EndStop_Adjust_v1.1.stl,1,active,STL,MyOwn 9.29.16 PM (2) shows a simpler white block on the rod above Z-001 — verify if this matches Z-008 or is a custom spacer.
+Printed Part,BED-001,Bed support bracket,Original/Bed_Support_v1.1.stl,4,active,STL,Not visible in MyOwn photos; verify exact count and bed rail spacing.
+Printed Part,HE-001,E3D hotend mount,Original/E3D_mount_v1.1.stl,1,active,STL,"Installed in white on user's printer. Groove mount collars 16.20 mm, neck 12.20 mm (E3D V6 standard)."
+Printed Part,HE-002,E3D groove clamp,Original/E3D_clamp.stl,1,active,STL,"Installed in white on user's printer. Groove collars 16.20 mm, neck 12.20 mm."
+Printed Part,HE-003,E3D inductive sensor mount,Original/E3D_sensor_mount_v1.2.stl,1,optional_not_installed,STL,"OPTIONAL/REFERENCE: NOT installed in MyOwn 9.29.24 PM. Configuration.h sets NOZZLE_TO_PROBE_OFFSET {25, 8, 0}."
+Printed Part,HE-004,Part-cooling fan duct,Original/Fan_Duct_v1.2.stl,1,optional_not_installed,STL,OPTIONAL/REFERENCE: NOT installed in MyOwn 9.29.24 PM.
+Printed Part,HE-005,Bowden extruder motor mount,Original/Bowden_Motor_v1.1.stl,1,reference_verify,STL,NON-WATERTIGHT STL (wt=False). MyOwn 9.29.15 PM (1) shows a PINK extruder mount — verify whether identical to HE-005 or redesigned.
+Printed Part,HE-006,Bowden extruder idler,Original/Bowden_Idler.stl,1,reference_verify,STL,REFERENCE — verify vs user's pink extruder.
+Printed Part,HE-007,Bowden extruder tension knob,Original/Bowden_Knob.stl,1,reference_verify,STL,REFERENCE — verify vs user's pink extruder. 6.50 mm nut trap.
+Printed Part,HE-008,Spool axle clamp,Original/Spool_Axle_Clamp.stl,1,reference_verify,STL,Not visible in MyOwn photos. 8.20 mm axle bore (M8 threaded rod).
+Frame,FRM-X,T-Slot 2020 (Slot/Type 6) — X rails,340 mm aluminum extrusion,4,active,DIM,User-supplied BOM (X200xY200xZ155)
+Frame,FRM-Y,T-Slot 2020 (Slot/Type 6) — Y rails,303 mm aluminum extrusion,4,active,DIM,User-supplied BOM
+Frame,FRM-001..004,T-Slot 2020 (Slot/Type 6) — Z vertical columns,350 mm aluminum extrusion,4,active,DIM,User-supplied BOM
+Frame,FRM-BED-SIDE,T-Slot 2020 (Slot/Type 6) — Bed rails,285 mm aluminum extrusion,2,active,DIM,User-supplied BOM
+Frame,FRM-BED-CROSS,T-Slot 2020 (Slot/Type 6) — Bed cross-member,135 mm aluminum extrusion,1,active,DIM,User-supplied BOM
+Frame,FRM-BRK-OUT,3-way 2020 corner brackets (white printed),Documentation/cad/sources/3-way-2020.stl (55x55x55 mm; 5 mm wrap),8,active,STL,Replaces BOM 30x Al corner brackets on as-built printer
+Frame Fixings,HW-BOM-M5x8,M5 x 8 mm button head screw,BOM purchase pack qty,60,bom_pack,DIM,Frame corner brackets & T-slot fixings
+Frame Fixings,HW-BOM-M5x10,M5 x 10 mm button head screw,BOM purchase pack qty (37 active printed-part mounts),60,bom_pack,DIM,User-supplied BOM
+Frame Fixings,HW-BOM-M5-TNUT,M5 T-Slot hammer nuts,2 x 100pcs packs,200,bom_pack,DIM,User-supplied BOM (37 active printed-part mounts)
+Motion,HW-YROD,Y smooth rods,8 mm x 300 mm hardened steel (STL bore 8.20 mm),2,active,DIM/STL,User-supplied BOM
+Motion,HW-ZROD,Z smooth rods,12 mm x 400 mm hardened steel (STL bore 12.30 / CAD 12.00 mm),2,active,DIM/CAD,User-supplied BOM — protrudes ~50 mm above 350 mm frame (matches MyOwn 9.29.16 PM (1))
+Motion,HW-XROD,X smooth rods,"8 mm OD (user confirmed, same as Y), L=UNKNOWN",2,active,DIM,Note: Original XY_Joiner_v1.1 bore is 10.30 mm — confirm sleeve/adapter or LM8UU on X carriage
+Motion,HW-BUSH-X,X-axis self-lubricating bushing,10x12x20 mm copper alloy (or Igus JSM-1012-10 for CF),10,bom_pack,DIM,1x 10pcs pack; fits XY-011 12.30 mm bore (4 installed)
+Motion,HW-LM12LUU,LM12LUU linear bearing (Z axis),12x21x57 mm long type,2,installed_legacy,DIM/STL,Installed on current build (9.29.17 PM (1)); replaced by Z-003
+Motion,HW-LM8LUU,LM8LUU linear bearing (Y axis),8x15x45 mm long type (parametric solid in STEP),2,active,DIM,Confirmed by user (protrudes 2.5 mm each end of 40 mm XY-004 cradle)
+Motion,HW-LS,T8 Z lead screw + brass flanged nut,"8 mm OD, 2 mm pitch, 4 starts (8 mm/rev lead = T8x8), L=UNKNOWN",1,active,DIM,Confirmed by user; matches Configuration.h 400 steps/mm & CAD filename 2mmPitch
+Motion,HW-COUP,Aluminium flexible shaft coupler,"5x8 mm, OD19 x L25 mm (CAD/Acople Flexible.sc)",1,active,DIM/CAD,Connects Z NEMA 17 shaft to leadscrew
+Motion,HW-F623ZZ,F623ZZ flanged bearing,3x10x4 mm flanged (2 x 10pcs packs = 20 pcs),20,bom_pack,DIM,Matches XY_idler_left.jpg; CONFLICT: CAD/4481N77 is unflanged 623ZZ
+Motion,HW-BELT,2GT / GT2 timing belt,"6 mm wide open-ended, 5 m roll (upper GREEN + lower BLACK in MyOwn)",1,active,DIM,Cut to length for both CoreXY loops
+Motion,HW-GT2-P,2GT-20T timing pulley,"20T, 5 mm bore, 6 mm belt (1 x 2pcs pack; CAD/GT2.sc)",2,active,DIM/CAD,Note CAD/GT2.sc grub_d=4 mm — verify M3 vs M4 set screw
+Bowden,HW-KNURL,UM2 knurled extruder drive gear,Stainless steel,1,active,DIM,For Bowden extruder (verify vs pink extruder in MyOwn)
+Bowden,HW-PC4-01,PTFE push-fit pneumatic connector,PC4-01 for 1.75 mm PTFE tube,1,active,DIM,Bowden feed inlet
+Fastener Pack,HW-BOM-M3x6,M3 x 6 mm pan head screw,BOM purchase qty,2,bom_pack,DIM,User-supplied BOM
+Fastener Pack,HW-BOM-M3x10,M3 x 10 mm pan head screw,BOM purchase qty (22 active printed-part mounts),50,bom_pack,DIM,User-supplied BOM
+Fastener Pack,HW-BOM-M3x20,M3 x 20 mm pan head screw,BOM purchase qty,50,bom_pack,DIM,User-supplied BOM
+Fastener Pack,HW-BOM-M3x35,M3 x 35 mm pan head screw,BOM purchase qty,2,bom_pack,DIM,User-supplied BOM (XY_Idler axles)
+Fastener Pack,HW-BOM-M3-NYLOC,M3 Nyloc nut,BOM purchase qty,35,bom_pack,DIM,User-supplied BOM
+Fastener Pack,HW-BOM-M3-HEX,M3 hex nut,BOM purchase qty,35,bom_pack,DIM,NOTE: STL active connections total 48 M3 hex nuts — verify/buy extra pack!
+Electronics,EL-001..004,NEMA 17 stepper motor,"42-hybrid 1.8 deg, 40 mm body (CAD/nema17_motor_40mm.step)",4,active,DIM/CAD,"XY-L (rear cap in 9.29.17 PM), XY-R, Z, E"
+Electronics,EL-END-XYZ,Endstop switch PCB w/ 70 cm cable,1 x 3pcs pack (RAMPS 1.4),3,active,DIM,"X-min, Y-min, Z-min"
+Electronics,EL-BOARD,RAMPS 1.4/1.6 + Arduino Mega,CAD/RAMPs14.sc (pink case NO STL),1,active,DIM/CAD,Matches MyOwn 9.29.16 PM (1)! CONFLICT: Config.h says SKR v1.3
+Electronics,EL-DRV,A4988 stepper driver w/ heatsink,Step/dir driver modules,4,active,DIM,User-supplied BOM
+Electronics,EL-LCD,LCD2004 display w/ SD card reader,RepRapDiscount Smart Controller (red PCB),1,active,DIM,Matches MyOwn 9.29.20 PM
+Electronics,EL-FAN-5015,12V DC 50 mm radial blower fan,Brushless turbine blower,1,active,DIM,Matches MyOwn 9.29.24 PM
+Electronics,EL-FAN-40,Hotend heatsink fan,CAD/4020fan.STEP (40x40x20 mm; verify 3010),1,active,CAD/EST,Verify actual fan size in MyOwn 9.29.24 PM
+Electronics,EL-BED,Heatbed Aluminium MK3 (12V/24V),3 mm aluminium PCB heatbed,1,active,DIM,User-supplied BOM
+Electronics,EL-PSU,Mean Well SE-450-12 switching power supply,"450W 12V 37.5A, 225x124x50 mm (Case 986A, 8x M4 side + 4x M4 bot)",1,active,DIM,Exact from SE-450-SPEC PDF (replaces BOM 360W EST)
+Printed Part,HE-005-ALT,2020 Extruder Motor Mount (pink),Documentation/cad/sources/2020_Extruder_Motor_Mount.stl (86x41x45 mm),1,active,STL,Actual pink extruder mount in MyOwn 9.29.15 PM (1)
+Bowden,HE-006-MK8,Metal Improved Extruder Feed Kit MK8,Creality Ender 3 / Ender 5 / CR-10S,1,active,DIM,User-identified as-built Bowden extruder
+Printed Part,EL-RAMPS-MNT,RAMPS 1.4 / Mega mount (pink),Documentation/cad/sources/RAMPS_mount.stl (62.3x116x20.5 mm),1,active,STL,Actual pink board mount in MyOwn 9.29.16 PM (1)
+Printed Part,EL-LCD-MNT,RepRapDiscount Smart Controller mount,Documentation/cad/sources/RepRapDiscount_Smart_Controller_mount.stl (25.7x79.6x10 mm),2,active,STL,Actual LCD2004 brackets in MyOwn 9.29.20 PM
+Printed Part,XY-008-ALT,EndStopNano 8mm clip-on block,Documentation/cad/sources/EndStopNano_8mm.stl (18x17.5x14 mm),1,active,STL,Uploaded as-built 8 mm endstop block
+Electronics,EL-THERM,100K NTC thermistor w/ 1 m cable,Heat bed temperature sensor,1,active,DIM,User-supplied BOM
+Electronics,EL-WIRE-14,14 AWG silicone DC power wire,1 m red + 1 m black,1,active,DIM,User-supplied BOM
+Electronics,EL-WIRE-22,22 AWG 2-pin tinned copper wire,"10 m roll, red/black",1,active,DIM,User-supplied BOM
+Bed Hardware,HW-BED-LVL,Bed levelling screw/spring/knob kit,1 x 4pcs UM2 M3 kit,1,active,DIM,User-supplied BOM
+Hotend,EL-HE,E3D V6 hotend (1.75 mm Bowden),Genuine or clone (+ optional Block & Sock),1,active,DIM,Mounted in HE-001 + HE-002 (MyOwn 9.29.24 PM)
+Probe,EL-PROBE,Inductive proximity sensor (PNP),LJ12A3-4-Z/BY PNP DC6-36V (12 mm),1,optional_not_installed,DIM,Not installed in MyOwn 9.29.24 PM
+Fastener (Screw),HW-SC-M3x10,Socket cap screw M3x10,ISO 4762 (reconciled from assembly.yaml active+redesign+ref),22,active,STL,"Excludes legacy Z-001/Z-002, optional HE-003/HE-004, frame corner brackets & COTS"
+Fastener (Screw),HW-SC-M3x12,Socket cap screw M3x12,ISO 4762 (reconciled from assembly.yaml active+redesign+ref),12,active,STL,"Excludes legacy Z-001/Z-002, optional HE-003/HE-004, frame corner brackets & COTS"
+Fastener (Screw),HW-SC-M3x16,Socket cap screw M3x16,ISO 4762 (reconciled from assembly.yaml active+redesign+ref),25,active,STL,"Excludes legacy Z-001/Z-002, optional HE-003/HE-004, frame corner brackets & COTS"
+Fastener (Screw),HW-SC-M3x20,Socket cap screw M3x20,ISO 4762 (reconciled from assembly.yaml active+redesign+ref),4,active,STL,"Excludes legacy Z-001/Z-002, optional HE-003/HE-004, frame corner brackets & COTS"
+Fastener (Screw),HW-SC-M3x25,Socket cap screw M3x25,ISO 4762 (reconciled from assembly.yaml active+redesign+ref),4,active,STL,"Excludes legacy Z-001/Z-002, optional HE-003/HE-004, frame corner brackets & COTS"
+Fastener (Screw),HW-SC-M3x30,Socket cap screw M3x30,ISO 4762 (reconciled from assembly.yaml active+redesign+ref),5,active,STL,"Excludes legacy Z-001/Z-002, optional HE-003/HE-004, frame corner brackets & COTS"
+Fastener (Screw),HW-SC-M3x40,Socket cap screw M3x40,ISO 4762 (reconciled from assembly.yaml active+redesign+ref),2,active,STL,"Excludes legacy Z-001/Z-002, optional HE-003/HE-004, frame corner brackets & COTS"
+Fastener (Screw),HW-SC-M4x20,Socket cap screw M4x20,ISO 4762 (reconciled from assembly.yaml active+redesign+ref),1,active,STL,"Excludes legacy Z-001/Z-002, optional HE-003/HE-004, frame corner brackets & COTS"
+Fastener (Screw),HW-SC-M5x10,Socket cap screw M5x10,ISO 4762 (reconciled from assembly.yaml active+redesign+ref),37,active,STL,"Excludes legacy Z-001/Z-002, optional HE-003/HE-004, frame corner brackets & COTS"
+Fastener (Nut),HW-NT-M3_Nyloc,M3 Nyloc,Reconciled from assembly.yaml active+redesign+ref,6,active,STL,Excludes frame corner brackets
+Fastener (Nut),HW-NT-M3_hex_nut,M3 hex nut,Reconciled from assembly.yaml active+redesign+ref,48,active,STL,Excludes frame corner brackets
+Fastener (Nut),HW-NT-M3_wing/thumb_nut,M3 wing/thumb nut,Reconciled from assembly.yaml active+redesign+ref,4,active,STL,Excludes frame corner brackets
+Fastener (Nut),HW-NT-M4_hex_nut,M4 hex nut,Reconciled from assembly.yaml active+redesign+ref,1,active,STL,Excludes frame corner brackets
+Fastener (Nut),HW-NT-M5_T-nut,M5 T-nut,Reconciled from assembly.yaml active+redesign+ref,37,active,STL,Excludes frame corner brackets
+Frame,FRM-BRK-BED,Bed frame corner brackets (white printed, M4 guides),Documentation/cad/sources/2020-extrusion-corner-bracket-guides-rotated_M4.stl (25.46x18.00x16.61 mm),2,active,STL (REF only),Reference STL supplied by user

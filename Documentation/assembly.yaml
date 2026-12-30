@@ -1,0 +1,5601 @@
+schema_version: '1.0'
+project: HyperCube 3D Printer As-Built Redesign
+generated_by: Documentation/scripts/build_as_built_cad.py (+ build_assembly_and_verify.py)
+as_built_cad:
+  step: Documentation/cad/hypercube_as_built.step
+  glb: Documentation/cad/hypercube_as_built.glb
+  script: Documentation/scripts/build_as_built_cad.py
+  named_parts_count: 92
+  note: Parametric build123d B-Rep assembly. Edit PARAMS dict (frame_w, frame_d, frame_h,
+    bed_w, bed_d, rod lengths, carriage_x/y, bed_z) and re-run to rebuild.
+coordinate_system:
+  origin: Outer bottom front-left corner of the 2020 frame
+  x: +X right
+  y: +Y toward back
+  z: +Z up
+  handedness: right-handed
+  units: mm
+frame:
+  profile: 2020 aluminum T-slot extrusion (silver anodized)
+  profile_source: STL (20.00 mm slot interfaces verified on XY_Motor, XY_Idler, Z_Shaft_Clamp,
+    Z_Motor, Z_nut_mount)
+  joint_style: butt-joint (4 full-height Z columns; X rails = frame_w - 40; Y rails = frame_d - 40)
+  z_bed_setback_fix:
+    bed_side_rear_from_rear_inner_mm: 35.75
+    bed_cross_rear_from_rear_inner_mm: 38.5
+    cross_rail_forward_setback_mm: 2.75
+    source: STL (Z_Shaft_Clamp 23.75 + Z_Carriage 12.00 vs Z_Motor 22.50 + Z_nut_mount 16.00)
+  outer_envelope_mm:
+    x: 340.0
+    y: 343.0
+    z: 350.0
+    source: EST
+    tolerance_mm: 40
+    note: Tech2C HyperCube BOM reference ONLY — NOT treated as fact. Replace with measured
+      values from your physical printer (see OpenQuestions.md Q1).
+  inner_span_mm:
+    x: 300.0
+    y: 303.0
+    z: 310.0
+    source: EST
+  members:
+  - id: FRM-001
+    role: Front-left vertical column (full height)
+    length_mm: 350
+    source: EST
+    axis: Z
+    pos_center_mm:
+    - 10
+    - 10
+    - 175
+  - id: FRM-002
+    role: Front-right vertical column (full height)
+    length_mm: 350
+    source: EST
+    axis: Z
+    pos_center_mm:
+    - 330
+    - 10
+    - 175
+  - id: FRM-003
+    role: Rear-left vertical column (full height)
+    length_mm: 350
+    source: EST
+    axis: Z
+    pos_center_mm:
+    - 10
+    - 333
+    - 175
+  - id: FRM-004
+    role: Rear-right vertical column (full height)
+    length_mm: 350
+    source: EST
+    axis: Z
+    pos_center_mm:
+    - 330
+    - 333
+    - 175
+  - id: FRM-X
+    role: 'X-axis horizontal rails (qty 4: butt into vertical columns)'
+    length_mm: 300
+    source: EST
+    axis: X
+    note: frame_w - 40.0 mm (zero corner overlap)
+  - id: FRM-Y
+    role: 'Y-axis horizontal rails (qty 4: butt into vertical columns)'
+    length_mm: 303
+    source: EST
+    axis: Y
+    note: frame_d - 40.0 mm (zero corner overlap)
+  - id: FRM-BED-SIDE
+    role: Bed carriage side rails (qty 2)
+    length_mm: 265
+    source: EST
+    axis: Y
+    note: Rear cut ends at Y_IN_MAX - 35.75 mm
+  - id: FRM-BED-CROSS
+    role: Bed carriage transverse cross-member (qty 1)
+    length_mm: 135
+    source: EST
+    axis: X
+    note: Rear face at Y_IN_MAX - 38.50 mm (2.75 mm forward setback from side rails)
+  - id: FRM-BRK-OUT
+    role: White printed 3-way 2020 corner brackets (55x55x55 mm, 5 mm outer wrap wall)
+    stl: Documentation/cad/sources/3-way-2020.stl
+    qty: 8
+    source: STL
+  - id: FRM-BRK-BED
+    role: White printed bed-frame corner brackets (reference STL, M4 guides)
+    stl: Documentation/cad/sources/2020-extrusion-corner-bracket-guides-rotated_M4.stl
+    qty: 2
+    source: STL (REF only)
+as_built_additions:
+  - {id: HW-LS-CONF, name: T8 leadscrew, spec: "8 mm OD, 2 mm pitch, 4 starts (8 mm/rev lead = T8x8)", source: DIM, note: Confirmed by user; matches Configuration.h 400 steps/mm & explains CAD filename '2mmPitch'}
+  - {id: HW-XROD-CONF, name: X smooth rods, spec: "8 mm OD (same as Y)", qty: 2, source: DIM, note: Confirmed by user — note Original XY_Joiner_v1.1 bore is 10.30 mm}
+  - {id: HW-LM8LUU, name: LM8LUU linear bearing (Y axis), spec: "8 mm ID x 15 mm OD x 45 mm L", qty: 2, source: DIM, note: Confirmed by user; parametric hollow B-Rep solid in STEP (protrudes 2.50 mm each end of 40 mm XY_Joiner cradle)}
+  - {id: FRM-BRK-BED, file: Documentation/cad/sources/2020-extrusion-corner-bracket-guides-rotated_M4.stl, bbox_mm: [25.46, 18.00, 16.61], vol_cm3: 2.76, qty: 2, source: STL (REF only)}
+  - {id: FRM-BRK-OUT, file: Documentation/cad/sources/3-way-2020.stl, bbox_mm: [55.00, 55.00, 55.00], vol_cm3: 43.2, source: STL}
+  - {id: HE-005-ALT, file: Documentation/cad/sources/2020_Extruder_Motor_Mount.stl, bbox_mm: [86.00, 41.00, 45.00], vol_cm3: 11.8, source: STL, note: Mounts Metal Improved MK8 Extruder Feed Kit (Ender 3/5/CR-10S)}
+  - {id: EL-RAMPS-MNT, file: Documentation/cad/sources/RAMPS_mount.stl, bbox_mm: [62.30, 116.00, 20.50], vol_cm3: 20.3, source: STL}
+  - {id: EL-LCD-MNT, file: Documentation/cad/sources/RepRapDiscount_Smart_Controller_mount.stl, bbox_mm: [25.66, 79.57, 10.00], vol_cm3: 5.6, qty: 2, source: STL}
+  - {id: XY-008-ALT, file: Documentation/cad/sources/EndStopNano_8mm.stl, bbox_mm: [18.00, 17.50, 14.00], vol_cm3: 2.4, source: STL}
+  - {id: EL-PSU, name: Mean Well SE-450-12 (450W 12V 37.5A, Case 986A), bbox_mm: [225.0, 124.0, 50.0], tol_mm: 1.0, mount_holes: "8x M4 side (160x25 mm), 4x M4 bottom (150x50 mm)", source: DIM}
+kinematics_key_datums:
+  xy_belt_plane_lower_z_mm: 299.5
+  xy_belt_plane_upper_z_mm: 313.5
+  xy_belt_plane_gap_mm:
+    measured: 14.0
+    source: STL (XY_Idler slots Z=[5,14] & [19,28])
+  x_rod_vertical_pitch_mm:
+    measured: 51.5
+    source: STL (XY_Joiner_v1.1 & X_Carriage_v1.2 +/-25.75 mm)
+  x_rod_nominal_dia_mm:
+    user_confirmed_od: 8.0
+    stl_joiner_bore: 10.3
+    source: DIM (user confirmed 8 mm X rods — note 10.30 mm XY_Joiner bore requires sleeve/adapter or variant joiner!)
+  y_rod_nominal_dia_mm:
+    measured_bore: 8.2
+    intent: 8.0
+    source: STL (Y_Shaft_Clamp.stl)
+  z_rod_nominal_dia_mm:
+    measured_bore: 12.3
+    intent: 12.0
+    source: STL (Z_Shaft_Clamp_v1.2.stl) & CAD (Z-003 rod_d=12 mm)
+  z_carriage_rod_offset_mm:
+    Z-001: 12.0
+    Z-003: 12.0
+    delta: 0.0
+    source: STL/CAD
+  z_carriage_mount_pitch_mm:
+    Z-001: 32.0
+    Z-003: 32.0
+    delta: 0.0
+    source: STL/CAD
+  z_carriage_flange_t_mm:
+    Z-001: 5.0
+    Z-003: 5.0
+    delta: 0.0
+    source: STL/CAD
+  z_leadscrew_offset_from_rear_inner_face_mm:
+    measured: 22.5
+    source: STL (Z_Motor_v1.1)
+  z_rod_offset_from_rear_inner_face_mm:
+    measured: 23.75
+    source: STL (Z_Shaft_Clamp_v1.2)
+  bed_travel_firmware_mm:
+    x: 200
+    y: 195
+    z: 155
+    source: DIM (Original/Configuration.h — Tech2C SKR v1.3 reference)
+print_settings:
+  perimeters: 3
+  top_bottom_layers: 3
+  layer_height_mm: 0.2
+  infill_percent: 50
+  supports: none
+  source: DIM (user-supplied HyperCube BOM)
+  note: For Z-003 printed compliant bushing carriage, follow slicer wall-width / seam
+    tuning from Printed/ and Inspiration/ notes.
+cad_hardware_sources:
+- file: CAD/nema17_motor_40mm.step
+  unit: mm
+  role: NEMA 17 42x42x40 mm stepper (XY, Z, E)
+- file: CAD/6627T67_Stepper Motor.STEP
+  unit: inch
+  role: McMaster-Carr alt NEMA 17 stepper (1.679 in = 42.65 mm face)
+- file: CAD/GT2.sc
+  unit: mm
+  role: '20T GT2 pulley, 6 mm belt, 5 mm bore, PD 12.73 mm (NOTE: grub_d=4 mm)'
+- file: CAD/3693N11_High-Strength Gt Timing Belt Idler Pulley.STEP
+  unit: mm
+  role: McMaster GT2 idler pulley (15 mm flange, 5 mm bore)
+- file: CAD/4481N77_Steel Ball Bearing.STEP
+  unit: mm
+  role: '623ZZ steel bearing 3x10x4 mm (NOTE: photos show FLANGED F623ZZ)'
+- file: CAD/625ZZ Bearing v10.sc
+  unit: mm
+  role: 625ZZ bearing (5x16x5 mm) — verify if used
+- file: CAD/LM8UU.STEP
+  unit: mm
+  role: LM8UU linear bearing 8x15x24 mm (Y axis)
+- file: CAD/lm8uu.sc
+  unit: mm
+  role: LM8UU SolidCraft parametric (8x15x24 mm)
+- file: CAD/LeadScrew 8mm x 2mmPitch.STEP
+  unit: mm
+  role: 'T8x2 leadscrew 8 mm OD, ~200 mm L (NOTE: Config.h 400 steps/mm = T8x8!)'
+- file: CAD/LeadScrew Nut 8mm x 2mmPitch.STEP
+  unit: mm
+  role: T8 brass flanged nut (22 mm flange, 10.2 mm barrel, 4x 3.5 mm holes)
+- file: CAD/Acople Flexible.sc
+  unit: mm
+  role: 5x8 mm flexible shaft coupler (20x25 mm)
+- file: CAD/4020fan.STEP
+  unit: mm
+  role: 40x40x20 mm cooling fan
+- file: CAD/RAMPs14.sc
+  unit: mm
+  role: RAMPS 1.4 electronics board (matches MyOwn 9.29.16 PM (1)!)
+- file: CAD/RAMPs14.stp
+  unit: m
+  role: RAMPS 1.4 STEP assembly (units in meters)
+parts:
+- id: XY-001
+  name: Left XY motor mount
+  status: active
+  stl: Original/XY_Motor_left.stl
+  qty: 1
+  mirror_of: null
+  function: Mounts front-left NEMA 17 stepper (A/B motor) to 2020 frame column; sets
+    pulley center offset.
+  bbox_mm:
+    x: 70.0
+    y: 54.0
+    z: 31.0
+    source: STL
+  local_origin_bbox_min_mm:
+  - -46.5
+  - -26.5
+  - 0.0
+  volume_mm3: 20881.8
+  watertight: true
+  pose_global:
+    position_mm:
+    - 46.5
+    - 46.5
+    - 299.0
+    rotation_deg:
+    - 0
+    - 0
+    - 0
+    source: EST
+    tolerance_mm: 15
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - -24.0
+    - -16.5
+    - 23.25
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 5.3
+    depth_mm: 5.0
+    span_local_mm:
+    - -26.5
+    - -21.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - -23.0
+    - -16.5
+    - 11.0
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 5.3
+    depth_mm: 3.0
+    span_local_mm:
+    - -24.5
+    - -21.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H3
+    type: cylindrical_hole
+    center_local_mm:
+    - -13.5
+    - -9.5
+    - 3.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 5.5
+    span_local_mm:
+    - 0.5
+    - 6.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H4
+    type: cylindrical_hole
+    center_local_mm:
+    - -13.5
+    - 21.5
+    - 3.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 5.5
+    span_local_mm:
+    - 0.5
+    - 6.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H5
+    type: cylindrical_hole
+    center_local_mm:
+    - 2.0
+    - 6.0
+    - 3.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 22.2
+    depth_mm: 5.5
+    span_local_mm:
+    - 0.5
+    - 6.0
+    coverage_deg: 358.6
+    rms_mm: 0.0
+    source: STL
+  - id: H6
+    type: cylindrical_hole
+    center_local_mm:
+    - 17.5
+    - -9.5
+    - 3.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 5.5
+    span_local_mm:
+    - 0.5
+    - 6.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H7
+    type: cylindrical_hole
+    center_local_mm:
+    - 17.5
+    - 21.5
+    - 3.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 5.5
+    span_local_mm:
+    - 0.5
+    - 6.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H1
+    to: FRM-001
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: +X
+  - feature: H2
+    to: FRM-001
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: +X
+  - feature: H3
+    to: EL-001
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: motor thread
+    insert_from: +Z
+  - feature: H4
+    to: EL-001
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: motor thread
+    insert_from: +Z
+  - feature: H6
+    to: EL-001
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: motor thread
+    insert_from: +Z
+  - feature: H7
+    to: EL-001
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: motor thread
+    insert_from: +Z
+  - feature: H5
+    to: EL-001
+    hardware: null
+    note: 22.20 mm clearance bore for NEMA 17 pilot boss (22.00 mm)
+  images:
+  - Images/MyOwn/WhatsApp Image 2026-12-29 at 9.29.17 PM.jpeg
+  - Images/Original/left_motor2.jpg
+  notes:
+  - Installed in olive green on user's printer. Motor has an un-modeled cylindrical
+    rear cap/damper.
+  - Not an exact mirror of XY-002 (vol 20.88 vs 21.77 cm3); motor shaft Y offset differs
+    to separate upper/lower GT2 belt planes.
+- id: XY-002
+  name: Right XY motor mount
+  status: active
+  stl: Original/XY_Motor_right.stl
+  qty: 1
+  mirror_of: null
+  function: Mounts front-right NEMA 17 stepper to 2020 frame column; sets second GT2
+    belt plane offset.
+  bbox_mm:
+    x: 70.0
+    y: 54.0
+    z: 31.0
+    source: STL
+  local_origin_bbox_min_mm:
+  - -46.5
+  - -27.5
+  - 0.0
+  volume_mm3: 21765.7
+  watertight: true
+  pose_global:
+    position_mm:
+    - 293.5
+    - 46.5
+    - 299.0
+    rotation_deg:
+    - 0
+    - 0
+    - 180
+    source: EST
+    tolerance_mm: 15
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - -24.0
+    - 16.5
+    - 11.0
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 5.3
+    depth_mm: 5.0
+    span_local_mm:
+    - -26.5
+    - -21.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - -24.0
+    - 16.5
+    - 23.25
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 5.3
+    depth_mm: 5.0
+    span_local_mm:
+    - -26.5
+    - -21.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H3
+    type: cylindrical_hole
+    center_local_mm:
+    - -13.5
+    - -21.5
+    - 3.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 5.5
+    span_local_mm:
+    - 0.5
+    - 6.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H4
+    type: cylindrical_hole
+    center_local_mm:
+    - -13.5
+    - 9.5
+    - 3.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 5.5
+    span_local_mm:
+    - 0.5
+    - 6.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H5
+    type: cylindrical_hole
+    center_local_mm:
+    - 2.0
+    - -6.0
+    - 3.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 22.2
+    depth_mm: 5.5
+    span_local_mm:
+    - 0.5
+    - 6.0
+    coverage_deg: 358.6
+    rms_mm: 0.0
+    source: STL
+  - id: H6
+    type: cylindrical_hole
+    center_local_mm:
+    - 17.5
+    - -21.5
+    - 3.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 5.5
+    span_local_mm:
+    - 0.5
+    - 6.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H7
+    type: cylindrical_hole
+    center_local_mm:
+    - 17.5
+    - 9.5
+    - 3.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 5.5
+    span_local_mm:
+    - 0.5
+    - 6.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H1
+    to: FRM-002
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: -X
+  - feature: H2
+    to: FRM-002
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: -X
+  - feature: H3
+    to: EL-002
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: motor thread
+    insert_from: +Z
+  - feature: H4
+    to: EL-002
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: motor thread
+    insert_from: +Z
+  - feature: H6
+    to: EL-002
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: motor thread
+    insert_from: +Z
+  - feature: H7
+    to: EL-002
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: motor thread
+    insert_from: +Z
+  - feature: H5
+    to: EL-002
+    hardware: null
+    note: 22.20 mm clearance bore for NEMA 17 pilot boss (22.00 mm)
+  images:
+  - Images/MyOwn/WhatsApp Image 2026-12-29 at 9.29.20 PM.jpeg
+  - Images/Original/Right_motor.jpg
+  - Images/Original/Right_motor2.jpg
+  notes:
+  - Installed in olive green on user's printer.
+- id: XY-003
+  name: XY idler mount
+  status: active
+  stl: Original/XY_Idler.stl
+  qty: 2
+  mirror_of: null
+  function: Holds two stacked pairs of F623ZZ flanged bearings (upper & lower belt
+    planes, 14.00 mm vertical pitch) on rear corners.
+  bbox_mm:
+    x: 15.75
+    y: 28.0
+    z: 34.0
+    source: STL
+  local_origin_bbox_min_mm:
+  - -26.5
+  - -34.5
+  - -0.5
+  volume_mm3: 4089.2
+  watertight: true
+  pose_global:
+    position_mm:
+    - 46.5
+    - 316.5
+    - 296.0
+    rotation_deg:
+    - 0
+    - 0
+    - 0
+    source: EST
+    tolerance_mm: 15
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - -23.75
+    - -16.5
+    - 9.25
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 5.3
+    depth_mm: 4.5
+    span_local_mm:
+    - -26.0
+    - -21.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - -23.75
+    - -16.5
+    - 23.75
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 5.3
+    depth_mm: 4.5
+    span_local_mm:
+    - -26.0
+    - -21.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H3
+    type: cylindrical_hole
+    center_local_mm:
+    - -15.25
+    - -30.0
+    - 3.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 4.5
+    span_local_mm:
+    - 1.0
+    - 5.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H4
+    type: cylindrical_hole
+    center_local_mm:
+    - -15.25
+    - -30.0
+    - 16.5
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 6.0
+    span_local_mm:
+    - 13.5
+    - 19.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H5
+    type: cylindrical_hole
+    center_local_mm:
+    - -15.25
+    - -30.0
+    - 29.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 4.5
+    span_local_mm:
+    - 27.5
+    - 32.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H1
+    to: FRM-003
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: +X
+  - feature: H2
+    to: FRM-003
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: +X
+  - feature: H3
+    to: HW-F623ZZ
+    hardware:
+      screw: M3x40
+      head: socket cap
+      washer: 0
+      nut: M3 Nyloc
+    insert_from: +Z
+    note: Single long M3 axle spans H3-H4-H5 holding 2+2 stacked F623ZZ bearings
+  - feature: H4
+    to: HW-F623ZZ
+    hardware: null
+    note: Shared axle with H3
+  - feature: H5
+    to: HW-F623ZZ
+    hardware: null
+    note: Shared axle with H3
+  images:
+  - Images/MyOwn/WhatsApp Image 2026-12-29 at 9.29.17 PM (2).jpeg
+  - Images/Original/XY_idler_left.jpg
+  - Images/Original/XY_idler_right.jpg
+  notes:
+  - 'Installed in olive green on both rear corners. Slot heights: lower Z=[5.00,14.00]
+    (9 mm), upper Z=[19.00,28.00] (9 mm).'
+  - 'NOTE: Original photos show FLANGED F623ZZ bearings (4 per mount, 8 total), while
+    CAD/4481N77_Steel Ball Bearing.STEP is unflanged 623ZZ (3x10x4 mm).'
+- id: XY-004
+  name: XY joiner
+  status: active
+  stl: Original/XY_Joiner_v1.1.stl
+  qty: 2
+  mirror_of: null
+  function: Connects Y linear bearing (LM8UU) to two stacked X smooth rods (51.50
+    mm pitch) and carries two belt-deflection idler pulleys (13.00 mm Z-offset).
+  bbox_mm:
+    x: 40.0
+    y: 68.0
+    z: 39.0
+    source: STL
+  local_origin_bbox_min_mm:
+  - -20.0
+  - -34.0
+  - -2.25
+  volume_mm3: 22775.0
+  watertight: true
+  pose_global:
+    position_mm:
+    - 46.5
+    - 170.0
+    - 302.0
+    rotation_deg:
+    - 0
+    - 90
+    - 0
+    source: EST
+    tolerance_mm: 20
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - -6.0
+    - -18.75
+    - 6.0
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 3.5
+    depth_mm: 4.5
+    span_local_mm:
+    - -8.25
+    - -3.75
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - -2.88
+    - 18.75
+    - 6.0
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 3.5
+    depth_mm: 10.75
+    span_local_mm:
+    - -8.25
+    - 2.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H3
+    type: cylindrical_hole
+    center_local_mm:
+    - 2.88
+    - -18.75
+    - 6.0
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 3.5
+    depth_mm: 10.75
+    span_local_mm:
+    - -2.5
+    - 8.25
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H4
+    type: cylindrical_hole
+    center_local_mm:
+    - 6.0
+    - 18.75
+    - 6.0
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 3.5
+    depth_mm: 4.5
+    span_local_mm:
+    - 3.75
+    - 8.25
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H5
+    type: cylindrical_hole
+    center_local_mm:
+    - -6.0
+    - 1.52
+    - 31.75
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 3.5
+    depth_mm: 3.05
+    span_local_mm:
+    - 0.0
+    - 3.05
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H6
+    type: cylindrical_hole
+    center_local_mm:
+    - -6.0
+    - 12.97
+    - 31.75
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 3.5
+    depth_mm: 3.05
+    span_local_mm:
+    - 11.45
+    - 14.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H7
+    type: cylindrical_hole
+    center_local_mm:
+    - 6.0
+    - -12.97
+    - 18.75
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 3.5
+    depth_mm: 3.05
+    span_local_mm:
+    - -14.5
+    - -11.45
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H8
+    type: cylindrical_hole
+    center_local_mm:
+    - 6.0
+    - -1.52
+    - 18.75
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 3.5
+    depth_mm: 3.05
+    span_local_mm:
+    - -3.05
+    - -0.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H9
+    type: cylindrical_hole
+    center_local_mm:
+    - -15.25
+    - -11.25
+    - 2.12
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 8.75
+    span_local_mm:
+    - -2.25
+    - 6.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H10
+    type: cylindrical_hole
+    center_local_mm:
+    - -15.25
+    - 11.25
+    - 2.38
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 8.25
+    span_local_mm:
+    - -1.75
+    - 6.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H11
+    type: cylindrical_hole
+    center_local_mm:
+    - 15.25
+    - -11.25
+    - 2.12
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 8.75
+    span_local_mm:
+    - -2.25
+    - 6.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H12
+    type: cylindrical_hole
+    center_local_mm:
+    - 15.25
+    - 11.25
+    - 2.38
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 8.25
+    span_local_mm:
+    - -1.75
+    - 6.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: S13
+    type: semicircular_seat_or_bore
+    center_local_mm:
+    - 0.0
+    - 0.0
+    - -2.25
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 15.45
+    depth_mm: 40.0
+    coverage_deg: 75.9
+    rms_mm: 0.0
+    source: STL
+  - id: S14
+    type: semicircular_seat_or_bore
+    center_local_mm:
+    - 0.0
+    - -25.75
+    - 6.0
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 10.3
+    depth_mm: 16.5
+    coverage_deg: 76.4
+    rms_mm: 0.0
+    source: STL
+  - id: S15
+    type: semicircular_seat_or_bore
+    center_local_mm:
+    - -0.0
+    - 25.75
+    - 6.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 10.3
+    depth_mm: 16.0
+    coverage_deg: 76.2
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H9
+    to: XY-005
+    hardware:
+      screw: M3x16
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: +X
+  - feature: H10
+    to: XY-005
+    hardware:
+      screw: M3x16
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: +X
+  - feature: H11
+    to: XY-005
+    hardware:
+      screw: M3x16
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: +X
+  - feature: H12
+    to: XY-005
+    hardware:
+      screw: M3x16
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: +X
+  - feature: H5
+    to: HW-F623ZZ
+    hardware:
+      screw: M3x20
+      head: socket cap
+      washer: 0
+      nut: M3 Nyloc
+    insert_from: +Z
+    note: Upper idler axle (paired with H6)
+  - feature: H6
+    to: HW-F623ZZ
+    hardware: null
+    note: Shared axle with H5
+  - feature: H7
+    to: HW-F623ZZ
+    hardware:
+      screw: M3x20
+      head: socket cap
+      washer: 0
+      nut: M3 Nyloc
+    insert_from: +Z
+    note: Lower idler axle (paired with H8)
+  - feature: H8
+    to: HW-F623ZZ
+    hardware: null
+    note: Shared axle with H7
+  - feature: H1
+    to: HW-XROD
+    hardware: null
+    note: X-rod clamp retention screw holes (paired with H2/H3/H4)
+  - feature: H2
+    to: HW-XROD
+    hardware:
+      screw: M3x16
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: +Y
+  - feature: H3
+    to: HW-XROD
+    hardware:
+      screw: M3x16
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: +Y
+  - feature: H4
+    to: HW-XROD
+    hardware: null
+    note: Paired with H3
+  images:
+  - Images/MyOwn/WhatsApp Image 2026-12-29 at 9.29.15 PM.jpeg
+  - Images/Original/Left_XY_Joiner.jpg
+  - Images/Original/Right_XY_Joiner.jpg
+  - Images/Original/Left_XY_Joiner_rear.jpg
+  notes:
+  - Installed in white on user's printer. Measures X-rod bore 10.30 mm (10 mm rod
+    intent), X-rod vertical spacing 51.50 mm, Y LM8UU seat 15.45 mm.
+- id: XY-005
+  name: XY Y-bearing clamp
+  status: active
+  stl: Original/XY_Clamp_v1.1.stl
+  qty: 2
+  mirror_of: null
+  function: Clamps LM8UU bearing into XY_Joiner_v1.1 cradle with four M3 screws.
+  bbox_mm:
+    x: 40.0
+    y: 29.0
+    z: 10.0
+    source: STL
+  local_origin_bbox_min_mm:
+  - -20.0
+  - -14.5
+  - 0.0
+  volume_mm3: 6703.4
+  watertight: true
+  pose_global:
+    position_mm:
+    - 46.5
+    - 170.0
+    - 302.0
+    rotation_deg:
+    - 0
+    - 90
+    - 0
+    source: EST
+    tolerance_mm: 20
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - 0.0
+    - -0.0
+    - -0.0
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 15.45
+    depth_mm: 40.0
+    span_local_mm:
+    - -20.0
+    - 20.0
+    coverage_deg: 172.6
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - -15.25
+    - -11.25
+    - 3.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 6.5
+    span_local_mm:
+    - 0.5
+    - 7.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H3
+    type: cylindrical_hole
+    center_local_mm:
+    - -15.25
+    - 11.25
+    - 3.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 6.5
+    span_local_mm:
+    - 0.5
+    - 7.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H4
+    type: cylindrical_hole
+    center_local_mm:
+    - 15.25
+    - -11.25
+    - 3.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 6.5
+    span_local_mm:
+    - 0.5
+    - 7.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H5
+    type: cylindrical_hole
+    center_local_mm:
+    - 15.25
+    - 11.25
+    - 3.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 6.5
+    span_local_mm:
+    - 0.5
+    - 7.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H2
+    to: XY-004
+    hardware: null
+    note: Mated via XY-004 H9..H12 M3x16 screws
+  - feature: H3
+    to: XY-004
+    hardware: null
+    note: Mated via XY-004
+  - feature: H4
+    to: XY-004
+    hardware: null
+    note: Mated via XY-004
+  - feature: H5
+    to: XY-004
+    hardware: null
+    note: Mated via XY-004
+  - feature: H1
+    to: HW-LM8UU
+    hardware: null
+    note: 15.45 mm half-round bearing seat (LM8UU OD 15.00 mm)
+  images:
+  - Images/MyOwn/WhatsApp Image 2026-12-29 at 9.29.15 PM.jpeg
+  - Images/Original/Left_XY_Joiner_rear.jpg
+  notes:
+  - Installed in olive green on user's printer.
+- id: XY-006
+  name: Y shaft clamp (standard)
+  status: active
+  stl: Original/Y_Shaft_Clamp.stl
+  qty: 3
+  mirror_of: null
+  function: Clamps 8 mm Y smooth rod ends to front-right, rear-left, and rear-right
+    2020 columns.
+  bbox_mm:
+    x: 34.0
+    y: 17.1
+    z: 8.0
+    source: STL
+  local_origin_bbox_min_mm:
+  - -17.0
+  - -6.1
+  - 0.0
+  volume_mm3: 1604.8
+  watertight: true
+  pose_global:
+    position_mm:
+    - 310.0
+    - 26.1
+    - 302.0
+    rotation_deg:
+    - 90
+    - 0
+    - 0
+    source: EST
+    tolerance_mm: 15
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - -2.0
+    - 8.0
+    - 4.75
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 3.3
+    depth_mm: 3.0
+    span_local_mm:
+    - -3.5
+    - -0.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - 2.0
+    - 8.0
+    - 4.75
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 3.3
+    depth_mm: 3.0
+    span_local_mm:
+    - 0.5
+    - 3.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H3
+    type: cylindrical_hole
+    center_local_mm:
+    - -11.25
+    - 0.0
+    - 2.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 5.2
+    depth_mm: 4.5
+    span_local_mm:
+    - 0.5
+    - 5.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H4
+    type: cylindrical_hole
+    center_local_mm:
+    - 11.25
+    - 0.0
+    - 2.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 5.2
+    depth_mm: 4.5
+    span_local_mm:
+    - 0.5
+    - 5.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: S5
+    type: semicircular_seat_or_bore
+    center_local_mm:
+    - -0.0
+    - -0.0
+    - 4.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 8.2
+    depth_mm: 7.5
+    coverage_deg: 76.0
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H3
+    to: FRM-002
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: +Y
+  - feature: H4
+    to: FRM-002
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: +Y
+  - feature: H1
+    to: HW-YROD
+    hardware:
+      screw: M3x12
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: +X
+    note: Pinch bolt across split clamp (paired with H2)
+  - feature: H2
+    to: HW-YROD
+    hardware: null
+    note: Paired with H1
+  images:
+  - Images/MyOwn/WhatsApp Image 2026-12-29 at 9.29.15 PM (1).jpeg
+  - Images/MyOwn/WhatsApp Image 2026-12-29 at 9.29.17 PM (2).jpeg
+  - Images/Original/XY_idler_left.jpg
+  notes:
+  - 'Installed in white. Bore 8.20 mm (intent: 8 mm smooth rod). M5 mount holes 5.20
+    mm at 22.50 mm pitch.'
+- id: XY-007
+  name: Y shaft clamp (left motor side)
+  status: active
+  stl: Original/Y_Shaft_Clamp_Left_Motor.stl
+  qty: 1
+  mirror_of: null
+  function: Extended-flange Y shaft clamp clearing left XY motor mount on front-left
+    corner.
+  bbox_mm:
+    x: 40.25
+    y: 17.1
+    z: 8.0
+    source: STL
+  local_origin_bbox_min_mm:
+  - -17.0
+  - -6.1
+  - 0.0
+  volume_mm3: 1501.5
+  watertight: true
+  pose_global:
+    position_mm:
+    - 30.0
+    - 26.1
+    - 302.0
+    rotation_deg:
+    - 90
+    - 0
+    - 0
+    source: EST
+    tolerance_mm: 15
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - -2.0
+    - 8.0
+    - 4.75
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 3.3
+    depth_mm: 3.0
+    span_local_mm:
+    - -3.5
+    - -0.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - 2.0
+    - 8.0
+    - 4.75
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 3.3
+    depth_mm: 3.0
+    span_local_mm:
+    - 0.5
+    - 3.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H3
+    type: cylindrical_hole
+    center_local_mm:
+    - -11.25
+    - 0.0
+    - 2.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 5.2
+    depth_mm: 4.5
+    span_local_mm:
+    - 0.5
+    - 5.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H4
+    type: cylindrical_hole
+    center_local_mm:
+    - 18.5
+    - 0.0
+    - 1.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 5.2
+    depth_mm: 1.5
+    span_local_mm:
+    - 0.5
+    - 2.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: S5
+    type: semicircular_seat_or_bore
+    center_local_mm:
+    - -0.0
+    - -0.0
+    - 4.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 8.2
+    depth_mm: 7.5
+    coverage_deg: 76.0
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H3
+    to: FRM-001
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: +Y
+  - feature: H4
+    to: FRM-001
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: +Y
+  - feature: H1
+    to: HW-YROD
+    hardware:
+      screw: M3x12
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: +X
+  - feature: H2
+    to: HW-YROD
+    hardware: null
+    note: Paired with H1
+  images:
+  - Images/Original/left_motor.jpg
+  - Images/Original/left_motor2.jpg
+  notes:
+  - 'Asymmetric M5 pitch: 29.75 mm (-11.25 to +18.50) to clear XY_Motor_left. Bore
+    8.20 mm.'
+- id: XY-008
+  name: Y endstop mount
+  status: active
+  stl: Original/Y_EndStop.stl
+  qty: 1
+  mirror_of: null
+  function: Clips onto 8 mm Y smooth rod to hold mechanical Y-min microswitch PCB.
+  bbox_mm:
+    x: 24.0
+    y: 11.45
+    z: 5.0
+    source: STL
+  local_origin_bbox_min_mm:
+  - -12.0
+  - -5.5
+  - 0.0
+  volume_mm3: 387.2
+  watertight: true
+  pose_global:
+    position_mm:
+    - 46.5
+    - 55.0
+    - 302.0
+    rotation_deg:
+    - 0
+    - 0
+    - 0
+    source: EST
+    tolerance_mm: 20
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - -9.5
+    - -4.5
+    - 2.5
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 3.0
+    depth_mm: 2.0
+    span_local_mm:
+    - -5.5
+    - -3.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - 9.5
+    - -4.5
+    - 2.5
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 3.0
+    depth_mm: 2.0
+    span_local_mm:
+    - -5.5
+    - -3.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H1
+    to: EL-END-Y
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: -Y
+  - feature: H2
+    to: EL-END-Y
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: -Y
+  images:
+  - Images/MyOwn/WhatsApp Image 2026-12-29 at 9.29.15 PM.jpeg
+  - Images/MyOwn/WhatsApp Image 2026-12-29 at 9.29.20 PM.jpeg
+  - Images/Original/left_motor.jpg
+  notes:
+  - Installed in white on user's printer (appears mounted near rear/left Y rod in
+    9.29.15 PM and 9.29.20 PM).
+- id: XY-009
+  name: X carriage
+  status: active
+  stl: Original/X_Carriage_v1.2.stl
+  qty: 1
+  mirror_of: null
+  function: Carries E3D hotend mount, dual bushing holders on two X rods (51.50 mm
+    pitch), belt clamp, and X endstop.
+  bbox_mm:
+    x: 63.5
+    y: 80.0
+    z: 16.75
+    source: STL
+  local_origin_bbox_min_mm:
+  - -28.0
+  - -40.0
+  - 0.0
+  volume_mm3: 32387.6
+  watertight: true
+  pose_global:
+    position_mm:
+    - 170.0
+    - 170.0
+    - 302.0
+    rotation_deg:
+    - 90
+    - 0
+    - 0
+    source: EST
+    tolerance_mm: 20
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - -25.0
+    - -13.25
+    - 4.88
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.0
+    depth_mm: 2.25
+    span_local_mm:
+    - 3.75
+    - 6.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - -25.0
+    - -13.25
+    - 11.88
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.0
+    depth_mm: 3.75
+    span_local_mm:
+    - 10.0
+    - 13.75
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H3
+    type: cylindrical_hole
+    center_local_mm:
+    - -25.0
+    - 0.0
+    - 4.88
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.0
+    depth_mm: 2.25
+    span_local_mm:
+    - 3.75
+    - 6.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H4
+    type: cylindrical_hole
+    center_local_mm:
+    - -25.0
+    - 0.0
+    - 11.88
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.0
+    depth_mm: 3.75
+    span_local_mm:
+    - 10.0
+    - 13.75
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H5
+    type: cylindrical_hole
+    center_local_mm:
+    - -25.0
+    - 13.25
+    - 4.88
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.0
+    depth_mm: 2.25
+    span_local_mm:
+    - 3.75
+    - 6.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H6
+    type: cylindrical_hole
+    center_local_mm:
+    - -25.0
+    - 13.25
+    - 11.88
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.0
+    depth_mm: 3.75
+    span_local_mm:
+    - 10.0
+    - 13.75
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H7
+    type: cylindrical_hole
+    center_local_mm:
+    - -15.25
+    - -37.0
+    - 6.62
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 12.25
+    span_local_mm:
+    - 0.5
+    - 12.75
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H8
+    type: cylindrical_hole
+    center_local_mm:
+    - -15.25
+    - 37.0
+    - 6.62
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 12.25
+    span_local_mm:
+    - 0.5
+    - 12.75
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H9
+    type: cylindrical_hole
+    center_local_mm:
+    - -8.5
+    - -9.5
+    - 2.0
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 3.0
+    span_local_mm:
+    - 0.5
+    - 3.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H10
+    type: cylindrical_hole
+    center_local_mm:
+    - -8.5
+    - -9.5
+    - 4.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 6.5
+    depth_mm: 2.5
+    span_local_mm:
+    - 3.5
+    - 6.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H11
+    type: cylindrical_hole
+    center_local_mm:
+    - -8.5
+    - 9.5
+    - 2.0
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 3.0
+    span_local_mm:
+    - 0.5
+    - 3.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H12
+    type: cylindrical_hole
+    center_local_mm:
+    - -8.5
+    - 9.5
+    - 4.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 6.5
+    depth_mm: 2.5
+    span_local_mm:
+    - 3.5
+    - 6.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H13
+    type: cylindrical_hole
+    center_local_mm:
+    - 0.0
+    - -14.5
+    - 1.5
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 6.5
+    depth_mm: 2.0
+    span_local_mm:
+    - 0.5
+    - 2.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H14
+    type: cylindrical_hole
+    center_local_mm:
+    - 0.0
+    - -14.5
+    - 8.42
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 8.65
+    span_local_mm:
+    - 4.1
+    - 12.75
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H15
+    type: cylindrical_hole
+    center_local_mm:
+    - 0.0
+    - 14.5
+    - 1.5
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 6.5
+    depth_mm: 2.0
+    span_local_mm:
+    - 0.5
+    - 2.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H16
+    type: cylindrical_hole
+    center_local_mm:
+    - -0.0
+    - 14.5
+    - 8.42
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 8.65
+    span_local_mm:
+    - 4.1
+    - 12.75
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H17
+    type: cylindrical_hole
+    center_local_mm:
+    - 8.5
+    - -9.5
+    - 2.0
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 3.0
+    span_local_mm:
+    - 0.5
+    - 3.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H18
+    type: cylindrical_hole
+    center_local_mm:
+    - 8.5
+    - -9.5
+    - 4.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 6.5
+    depth_mm: 2.5
+    span_local_mm:
+    - 3.5
+    - 6.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H19
+    type: cylindrical_hole
+    center_local_mm:
+    - 8.5
+    - 9.5
+    - 2.0
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 3.0
+    span_local_mm:
+    - 0.5
+    - 3.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H20
+    type: cylindrical_hole
+    center_local_mm:
+    - 8.5
+    - 9.5
+    - 4.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 6.5
+    depth_mm: 2.5
+    span_local_mm:
+    - 3.5
+    - 6.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H21
+    type: cylindrical_hole
+    center_local_mm:
+    - 15.25
+    - -37.0
+    - 6.62
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 12.25
+    span_local_mm:
+    - 0.5
+    - 12.75
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H22
+    type: cylindrical_hole
+    center_local_mm:
+    - 15.25
+    - 37.0
+    - 6.62
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 12.25
+    span_local_mm:
+    - 0.5
+    - 12.75
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H23
+    type: cylindrical_hole
+    center_local_mm:
+    - 24.75
+    - 34.5
+    - 3.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.0
+    depth_mm: 5.5
+    span_local_mm:
+    - 0.5
+    - 6.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H24
+    type: cylindrical_hole
+    center_local_mm:
+    - 32.0
+    - -17.75
+    - 3.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.0
+    depth_mm: 5.5
+    span_local_mm:
+    - 0.5
+    - 6.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H25
+    type: cylindrical_hole
+    center_local_mm:
+    - 32.0
+    - 1.25
+    - 3.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.0
+    depth_mm: 5.5
+    span_local_mm:
+    - 0.5
+    - 6.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: S26
+    type: semicircular_seat_or_bore
+    center_local_mm:
+    - 0.0
+    - -25.75
+    - 13.8
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 15.5
+    depth_mm: 40.0
+    coverage_deg: 74.7
+    rms_mm: 0.0
+    source: STL
+  - id: S27
+    type: semicircular_seat_or_bore
+    center_local_mm:
+    - 0.0
+    - 25.75
+    - 13.8
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 15.5
+    depth_mm: 40.0
+    coverage_deg: 74.7
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H7
+    to: XY-011
+    hardware:
+      screw: M3x16
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: -Y
+  - feature: H8
+    to: XY-011
+    hardware:
+      screw: M3x16
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: -Y
+  - feature: H21
+    to: XY-011
+    hardware:
+      screw: M3x16
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: -Y
+  - feature: H22
+    to: XY-011
+    hardware:
+      screw: M3x16
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: -Y
+  - feature: H9
+    to: HE-001
+    hardware:
+      screw: M3x12
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: -Y
+    note: 4x E3D mount pattern 17.0 x 19.0 mm (H9,H11,H17,H19)
+  - feature: H11
+    to: HE-001
+    hardware:
+      screw: M3x12
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: -Y
+  - feature: H17
+    to: HE-001
+    hardware:
+      screw: M3x12
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: -Y
+  - feature: H19
+    to: HE-001
+    hardware:
+      screw: M3x12
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: -Y
+  - feature: H2
+    to: XY-010
+    hardware:
+      screw: M3x12
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: -Y
+    note: Belt clamp mounting (H2,H4,H6)
+  - feature: H4
+    to: XY-010
+    hardware:
+      screw: M3x12
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: -Y
+  - feature: H6
+    to: XY-010
+    hardware:
+      screw: M3x12
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: -Y
+  - feature: H14
+    to: XY-011
+    hardware: null
+    note: Central dual-bushing retention (H14, H16) / optional
+  - feature: H16
+    to: XY-011
+    hardware: null
+    note: Central dual-bushing retention (H14, H16) / optional
+  - feature: H23
+    to: EL-END-X
+    hardware: null
+    note: X endstop PCB holes (H23, H24, H25) - verify exact switch
+  - feature: H24
+    to: EL-END-X
+    hardware: null
+    note: X endstop PCB hole
+  - feature: H25
+    to: EL-END-X
+    hardware: null
+    note: X endstop PCB hole
+  images:
+  - Images/MyOwn/WhatsApp Image 2026-12-29 at 9.29.24 PM.jpeg
+  - Images/Original/X_carriage.jpg
+  - Images/Original/X_carriage_front.jpg
+  - Images/Original/X_carriage_side.jpg
+  - Images/Original/X_carriage_top.jpg
+  notes:
+  - Installed in olive green. Two X-rod bearing seats at Y=+/-25.75 (51.50 mm pitch),
+    dia 15.50 mm.
+- id: XY-010
+  name: X carriage belt clamp
+  status: active
+  stl: Original/X_Carriage_beltclamp.stl
+  qty: 1
+  mirror_of: null
+  function: Pinches both GT2 belt ends against X_Carriage_v1.2 toothed clamp slots.
+  bbox_mm:
+    x: 6.0
+    y: 32.0
+    z: 2.5
+    source: STL
+  local_origin_bbox_min_mm:
+  - -3.0
+  - -16.0
+  - 0.0
+  volume_mm3: 413.7
+  watertight: true
+  pose_global:
+    position_mm:
+    - 145.0
+    - 170.0
+    - 302.0
+    rotation_deg:
+    - 90
+    - 0
+    - 0
+    source: EST
+    tolerance_mm: 20
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - -0.0
+    - -13.25
+    - 1.5
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.0
+    depth_mm: 2.0
+    span_local_mm:
+    - 0.5
+    - 2.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - 0.0
+    - -0.0
+    - 1.5
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.0
+    depth_mm: 2.0
+    span_local_mm:
+    - 0.5
+    - 2.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H3
+    type: cylindrical_hole
+    center_local_mm:
+    - 0.0
+    - 13.25
+    - 1.5
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.0
+    depth_mm: 2.0
+    span_local_mm:
+    - 0.5
+    - 2.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H1
+    to: XY-009
+    hardware: null
+    note: Mated via XY-009 H2/H4/H6 M3x12 screws
+  - feature: H2
+    to: XY-009
+    hardware: null
+    note: Mated via XY-009
+  - feature: H3
+    to: XY-009
+    hardware: null
+    note: Mated via XY-009
+  images:
+  - Images/Original/X_carriage.jpg
+  notes:
+  - Verify qty (1 vs 2) — Original X_carriage.jpg shows 1 clamp bar with 3 M3 screws
+    and zip-tied belt loops.
+- id: XY-011
+  name: Dual bushing holder (X carriage)
+  status: active
+  stl: Original/Dual_bushing_holder.stl
+  qty: 2
+  mirror_of: null
+  function: Holds 10x12 mm bronze/polymer bushings inside X_Carriage_v1.2 15.50 mm
+    cradles (one per X rod).
+  bbox_mm:
+    x: 29.0
+    y: 15.0
+    z: 40.0
+    source: STL
+  local_origin_bbox_min_mm:
+  - -14.5
+  - -7.5
+  - 0.0
+  volume_mm3: 2766.2
+  watertight: true
+  pose_global:
+    position_mm:
+    - 170.0
+    - 170.0
+    - 327.75
+    rotation_deg:
+    - 0
+    - 90
+    - 0
+    source: EST
+    tolerance_mm: 20
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - -11.25
+    - 0.0
+    - 20.0
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 3.3
+    depth_mm: 2.0
+    span_local_mm:
+    - -1.0
+    - 1.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - 11.25
+    - 0.0
+    - 4.75
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 3.3
+    depth_mm: 2.0
+    span_local_mm:
+    - -1.0
+    - 1.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H3
+    type: cylindrical_hole
+    center_local_mm:
+    - 11.25
+    - 0.0
+    - 35.25
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 3.3
+    depth_mm: 2.0
+    span_local_mm:
+    - -1.0
+    - 1.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H4
+    type: cylindrical_hole
+    center_local_mm:
+    - -0.0
+    - 0.0
+    - 20.0
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 12.3
+    depth_mm: 40.0
+    span_local_mm:
+    - 0.0
+    - 40.0
+    coverage_deg: 358.6
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H4
+    to: HW-BUSH-X
+    hardware: null
+    note: 12.30 mm ID bore (10x12 mm bushing OD 12.00 mm + 0.30 mm); OD 15.00 mm fits
+      15.50 mm seat in XY-009
+  - feature: H1
+    to: XY-009
+    hardware: null
+    note: Mated via XY-009 M3 screws
+  - feature: H2
+    to: XY-009
+    hardware: null
+    note: Mated via XY-009 M3 screws
+  - feature: H3
+    to: XY-009
+    hardware: null
+    note: Mated via XY-009 M3 screws
+  images:
+  - Images/Original/X_carriage.jpg
+  - Images/Original/X_carriage_top.jpg
+  notes:
+  - Not directly visible in MyOwn photos; verify whether installed printer uses bushings
+    or LM8UU on 8 mm X rods.
+- id: Z-001
+  name: Z carriage (original — currently installed)
+  status: installed_legacy
+  stl: Original/Z_Carriage_v1.1.stl
+  qty: 2
+  mirror_of: null
+  function: Currently installed bed-carriage block clamping one LM12LUU (57 mm) bearing
+    onto each 12 mm Z smooth rod.
+  bbox_mm:
+    x: 42.0
+    y: 63.0
+    z: 12.0
+    source: STL
+  local_origin_bbox_min_mm:
+  - -13.5
+  - -89.5
+  - 0.0
+  volume_mm3: 12660.7
+  watertight: true
+  pose_global:
+    position_mm:
+    - 92.5
+    - 299.25
+    - 190.0
+    rotation_deg:
+    - 90
+    - 0
+    - 0
+    source: EST
+    tolerance_mm: 20
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - -8.5
+    - -58.0
+    - 2.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 5.3
+    depth_mm: 4.5
+    span_local_mm:
+    - 0.5
+    - 5.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - -5.5
+    - -72.75
+    - 6.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 11.5
+    span_local_mm:
+    - 0.5
+    - 12.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H3
+    type: cylindrical_hole
+    center_local_mm:
+    - -5.5
+    - -43.5
+    - 6.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 11.5
+    span_local_mm:
+    - 0.5
+    - 12.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H4
+    type: cylindrical_hole
+    center_local_mm:
+    - 20.5
+    - -72.75
+    - 6.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 11.5
+    span_local_mm:
+    - 0.5
+    - 12.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H5
+    type: cylindrical_hole
+    center_local_mm:
+    - 20.5
+    - -43.5
+    - 6.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 11.5
+    span_local_mm:
+    - 0.5
+    - 12.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H6
+    type: cylindrical_hole
+    center_local_mm:
+    - 23.5
+    - -58.0
+    - 2.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 5.3
+    depth_mm: 4.5
+    span_local_mm:
+    - 0.5
+    - 5.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: S7
+    type: semicircular_seat_or_bore
+    center_local_mm:
+    - 7.5
+    - -58.0
+    - 12.0
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 21.3
+    depth_mm: 57.4
+    coverage_deg: 76.4
+    rms_mm: 0.0
+    source: STL
+  - id: S8
+    type: semicircular_seat_or_bore
+    center_local_mm:
+    - 7.5
+    - -27.9
+    - 12.0
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 13.0
+    depth_mm: 2.8
+    coverage_deg: 73.1
+    rms_mm: 0.0
+    source: STL
+  - id: S9
+    type: semicircular_seat_or_bore
+    center_local_mm:
+    - 7.5
+    - -88.1
+    - 12.0
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 13.0
+    depth_mm: 2.8
+    coverage_deg: 73.1
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H1
+    to: FRM-BED
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: +Y
+    note: 32.00 mm horizontal pitch
+  - feature: H6
+    to: FRM-BED
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: +Y
+  - feature: H2
+    to: Z-002
+    hardware:
+      screw: M3x20
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: -Y
+    note: Zip-tied in user's MyOwn photos instead of M3 bolts!
+  - feature: H3
+    to: Z-002
+    hardware:
+      screw: M3x20
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: -Y
+  - feature: H4
+    to: Z-002
+    hardware:
+      screw: M3x20
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: -Y
+  - feature: H5
+    to: Z-002
+    hardware:
+      screw: M3x20
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: -Y
+  - feature: S7
+    to: HW-LM12LUU
+    hardware: null
+    note: 21.30 mm cradle dia, 57.40 mm span (LM12LUU 12x21x57 mm); rod offset 12.00
+      mm from flange face
+  images:
+  - Images/MyOwn/WhatsApp Image 2026-12-29 at 9.29.16 PM (2).jpeg
+  - Images/MyOwn/WhatsApp Image 2026-12-29 at 9.29.17 PM (1).jpeg
+  - Images/Original/Z_and_Bed.jpg
+  - Images/Original/Z_motor.jpg
+  notes:
+  - Currently installed in olive green with zip-ties holding LM12LUU bearings. Superseded
+    by Z-003 redesign.
+  - 'STL slight asymmetry: clamp holes at Y=-72.75 and -43.50 around center -58.00
+    (0.25 mm difference).'
+- id: Z-002
+  name: Z carriage clamp (original — currently installed)
+  status: installed_legacy
+  stl: Original/Z_Carriage_clamp_v1.1.stl
+  qty: 4
+  mirror_of: null
+  function: Half-round clamp retaining LM12LUU bearing in Z-001 cradle (2 per carriage).
+  bbox_mm:
+    x: 32.0
+    y: 13.5
+    z: 12.0
+    source: STL
+  local_origin_bbox_min_mm:
+  - -16.0
+  - 0.0
+  - 0.0
+  volume_mm3: 1770.0
+  watertight: true
+  pose_global:
+    position_mm:
+    - 92.5
+    - 299.25
+    - 204.75
+    rotation_deg:
+    - 0
+    - 0
+    - 0
+    source: EST
+    tolerance_mm: 20
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - -13.0
+    - 2.5
+    - 6.0
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 3.3
+    depth_mm: 5.0
+    span_local_mm:
+    - 0.0
+    - 5.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - 13.0
+    - 2.5
+    - 6.0
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 3.3
+    depth_mm: 5.0
+    span_local_mm:
+    - 0.0
+    - 5.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: S3
+    type: semicircular_seat_or_bore
+    center_local_mm:
+    - 0.0
+    - -0.0
+    - 6.0
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 21.0
+    depth_mm: 12.0
+    coverage_deg: 73.1
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H1
+    to: Z-001
+    hardware: null
+    note: Mated via Z-001 M3x20 (zip-tied in user's current build)
+  - feature: H2
+    to: Z-001
+    hardware: null
+    note: Mated via Z-001 M3x20
+  images:
+  - Images/MyOwn/WhatsApp Image 2026-12-29 at 9.29.17 PM (1).jpeg
+  - Images/Original/Z_and_Bed.jpg
+  notes:
+  - 21.00 mm inner cradle dia, 26.00 mm hole pitch. Replaced by monolithic Z-003.
+- id: Z-003
+  name: Z carriage with printed compliant bushing (REDESIGN)
+  status: redesign_target
+  stl: HyperCube_Z_Carriage_Printed_Bushing.stl
+  qty: 2
+  mirror_of: null
+  function: Drop-in monolithic replacement for Z-001 + 2x Z-002 + LM12LUU bearing.
+    Integrates 12-tooth radial compliant bushing tuned for 12 mm smooth rod.
+  bbox_mm:
+    x: 43.0
+    y: 22.62
+    z: 45.0
+    source: STL
+  local_origin_bbox_min_mm:
+  - -21.5
+  - -12.0
+  - -0.0
+  volume_mm3: 17738.5
+  watertight: true
+  pose_global:
+    position_mm:
+    - 92.5
+    - 299.25
+    - 190.0
+    rotation_deg:
+    - 0
+    - 0
+    - 0
+    source: EST
+    tolerance_mm: 20
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - -16.0
+    - -9.5
+    - 22.51
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 5.41
+    depth_mm: 5.0
+    span_local_mm:
+    - -12.0
+    - -7.0
+    coverage_deg: 300.9
+    rms_mm: 0.0095
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - 16.0
+    - -9.5
+    - 22.51
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 5.41
+    depth_mm: 5.0
+    span_local_mm:
+    - -12.0
+    - -7.0
+    coverage_deg: 299.8
+    rms_mm: 0.0095
+    source: STL
+  connections:
+  - feature: H1
+    to: FRM-BED
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: +Y
+    note: 'CAD exact: 5.40 mm teardrop hole, 32.00 mm pitch, 5.00 mm flange'
+  - feature: H2
+    to: FRM-BED
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: +Y
+  images:
+  - HyperCube_Z_Carriage_Printed_Bushing_iso.png
+  - Printed/WhatsApp Image 2026-12-28 at 9.53.21 PM.jpeg
+  - Printed/WhatsApp Image 2026-12-28 at 9.53.23 PM.jpeg
+  - Printed/WhatsApp Image 2026-12-28 at 9.53.24 PM.jpeg
+  notes:
+  - 'CAD source: HyperCube_Z_Carriage_Printed_Bushing.sc / .step (outranks STL). Exact
+    copy of stl/L45/HyperCube_Z_Carriage_12mm_L45_bore_12.45mm.stl.'
+  - 'CAD params: rod_d=12.00, radial_clr=0.225 (bore_d=12.45 mm), n_teeth=12, tooth_w=1.80,
+    tooth_depth=1.60, carriage_L=45.00, rod_offset=12.00, mount_pitch=32.00, mount_hole_d=5.40,
+    flange_t=5.00 mm.'
+  - Matches Z-001 critical interface (rod_offset=12.00 mm, mount_pitch=32.00 mm, flange_t=5.00
+    mm) to 0.00 mm; 18.00 mm shorter axially (45 vs 63 mm).
+- id: Z-004
+  name: Z motor mount
+  status: active
+  stl: Original/Z_Motor_v1.1.stl
+  qty: 1
+  mirror_of: null
+  function: Mounts Z-axis NEMA 17 stepper to rear bottom 2020 extrusion; places leadscrew
+    22.50 mm in front of inner frame face.
+  bbox_mm:
+    x: 79.0
+    y: 64.0
+    z: 25.0
+    source: STL
+  local_origin_bbox_min_mm:
+  - -39.5
+  - -42.5
+  - 0.0
+  volume_mm3: 19256.1
+  watertight: true
+  pose_global:
+    position_mm:
+    - 170.0
+    - 300.5
+    - 20.0
+    rotation_deg:
+    - 0
+    - 0
+    - 0
+    source: EST
+    tolerance_mm: 15
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - -32.5
+    - -20.0
+    - 15.0
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 5.3
+    depth_mm: 5.0
+    span_local_mm:
+    - -22.5
+    - -17.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - 32.5
+    - -20.0
+    - 15.0
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 5.3
+    depth_mm: 5.0
+    span_local_mm:
+    - -22.5
+    - -17.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H3
+    type: cylindrical_hole
+    center_local_mm:
+    - -15.5
+    - -15.5
+    - 3.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 5.5
+    span_local_mm:
+    - 0.5
+    - 6.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H4
+    type: cylindrical_hole
+    center_local_mm:
+    - -15.5
+    - 15.5
+    - 3.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 5.5
+    span_local_mm:
+    - 0.5
+    - 6.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H5
+    type: cylindrical_hole
+    center_local_mm:
+    - -0.0
+    - -0.0
+    - 3.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 22.2
+    depth_mm: 5.5
+    span_local_mm:
+    - 0.5
+    - 6.0
+    coverage_deg: 358.6
+    rms_mm: 0.0
+    source: STL
+  - id: H6
+    type: cylindrical_hole
+    center_local_mm:
+    - 15.5
+    - -15.5
+    - 3.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 5.5
+    span_local_mm:
+    - 0.5
+    - 6.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H7
+    type: cylindrical_hole
+    center_local_mm:
+    - 15.5
+    - 15.5
+    - 3.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 5.5
+    span_local_mm:
+    - 0.5
+    - 6.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H1
+    to: FRM-BOT-REAR
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: -Y
+    note: 65.00 mm pitch
+  - feature: H2
+    to: FRM-BOT-REAR
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: -Y
+  - feature: H3
+    to: EL-003
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: motor thread
+    insert_from: +Z
+  - feature: H4
+    to: EL-003
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: motor thread
+    insert_from: +Z
+  - feature: H6
+    to: EL-003
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: motor thread
+    insert_from: +Z
+  - feature: H7
+    to: EL-003
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: motor thread
+    insert_from: +Z
+  - feature: H5
+    to: EL-003
+    hardware: null
+    note: 22.20 mm clearance bore for NEMA 17 pilot boss
+  images:
+  - Images/Original/Z_motor.jpg
+  - Images/Original/rear_view.jpg
+  notes:
+  - Not clearly visible in MyOwn photos; verify mounting orientation on user's bottom
+    rear rail.
+- id: Z-005
+  name: Z leadscrew nut mount
+  status: active
+  stl: Original/Z_nut_mount_v1.1.stl
+  qty: 1
+  mirror_of: null
+  function: Holds T8 brass flanged leadscrew nut on the bed's rear transverse 2020
+    extrusion.
+  bbox_mm:
+    x: 42.0
+    y: 47.0
+    z: 25.0
+    source: STL
+  local_origin_bbox_min_mm:
+  - -21.0
+  - -29.0
+  - 0.0
+  volume_mm3: 8170.1
+  watertight: true
+  pose_global:
+    position_mm:
+    - 170.0
+    - 293.5
+    - 190.0
+    rotation_deg:
+    - 0
+    - 0
+    - 0
+    source: EST
+    tolerance_mm: 20
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - -13.5
+    - -6.5
+    - 15.0
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 5.3
+    depth_mm: 5.0
+    span_local_mm:
+    - -9.0
+    - -4.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - 13.5
+    - -6.5
+    - 15.0
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 5.3
+    depth_mm: 5.0
+    span_local_mm:
+    - -9.0
+    - -4.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H3
+    type: cylindrical_hole
+    center_local_mm:
+    - -5.66
+    - 1.34
+    - 2.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 3.5
+    span_local_mm:
+    - 0.5
+    - 4.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H4
+    type: cylindrical_hole
+    center_local_mm:
+    - -5.66
+    - 12.66
+    - 2.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 3.5
+    span_local_mm:
+    - 0.5
+    - 4.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H5
+    type: cylindrical_hole
+    center_local_mm:
+    - 0.0
+    - 7.0
+    - 2.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 10.3
+    depth_mm: 3.5
+    span_local_mm:
+    - 0.5
+    - 4.0
+    coverage_deg: 358.6
+    rms_mm: 0.0
+    source: STL
+  - id: H6
+    type: cylindrical_hole
+    center_local_mm:
+    - 5.66
+    - 1.34
+    - 2.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 3.5
+    span_local_mm:
+    - 0.5
+    - 4.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H7
+    type: cylindrical_hole
+    center_local_mm:
+    - 5.66
+    - 12.66
+    - 2.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 3.5
+    span_local_mm:
+    - 0.5
+    - 4.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H1
+    to: FRM-BED
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: +Y
+    note: 27.00 mm pitch
+  - feature: H2
+    to: FRM-BED
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: +Y
+  - feature: H3
+    to: HW-Z-NUT
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: +Z
+    note: 16.00 mm BCD (4x M3 at +/-5.66 mm)
+  - feature: H4
+    to: HW-Z-NUT
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: +Z
+  - feature: H6
+    to: HW-Z-NUT
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: +Z
+  - feature: H7
+    to: HW-Z-NUT
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: +Z
+  - feature: H5
+    to: HW-Z-NUT
+    hardware: null
+    note: '10.30 mm bore for T8 nut barrel (CAD: 10.20 mm); 22.00 mm flange recess'
+  images:
+  - Images/Original/Z_motor.jpg
+  - Images/Original/top.jpg
+  notes:
+  - Exact match to CAD/LeadScrew Nut 8mm x 2mmPitch.STEP (22.00 mm flange OD, 10.20
+    mm barrel OD).
+- id: Z-006
+  name: Z shaft clamp
+  status: active
+  stl: Original/Z_Shaft_Clamp_v1.2.stl
+  qty: 4
+  mirror_of: null
+  function: Anchors top and bottom ends of both 12 mm Z smooth rods to the rear 2020
+    extrusions.
+  bbox_mm:
+    x: 18.5
+    y: 53.0
+    z: 25.0
+    source: STL
+  local_origin_bbox_min_mm:
+  - -9.25
+  - -42.5
+  - 0.0
+  volume_mm3: 5812.0
+  watertight: true
+  pose_global:
+    position_mm:
+    - 92.5
+    - 298.0
+    - 330.0
+    rotation_deg:
+    - 0
+    - 0
+    - 0
+    source: EST
+    tolerance_mm: 15
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - -2.62
+    - -10.5
+    - 3.5
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 3.3
+    depth_mm: 10.25
+    span_local_mm:
+    - -7.75
+    - 2.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - 6.75
+    - -10.5
+    - 3.5
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 3.3
+    depth_mm: 5.0
+    span_local_mm:
+    - 4.25
+    - 9.25
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H3
+    type: cylindrical_hole
+    center_local_mm:
+    - 0.0
+    - -32.5
+    - 2.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 5.3
+    depth_mm: 4.5
+    span_local_mm:
+    - 0.5
+    - 5.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: S4
+    type: semicircular_seat_or_bore
+    center_local_mm:
+    - -0.0
+    - 1.25
+    - 3.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 12.3
+    depth_mm: 6.5
+    coverage_deg: 75.7
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H3
+    to: FRM-TOP-REAR
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: +Z
+  - feature: H1
+    to: HW-ZROD
+    hardware:
+      screw: M3x16
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: +X
+    note: Pinch clamp bolt (paired with H2)
+  - feature: H2
+    to: HW-ZROD
+    hardware: null
+    note: Paired with H1
+  images:
+  - Images/MyOwn/WhatsApp Image 2026-12-29 at 9.29.16 PM (1).jpeg
+  - Images/MyOwn/WhatsApp Image 2026-12-29 at 9.29.17 PM (2).jpeg
+  - Images/Original/rear_view.jpg
+  notes:
+  - 'Top clamps installed in olive green. Bore 12.30 mm (intent: 12 mm smooth rod).'
+- id: Z-007
+  name: Z endstop mount
+  status: active
+  stl: Original/Z_EndStop_v1.2.stl
+  qty: 1
+  mirror_of: null
+  function: Clamps mechanical Z-min microswitch PCB onto a 12 mm Z smooth rod.
+  bbox_mm:
+    x: 40.0
+    y: 16.0
+    z: 21.9
+    source: STL
+  local_origin_bbox_min_mm:
+  - -35.0
+  - -8.0
+  - 0.0
+  volume_mm3: 4549.2
+  watertight: true
+  pose_global:
+    position_mm:
+    - 247.5
+    - 299.25
+    - 295.0
+    rotation_deg:
+    - 0
+    - 0
+    - 0
+    source: EST
+    tolerance_mm: 25
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - -8.75
+    - -3.0
+    - 19.5
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 3.0
+    depth_mm: 2.5
+    span_local_mm:
+    - -10.0
+    - -7.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - -3.25
+    - -3.0
+    - 19.5
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 3.0
+    depth_mm: 2.5
+    span_local_mm:
+    - -4.5
+    - -2.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H3
+    type: cylindrical_hole
+    center_local_mm:
+    - -33.0
+    - 6.0
+    - 2.62
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.0
+    depth_mm: 4.75
+    span_local_mm:
+    - 0.25
+    - 5.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H4
+    type: cylindrical_hole
+    center_local_mm:
+    - -14.0
+    - 6.0
+    - 2.62
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.0
+    depth_mm: 4.75
+    span_local_mm:
+    - 0.25
+    - 5.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: S5
+    type: semicircular_seat_or_bore
+    center_local_mm:
+    - -6.0
+    - -3.0
+    - 11.0
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 12.0
+    depth_mm: 10.0
+    coverage_deg: 76.9
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H1
+    to: HW-ZROD
+    hardware:
+      screw: M3x12
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: +X
+    note: Pinch bolt (paired with H2)
+  - feature: H2
+    to: HW-ZROD
+    hardware: null
+    note: Paired with H1
+  - feature: H3
+    to: EL-END-Z
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: +Z
+  - feature: H4
+    to: EL-END-Z
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: +Z
+  images:
+  - Images/Original/Z_endstop.jpg
+  notes:
+  - Not clearly visible in MyOwn photos; verify whether user uses mechanical Z-min
+    switch.
+- id: Z-008
+  name: Z endstop adjust block
+  status: active
+  stl: Original/Z_EndStop_Adjust_v1.1.stl
+  qty: 1
+  mirror_of: null
+  function: Mounts spring-loaded M3 adjustment screw to bed rail to trigger Z endstop.
+  bbox_mm:
+    x: 20.0
+    y: 23.0
+    z: 20.0
+    source: STL
+  local_origin_bbox_min_mm:
+  - -7.75
+  - -18.25
+  - 0.0
+  volume_mm3: 3642.0
+  watertight: true
+  pose_global:
+    position_mm:
+    - 247.5
+    - 319.25
+    - 200.0
+    rotation_deg:
+    - 0
+    - 0
+    - 0
+    source: EST
+    tolerance_mm: 25
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - -5.25
+    - -0.25
+    - 10.0
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 5.3
+    depth_mm: 5.0
+    span_local_mm:
+    - -7.75
+    - -2.75
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - 5.62
+    - -15.25
+    - 12.5
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 3.0
+    depth_mm: 2.75
+    span_local_mm:
+    - 4.25
+    - 7.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H3
+    type: cylindrical_hole
+    center_local_mm:
+    - 10.88
+    - -15.25
+    - 12.5
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 3.0
+    depth_mm: 2.75
+    span_local_mm:
+    - 9.5
+    - 12.25
+    coverage_deg: 357.4
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H1
+    to: FRM-BED
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: -X
+  - feature: H2
+    to: HW-ZADJ
+    hardware:
+      screw: M3x25
+      head: pan/socket
+      washer: 0
+      nut: M3 hex nut
+    insert_from: +Z
+    note: Spring-loaded adjustment screw (paired with H3)
+  - feature: H3
+    to: HW-ZADJ
+    hardware: null
+    note: Paired with H2
+  images:
+  - Images/Original/Z_motor.jpg
+  notes:
+  - MyOwn 9.29.16 PM (2) shows a simpler white block on the rod above Z-001 — verify
+    if this matches Z-008 or is a custom spacer.
+- id: BED-001
+  name: Bed support bracket
+  status: active
+  stl: Original/Bed_Support_v1.1.stl
+  qty: 4
+  mirror_of: null
+  function: Bolts to 2020 bed rails (4 corners) to hold M3 bed-leveling springs and
+    screws under heated bed.
+  bbox_mm:
+    x: 40.0
+    y: 25.0
+    z: 10.0
+    source: STL
+  local_origin_bbox_min_mm:
+  - -15.0
+  - 0.0
+  - -0.0
+  volume_mm3: 2513.9
+  watertight: true
+  pose_global:
+    position_mm:
+    - 112.5
+    - 179.25
+    - 190.0
+    rotation_deg:
+    - 0
+    - 0
+    - 0
+    source: EST
+    tolerance_mm: 30
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - 2.5
+    - 15.0
+    - 5.0
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 5.3
+    depth_mm: 5.0
+    span_local_mm:
+    - -0.0
+    - 5.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - -11.5
+    - 22.75
+    - 5.0
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 3.3
+    depth_mm: 4.5
+    span_local_mm:
+    - 20.5
+    - 25.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H1
+    to: FRM-BED
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: +X
+  - feature: H2
+    to: HW-BED-PLATE
+    hardware:
+      screw: M3x30
+      head: countersunk/socket
+      washer: 0
+      nut: M3 wing/thumb nut
+    insert_from: -Z
+    note: With bed leveling spring
+  images:
+  - Images/Original/Z_and_Bed.jpg
+  - Images/Original/underside_view.jpg
+  notes:
+  - Not visible in MyOwn photos; verify exact count and bed rail spacing.
+- id: HE-001
+  name: E3D hotend mount
+  status: active
+  stl: Original/E3D_mount_v1.1.stl
+  qty: 1
+  mirror_of: null
+  function: Adapts X_Carriage_v1.2 (17x19 mm pattern) to E3D V6 groove mount, 5015
+    blower, and optional fan duct / probe mount.
+  bbox_mm:
+    x: 45.0
+    y: 84.5
+    z: 32.5
+    source: STL
+  local_origin_bbox_min_mm:
+  - -22.5
+  - -30.5
+  - 0.0
+  volume_mm3: 22731.8
+  watertight: true
+  pose_global:
+    position_mm:
+    - 170.0
+    - 145.0
+    - 302.0
+    rotation_deg:
+    - 90
+    - 0
+    - 0
+    source: EST
+    tolerance_mm: 25
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - 17.0
+    - -25.37
+    - 3.75
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 3.3
+    depth_mm: 1.0
+    span_local_mm:
+    - 16.5
+    - 17.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - 17.0
+    - -18.02
+    - 3.75
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 3.3
+    depth_mm: 1.0
+    span_local_mm:
+    - 16.5
+    - 17.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H3
+    type: cylindrical_hole
+    center_local_mm:
+    - 21.3
+    - -25.37
+    - 3.75
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 3.3
+    depth_mm: 2.4
+    span_local_mm:
+    - 20.1
+    - 22.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H4
+    type: cylindrical_hole
+    center_local_mm:
+    - 21.3
+    - -18.02
+    - 3.75
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 3.3
+    depth_mm: 2.4
+    span_local_mm:
+    - 20.1
+    - 22.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H5
+    type: cylindrical_hole
+    center_local_mm:
+    - -13.5
+    - -18.5
+    - 3.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 2.9
+    depth_mm: 6.5
+    span_local_mm:
+    - 0.5
+    - 7.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H6
+    type: cylindrical_hole
+    center_local_mm:
+    - -13.0
+    - 0.0
+    - 21.5
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 6.0
+    span_local_mm:
+    - 18.5
+    - 24.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H7
+    type: cylindrical_hole
+    center_local_mm:
+    - -13.0
+    - -0.0
+    - 30.65
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 3.7
+    span_local_mm:
+    - 28.8
+    - 32.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H8
+    type: cylindrical_hole
+    center_local_mm:
+    - -8.5
+    - -9.5
+    - 1.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 2.5
+    span_local_mm:
+    - 0.5
+    - 3.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H9
+    type: cylindrical_hole
+    center_local_mm:
+    - -8.5
+    - 9.5
+    - 1.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 2.5
+    span_local_mm:
+    - 0.5
+    - 3.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H10
+    type: cylindrical_hole
+    center_local_mm:
+    - -5.75
+    - 49.5
+    - 3.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 4.5
+    depth_mm: 6.5
+    span_local_mm:
+    - 0.5
+    - 7.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H11
+    type: cylindrical_hole
+    center_local_mm:
+    - 8.5
+    - -9.5
+    - 1.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 2.5
+    span_local_mm:
+    - 0.5
+    - 3.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H12
+    type: cylindrical_hole
+    center_local_mm:
+    - 8.5
+    - 9.5
+    - 1.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 2.5
+    span_local_mm:
+    - 0.5
+    - 3.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H13
+    type: cylindrical_hole
+    center_local_mm:
+    - 13.0
+    - 0.0
+    - 21.5
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 6.0
+    span_local_mm:
+    - 18.5
+    - 24.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H14
+    type: cylindrical_hole
+    center_local_mm:
+    - 13.0
+    - -0.0
+    - 30.65
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 3.7
+    span_local_mm:
+    - 28.8
+    - 32.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H15
+    type: cylindrical_hole
+    center_local_mm:
+    - 13.5
+    - -18.5
+    - 3.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 2.9
+    depth_mm: 6.5
+    span_local_mm:
+    - 0.5
+    - 7.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: S16
+    type: semicircular_seat_or_bore
+    center_local_mm:
+    - -0.0
+    - -0.5
+    - 33.0
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 12.2
+    depth_mm: 5.0
+    coverage_deg: 76.0
+    rms_mm: 0.0
+    source: STL
+  - id: S17
+    type: semicircular_seat_or_bore
+    center_local_mm:
+    - 0.0
+    - 4.0
+    - 33.0
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 16.2
+    depth_mm: 4.0
+    coverage_deg: 75.7
+    rms_mm: 0.0
+    source: STL
+  - id: S18
+    type: semicircular_seat_or_bore
+    center_local_mm:
+    - 0.0
+    - -4.5
+    - 33.0
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 16.2
+    depth_mm: 3.0
+    coverage_deg: 75.7
+    rms_mm: 0.0
+    source: STL
+  - id: S19
+    type: semicircular_seat_or_bore
+    center_local_mm:
+    - -13.02
+    - 1.18
+    - 26.3
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 8.31
+    depth_mm: 3.6
+    coverage_deg: 91.8
+    rms_mm: 0.0516
+    source: STL
+  - id: S20
+    type: semicircular_seat_or_bore
+    center_local_mm:
+    - 13.02
+    - 1.18
+    - 26.3
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 8.31
+    depth_mm: 3.6
+    coverage_deg: 91.8
+    rms_mm: 0.0516
+    source: STL
+  connections:
+  - feature: H8
+    to: XY-009
+    hardware: null
+    note: Mated via XY-009 M3x12 (H8,H9,H11,H12)
+  - feature: H9
+    to: XY-009
+    hardware: null
+    note: Mated via XY-009
+  - feature: H11
+    to: XY-009
+    hardware: null
+    note: Mated via XY-009
+  - feature: H12
+    to: XY-009
+    hardware: null
+    note: Mated via XY-009
+  - feature: H6
+    to: HE-002
+    hardware:
+      screw: M3x25
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: -Y
+    note: 26.00 mm pitch groove clamp (H6/H7 + H13/H14)
+  - feature: H7
+    to: HE-002
+    hardware: null
+    note: Collinear with H6
+  - feature: H13
+    to: HE-002
+    hardware:
+      screw: M3x25
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: -Y
+  - feature: H14
+    to: HE-002
+    hardware: null
+    note: Collinear with H13
+  - feature: H5
+    to: HE-004
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: -Y
+    note: Fan duct mounts (not installed in MyOwn 9.29.24 PM)
+  - feature: H15
+    to: HE-004
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: -Y
+  - feature: H10
+    to: EL-FAN-5015
+    hardware:
+      screw: M4x20
+      head: socket cap
+      washer: 0
+      nut: M4 hex nut
+    insert_from: -Y
+    note: 4.50 mm M4 hole for 5015 blower fan
+  - feature: H1
+    to: HE-003
+    hardware: null
+    note: Optional sensor mount holes (H1..H4, unused in MyOwn 9.29.24 PM)
+  - feature: H2
+    to: HE-003
+    hardware: null
+    note: Optional sensor mount
+  - feature: H3
+    to: HE-003
+    hardware: null
+    note: Optional sensor mount
+  - feature: H4
+    to: HE-003
+    hardware: null
+    note: Optional sensor mount
+  images:
+  - Images/MyOwn/WhatsApp Image 2026-12-29 at 9.29.24 PM.jpeg
+  - Images/Original/X_carriage_front.jpg
+  - Images/Original/X_carriage_side.jpg
+  notes:
+  - Installed in white on user's printer. Groove mount collars 16.20 mm, neck 12.20
+    mm (E3D V6 standard).
+- id: HE-002
+  name: E3D groove clamp
+  status: active
+  stl: Original/E3D_clamp.stl
+  qty: 1
+  mirror_of: null
+  function: Front clamping cap securing E3D V6 heatsink groove to HE-001.
+  bbox_mm:
+    x: 38.0
+    y: 12.0
+    z: 11.75
+    source: STL
+  local_origin_bbox_min_mm:
+  - -19.0
+  - -6.0
+  - 0.0
+  volume_mm3: 3934.4
+  watertight: true
+  pose_global:
+    position_mm:
+    - 170.0
+    - 133.0
+    - 302.0
+    rotation_deg:
+    - 90
+    - 0
+    - 0
+    source: EST
+    tolerance_mm: 25
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - -13.0
+    - 0.0
+    - 1.88
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 6.5
+    depth_mm: 2.75
+    span_local_mm:
+    - 0.5
+    - 3.25
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - -13.0
+    - 0.0
+    - 8.38
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.0
+    depth_mm: 6.75
+    span_local_mm:
+    - 5.0
+    - 11.75
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H3
+    type: cylindrical_hole
+    center_local_mm:
+    - 13.0
+    - 0.0
+    - 1.88
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 6.5
+    depth_mm: 2.75
+    span_local_mm:
+    - 0.5
+    - 3.25
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H4
+    type: cylindrical_hole
+    center_local_mm:
+    - 13.0
+    - 0.0
+    - 8.38
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.0
+    depth_mm: 6.75
+    span_local_mm:
+    - 5.0
+    - 11.75
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: S5
+    type: semicircular_seat_or_bore
+    center_local_mm:
+    - -0.0
+    - 4.0
+    - 12.0
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 16.2
+    depth_mm: 4.0
+    coverage_deg: 75.8
+    rms_mm: 0.0
+    source: STL
+  - id: S6
+    type: semicircular_seat_or_bore
+    center_local_mm:
+    - 0.0
+    - -4.5
+    - 12.0
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 16.2
+    depth_mm: 3.0
+    coverage_deg: 75.8
+    rms_mm: 0.0
+    source: STL
+  - id: S7
+    type: semicircular_seat_or_bore
+    center_local_mm:
+    - -0.0
+    - -0.5
+    - 12.0
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 12.2
+    depth_mm: 5.0
+    coverage_deg: 75.3
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H1
+    to: HE-001
+    hardware: null
+    note: Mated via HE-001 M3x25 (H1/H2 hex nut traps 6.50 mm AF)
+  - feature: H2
+    to: HE-001
+    hardware: null
+    note: Collinear with H1
+  - feature: H3
+    to: HE-001
+    hardware: null
+    note: Mated via HE-001 M3x25
+  - feature: H4
+    to: HE-001
+    hardware: null
+    note: Collinear with H3
+  images:
+  - Images/MyOwn/WhatsApp Image 2026-12-29 at 9.29.24 PM.jpeg
+  - Images/Original/X_carriage_front.jpg
+  notes:
+  - Installed in white on user's printer. Groove collars 16.20 mm, neck 12.20 mm.
+- id: HE-003
+  name: E3D inductive sensor mount
+  status: optional_not_installed
+  stl: Original/E3D_sensor_mount_v1.2.stl
+  qty: 1
+  mirror_of: null
+  function: Optional mount for 12 mm inductive bed-leveling probe (e.g. LJ12A3-4-Z/BX).
+  bbox_mm:
+    x: 16.16
+    y: 31.15
+    z: 13.0
+    source: STL
+  local_origin_bbox_min_mm:
+  - -8.01
+  - -8.15
+  - 0.0
+  volume_mm3: 2402.6
+  watertight: true
+  pose_global:
+    position_mm: UNKNOWN
+    rotation_deg:
+    - 0
+    - 0
+    - 0
+    source: UNKNOWN
+    tolerance_mm: null
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - -3.0
+    - 19.25
+    - 3.0
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 3.3
+    depth_mm: 5.0
+    span_local_mm:
+    - -5.5
+    - -0.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - -3.0
+    - 19.25
+    - 10.35
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 3.3
+    depth_mm: 5.0
+    span_local_mm:
+    - -5.5
+    - -0.5
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H3
+    type: cylindrical_hole
+    center_local_mm:
+    - 0.0
+    - 0.0
+    - 6.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 12.3
+    depth_mm: 12.5
+    span_local_mm:
+    - 0.5
+    - 13.0
+    coverage_deg: 358.6
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H1
+    to: HE-001
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: +X
+  - feature: H2
+    to: HE-001
+    hardware:
+      screw: M3x10
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: +X
+  - feature: H3
+    to: EL-PROBE
+    hardware: null
+    note: 12.30 mm bore for M12 threaded inductive probe + locknuts
+  images:
+  - Images/Original/sensor.png
+  notes:
+  - 'OPTIONAL/REFERENCE: NOT installed in MyOwn 9.29.24 PM. Configuration.h sets NOZZLE_TO_PROBE_OFFSET
+    {25, 8, 0}.'
+- id: HE-004
+  name: Part-cooling fan duct
+  status: optional_not_installed
+  stl: Original/Fan_Duct_v1.2.stl
+  qty: 1
+  mirror_of: null
+  function: Optional duct directing 5015 blower airflow toward nozzle tip.
+  bbox_mm:
+    x: 34.0
+    y: 58.01
+    z: 14.8
+    source: STL
+  local_origin_bbox_min_mm:
+  - -17.0
+  - -40.51
+  - 0.0
+  volume_mm3: 2943.7
+  watertight: true
+  pose_global:
+    position_mm: UNKNOWN
+    rotation_deg:
+    - 0
+    - 0
+    - 0
+    source: UNKNOWN
+    tolerance_mm: null
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - -13.5
+    - -4.0
+    - 2.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.0
+    depth_mm: 4.5
+    span_local_mm:
+    - 0.5
+    - 5.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - 13.5
+    - -4.0
+    - 2.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.0
+    depth_mm: 4.5
+    span_local_mm:
+    - 0.5
+    - 5.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H1
+    to: HE-001
+    hardware: null
+    note: Mated via HE-001 H5/H15 M3x10
+  - feature: H2
+    to: HE-001
+    hardware: null
+    note: Mated via HE-001
+  images:
+  - Images/Original/X_carriage_side.jpg
+  - Images/Original/sensor.png
+  notes:
+  - 'OPTIONAL/REFERENCE: NOT installed in MyOwn 9.29.24 PM.'
+- id: HE-005
+  name: Bowden extruder motor mount
+  status: reference_verify
+  stl: Original/Bowden_Motor_v1.1.stl
+  qty: 1
+  mirror_of: null
+  function: Mounts compact Bowden NEMA 17 extruder to upper 2020 frame rail.
+  bbox_mm:
+    x: 62.0
+    y: 47.0
+    z: 16.0
+    source: STL
+  local_origin_bbox_min_mm:
+  - 69.0
+  - 76.5
+  - 0.0
+  volume_mm3: 15220.6
+  watertight: false
+  pose_global:
+    position_mm: UNKNOWN
+    rotation_deg:
+    - 0
+    - 0
+    - 0
+    source: UNKNOWN
+    tolerance_mm: null
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - 82.25
+    - 107.25
+    - 8.5
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 10.15
+    depth_mm: 6.5
+    span_local_mm:
+    - 79.0
+    - 85.5
+    coverage_deg: 359.4
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - 82.25
+    - 107.25
+    - 8.5
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 9.04
+    depth_mm: 6.5
+    span_local_mm:
+    - 79.0
+    - 85.5
+    coverage_deg: 359.3
+    rms_mm: 0.0
+    source: STL
+  - id: H3
+    type: cylindrical_hole
+    center_local_mm:
+    - 89.4
+    - 107.25
+    - 8.5
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 4.4
+    depth_mm: 7.8
+    span_local_mm:
+    - 85.5
+    - 93.3
+    coverage_deg: 350.5
+    rms_mm: 0.0
+    source: STL
+  - id: H4
+    type: cylindrical_hole
+    center_local_mm:
+    - 94.83
+    - 107.25
+    - 8.5
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 2.5
+    depth_mm: 3.06
+    span_local_mm:
+    - 93.3
+    - 96.36
+    coverage_deg: 348.0
+    rms_mm: 0.0
+    source: STL
+  - id: H5
+    type: cylindrical_hole
+    center_local_mm:
+    - 105.17
+    - 107.25
+    - 8.5
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 2.5
+    depth_mm: 3.06
+    span_local_mm:
+    - 103.64
+    - 106.7
+    coverage_deg: 348.0
+    rms_mm: 0.0
+    source: STL
+  - id: H6
+    type: cylindrical_hole
+    center_local_mm:
+    - 110.6
+    - 107.25
+    - 8.5
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 4.4
+    depth_mm: 7.8
+    span_local_mm:
+    - 106.7
+    - 114.5
+    coverage_deg: 350.5
+    rms_mm: 0.0
+    source: STL
+  - id: H7
+    type: cylindrical_hole
+    center_local_mm:
+    - 117.75
+    - 107.25
+    - 8.5
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 10.15
+    depth_mm: 6.5
+    span_local_mm:
+    - 114.5
+    - 121.0
+    coverage_deg: 359.4
+    rms_mm: 0.0
+    source: STL
+  - id: H8
+    type: cylindrical_hole
+    center_local_mm:
+    - 117.75
+    - 107.25
+    - 8.5
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 9.04
+    depth_mm: 6.5
+    span_local_mm:
+    - 114.5
+    - 121.0
+    coverage_deg: 359.3
+    rms_mm: 0.0
+    source: STL
+  - id: H9
+    type: cylindrical_hole
+    center_local_mm:
+    - 74.0
+    - 79.0
+    - 8.0
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 5.3
+    depth_mm: 5.0
+    span_local_mm:
+    - 76.5
+    - 81.5
+    coverage_deg: 351.4
+    rms_mm: 0.0
+    source: STL
+  - id: H10
+    type: cylindrical_hole
+    center_local_mm:
+    - 110.62
+    - 113.95
+    - 8.5
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 3.3
+    depth_mm: 5.0
+    span_local_mm:
+    - 111.45
+    - 116.45
+    coverage_deg: 349.1
+    rms_mm: 0.0
+    source: STL
+  - id: H11
+    type: cylindrical_hole
+    center_local_mm:
+    - 110.62
+    - 120.1
+    - 8.5
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 3.3
+    depth_mm: 1.8
+    span_local_mm:
+    - 119.2
+    - 121.0
+    coverage_deg: 349.1
+    rms_mm: 0.0
+    source: STL
+  - id: H12
+    type: cylindrical_hole
+    center_local_mm:
+    - 126.0
+    - 79.0
+    - 8.0
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 5.3
+    depth_mm: 5.0
+    span_local_mm:
+    - 76.5
+    - 81.5
+    coverage_deg: 351.4
+    rms_mm: 0.0
+    source: STL
+  - id: H13
+    type: cylindrical_hole
+    center_local_mm:
+    - 84.5
+    - 87.0
+    - 3.2
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 5.6
+    span_local_mm:
+    - 0.4
+    - 6.0
+    coverage_deg: 349.1
+    rms_mm: 0.0
+    source: STL
+  - id: H14
+    type: cylindrical_hole
+    center_local_mm:
+    - 84.5
+    - 118.0
+    - 1.9
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 3.0
+    span_local_mm:
+    - 0.4
+    - 3.4
+    coverage_deg: 354.5
+    rms_mm: 0.0
+    source: STL
+  - id: H15
+    type: cylindrical_hole
+    center_local_mm:
+    - 84.5
+    - 118.0
+    - 12.25
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 7.5
+    span_local_mm:
+    - 8.5
+    - 16.0
+    coverage_deg: 354.4
+    rms_mm: 0.0
+    source: STL
+  - id: H16
+    type: cylindrical_hole
+    center_local_mm:
+    - 115.5
+    - 87.0
+    - 3.2
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 5.6
+    span_local_mm:
+    - 0.4
+    - 6.0
+    coverage_deg: 349.1
+    rms_mm: 0.0
+    source: STL
+  - id: H17
+    type: cylindrical_hole
+    center_local_mm:
+    - 115.5
+    - 118.0
+    - 8.2
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 15.6
+    span_local_mm:
+    - 0.4
+    - 16.0
+    coverage_deg: 349.1
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H9
+    to: FRM-TOP-RIGHT
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: +Y
+  - feature: H12
+    to: FRM-TOP-RIGHT
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: +Y
+  - feature: H13
+    to: EL-004
+    hardware:
+      screw: M3x16
+      head: socket cap
+      washer: 0
+      nut: motor thread
+    insert_from: +Z
+  - feature: H16
+    to: EL-004
+    hardware:
+      screw: M3x16
+      head: socket cap
+      washer: 0
+      nut: motor thread
+    insert_from: +Z
+  - feature: H17
+    to: EL-004
+    hardware:
+      screw: M3x16
+      head: socket cap
+      washer: 0
+      nut: motor thread
+    insert_from: +Z
+  - feature: H14
+    to: HE-006
+    hardware:
+      screw: M3x25
+      head: socket cap
+      washer: 0
+      nut: motor thread
+    insert_from: +Z
+    note: Idler pivot (paired with H15)
+  images:
+  - Images/Original/bowden_drive.jpg
+  - Images/Original/top.jpg
+  notes:
+  - NON-WATERTIGHT STL (wt=False). MyOwn 9.29.15 PM (1) shows a PINK extruder mount
+    — verify whether identical to HE-005 or redesigned.
+- id: HE-006
+  name: Bowden extruder idler
+  status: reference_verify
+  stl: Original/Bowden_Idler.stl
+  qty: 1
+  mirror_of: null
+  function: Pivoting tension arm carrying 608/623 bearing against filament drive gear.
+  bbox_mm:
+    x: 12.6
+    y: 39.25
+    z: 14.99
+    source: STL
+  local_origin_bbox_min_mm:
+  - 54.26
+  - 32.31
+  - 0.0
+  volume_mm3: 2291.4
+  watertight: true
+  pose_global:
+    position_mm: UNKNOWN
+    rotation_deg:
+    - 0
+    - 0
+    - 0
+    source: UNKNOWN
+    tolerance_mm: null
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - 55.36
+    - 50.56
+    - 11.0
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 2.75
+    depth_mm: 2.2
+    span_local_mm:
+    - 54.26
+    - 56.46
+    coverage_deg: 348.7
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - 58.26
+    - 66.06
+    - 5.5
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 3.3
+    depth_mm: 8.0
+    span_local_mm:
+    - 54.26
+    - 62.26
+    coverage_deg: 354.8
+    rms_mm: 0.0
+    source: STL
+  - id: H3
+    type: cylindrical_hole
+    center_local_mm:
+    - 62.76
+    - 50.56
+    - 11.0
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 2.75
+    depth_mm: 3.0
+    span_local_mm:
+    - 61.26
+    - 64.26
+    coverage_deg: 348.7
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H2
+    to: HE-005
+    hardware: null
+    note: Pivot hole (3.30 mm) via HE-005 M3x25
+  images:
+  - Images/Original/bowden_drive.jpg
+  notes:
+  - REFERENCE — verify vs user's pink extruder.
+- id: HE-007
+  name: Bowden extruder tension knob
+  status: reference_verify
+  stl: Original/Bowden_Knob.stl
+  qty: 1
+  mirror_of: null
+  function: Thumb knob with M3 hex nut trap for adjusting Bowden idler spring tension.
+  bbox_mm:
+    x: 14.97
+    y: 14.97
+    z: 9.0
+    source: STL
+  local_origin_bbox_min_mm:
+  - 70.54
+  - 32.75
+  - 0.0
+  volume_mm3: 979.5
+  watertight: true
+  pose_global:
+    position_mm: UNKNOWN
+    rotation_deg:
+    - 0
+    - 0
+    - 0
+    source: UNKNOWN
+    tolerance_mm: null
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - 78.02
+    - 40.24
+    - 2.85
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 6.5
+    depth_mm: 4.7
+    span_local_mm:
+    - 0.5
+    - 5.2
+    coverage_deg: 354.6
+    rms_mm: 0.0
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - 78.02
+    - 40.24
+    - 6.3
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 3.3
+    depth_mm: 0.6
+    span_local_mm:
+    - 6.0
+    - 6.6
+    coverage_deg: 352.5
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H1
+    to: HE-006
+    hardware:
+      screw: M3x30
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: -Z
+  images:
+  - Images/Original/bowden_drive.jpg
+  notes:
+  - REFERENCE — verify vs user's pink extruder. 6.50 mm nut trap.
+- id: HE-008
+  name: Spool axle clamp
+  status: reference_verify
+  stl: Original/Spool_Axle_Clamp.stl
+  qty: 1
+  mirror_of: null
+  function: Clamps M8 threaded rod spool axle to side 2020 frame column.
+  bbox_mm:
+    x: 20.0
+    y: 40.0
+    z: 17.94
+    source: STL
+  local_origin_bbox_min_mm:
+  - -10.0
+  - -20.0
+  - 0.0
+  volume_mm3: 6078.5
+  watertight: true
+  pose_global:
+    position_mm: UNKNOWN
+    rotation_deg:
+    - 0
+    - 0
+    - 0
+    source: UNKNOWN
+    tolerance_mm: null
+  features:
+  - id: H1
+    type: cylindrical_hole
+    center_local_mm:
+    - -5.0
+    - -5.92
+    - 15.52
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 6.25
+    depth_mm: 2.79
+    span_local_mm:
+    - -7.32
+    - -4.53
+    coverage_deg: 220.7
+    rms_mm: 0.0761
+    source: STL
+  - id: H2
+    type: cylindrical_hole
+    center_local_mm:
+    - -5.0
+    - -2.5
+    - 15.5
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 3.0
+    depth_mm: 3.0
+    span_local_mm:
+    - -4.0
+    - -1.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H3
+    type: cylindrical_hole
+    center_local_mm:
+    - -5.0
+    - 2.5
+    - 15.5
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 3.0
+    depth_mm: 3.0
+    span_local_mm:
+    - 1.0
+    - 4.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H4
+    type: cylindrical_hole
+    center_local_mm:
+    - -5.0
+    - 5.92
+    - 15.52
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 6.25
+    depth_mm: 2.79
+    span_local_mm:
+    - 4.53
+    - 7.32
+    coverage_deg: 220.7
+    rms_mm: 0.0761
+    source: STL
+  - id: H5
+    type: cylindrical_hole
+    center_local_mm:
+    - 5.0
+    - -5.92
+    - 15.52
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 6.25
+    depth_mm: 2.79
+    span_local_mm:
+    - -7.32
+    - -4.53
+    coverage_deg: 220.7
+    rms_mm: 0.0761
+    source: STL
+  - id: H6
+    type: cylindrical_hole
+    center_local_mm:
+    - 5.0
+    - -2.5
+    - 15.5
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 3.0
+    depth_mm: 3.0
+    span_local_mm:
+    - -4.0
+    - -1.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H7
+    type: cylindrical_hole
+    center_local_mm:
+    - 5.0
+    - 2.5
+    - 15.5
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 3.0
+    depth_mm: 3.0
+    span_local_mm:
+    - 1.0
+    - 4.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H8
+    type: cylindrical_hole
+    center_local_mm:
+    - 5.0
+    - 5.92
+    - 15.52
+    axis:
+    - 0
+    - 1
+    - 0
+    diameter_mm: 6.25
+    depth_mm: 2.79
+    span_local_mm:
+    - 4.53
+    - 7.32
+    coverage_deg: 220.7
+    rms_mm: 0.0761
+    source: STL
+  - id: H9
+    type: cylindrical_hole
+    center_local_mm:
+    - 0.0
+    - -14.5
+    - 2.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 5.3
+    depth_mm: 4.5
+    span_local_mm:
+    - 0.5
+    - 5.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: H10
+    type: cylindrical_hole
+    center_local_mm:
+    - 0.0
+    - 14.5
+    - 2.75
+    axis:
+    - 0
+    - 0
+    - 1
+    diameter_mm: 5.3
+    depth_mm: 4.5
+    span_local_mm:
+    - 0.5
+    - 5.0
+    coverage_deg: 357.2
+    rms_mm: 0.0
+    source: STL
+  - id: S11
+    type: semicircular_seat_or_bore
+    center_local_mm:
+    - 0.0
+    - 0.0
+    - 9.0
+    axis:
+    - 1
+    - 0
+    - 0
+    diameter_mm: 8.2
+    depth_mm: 20.0
+    coverage_deg: 75.2
+    rms_mm: 0.0
+    source: STL
+  connections:
+  - feature: H9
+    to: FRM-004
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: +Z
+  - feature: H10
+    to: FRM-004
+    hardware:
+      screw: M5x10
+      head: socket cap
+      washer: 0
+      nut: M5 T-nut
+    insert_from: +Z
+  - feature: H2
+    to: HW-SPOOL-ROD
+    hardware:
+      screw: M3x16
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: +Y
+  - feature: H6
+    to: HW-SPOOL-ROD
+    hardware:
+      screw: M3x16
+      head: socket cap
+      washer: 0
+      nut: M3 hex nut
+    insert_from: +Y
+  images:
+  - Images/Original/Spool_holder.jpg
+  - Images/Original/right_side_view.jpg
+  notes:
+  - Not visible in MyOwn photos. 8.20 mm axle bore (M8 threaded rod).

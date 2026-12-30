@@ -1,0 +1,1813 @@
+{
+  "step_files": {
+    "HyperCube_Z_Carriage_Printed_Bushing.step": {
+      "file": "HyperCube_Z_Carriage_Printed_Bushing.step",
+      "size_bytes": 292005,
+      "unit": "mm",
+      "unit_note": "",
+      "bbox_raw": {
+        "min": [
+          -21.5,
+          -27.411,
+          -1.0
+        ],
+        "max": [
+          26.724,
+          10.625,
+          45.5
+        ],
+        "size": [
+          48.224,
+          38.036,
+          46.5
+        ],
+        "point_count": 745
+      },
+      "cylinder_diameters_raw": [
+        5.4,
+        12.45,
+        15.65
+      ],
+      "header_excerpt": "FILE_DESCRIPTION(('SolidCraft model'),'2;1'); FILE_NAME('HyperCube_Z_Carriage_Printed_Bushing.step','',(''),(''),'SolidCraft','SolidCraft',''); FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 1 1 4 }'));"
+    },
+    "CAD/3693N11_High-Strength Gt Timing Belt Idler Pulley.STEP": {
+      "file": "CAD/3693N11_High-Strength Gt Timing Belt Idler Pulley.STEP",
+      "size_bytes": 611364,
+      "unit": "mm",
+      "unit_note": "",
+      "bbox_raw": {
+        "min": [
+          -6.11,
+          -7.5,
+          -5.7
+        ],
+        "max": [
+          6.11,
+          7.5,
+          5.7
+        ],
+        "size": [
+          12.22,
+          15.0,
+          11.4
+        ],
+        "point_count": 1379
+      },
+      "cylinder_diameters_raw": [
+        0.1,
+        1.222,
+        5.0,
+        5.6,
+        7.0,
+        8.4,
+        9.0,
+        12.22,
+        15.0
+      ],
+      "header_excerpt": "FILE_DESCRIPTION (( 'STEP AP214' ), '1' ); FILE_NAME ('3693N11_High-Strength Gt Timing Belt Idler Pulley.STEP', '2026-11-06T03:59:12', ( 'McMaster Carr Supply' ), ( 'McMaster Carr Supply' ), 'SwSTEP 2.0', 'SolidWorks 2024', '' ); FILE_SCHEMA (( 'AUTOMOTIVE_DES"
+    },
+    "CAD/4020fan.STEP": {
+      "file": "CAD/4020fan.STEP",
+      "size_bytes": 97174,
+      "unit": "mm",
+      "unit_note": "",
+      "bbox_raw": {
+        "min": [
+          -20.178,
+          -21.18,
+          0.0
+        ],
+        "max": [
+          20.15,
+          20.169,
+          20.0
+        ],
+        "size": [
+          40.327,
+          41.349,
+          20.0
+        ],
+        "point_count": 221
+      },
+      "cylinder_diameters_raw": [
+        3.0,
+        5.0,
+        6.0,
+        27.0,
+        40.0
+      ],
+      "header_excerpt": "FILE_DESCRIPTION (( 'STEP AP214' ), '1' ); FILE_NAME ('4020fan.STEP', '2019-06-01T19:01:29', ( 'Andrius' ), ( '' ), 'SwSTEP 2.0', 'SolidWorks 2017', '' ); FILE_SCHEMA (( 'AUTOMOTIVE_DESIGN' ));"
+    },
+    "CAD/4481N77_Steel Ball Bearing.STEP": {
+      "file": "CAD/4481N77_Steel Ball Bearing.STEP",
+      "size_bytes": 416784,
+      "unit": "mm",
+      "unit_note": "",
+      "bbox_raw": {
+        "min": [
+          -4.131,
+          -5.0,
+          -2.0
+        ],
+        "max": [
+          4.131,
+          5.0,
+          2.0
+        ],
+        "size": [
+          8.262,
+          10.0,
+          4.0
+        ],
+        "point_count": 893
+      },
+      "cylinder_diameters_raw": [
+        3.0,
+        5.1,
+        7.75,
+        8.25,
+        10.0
+      ],
+      "header_excerpt": "FILE_DESCRIPTION (( 'STEP AP214' ), '1' ); FILE_NAME ('4481N77_Steel Ball Bearing.STEP', '2026-11-04T12:33:40', ( 'McMaster Carr Supply' ), ( 'McMaster Carr Supply' ), 'SwSTEP 2.0', 'SolidWorks 2024', '' ); FILE_SCHEMA (( 'AUTOMOTIVE_DESIGN' ));"
+    },
+    "CAD/6627T67_Stepper Motor.STEP": {
+      "file": "CAD/6627T67_Stepper Motor.STEP",
+      "size_bytes": 14172172,
+      "unit": "inch",
+      "unit_note": "",
+      "bbox_raw": {
+        "min": [
+          -0.839,
+          -0.839,
+          -1.591
+        ],
+        "max": [
+          0.839,
+          12.863,
+          0.945
+        ],
+        "size": [
+          1.679,
+          13.702,
+          2.535
+        ],
+        "point_count": 61910
+      },
+      "cylinder_diameters_raw": [
+        0.028,
+        0.038,
+        0.04,
+        0.08,
+        0.118,
+        0.196,
+        0.206,
+        0.216,
+        0.286,
+        0.296,
+        0.3,
+        0.328,
+        0.36,
+        0.666,
+        0.675,
+        0.865,
+        1.06,
+        1.991,
+        1.996
+      ],
+      "header_excerpt": "FILE_DESCRIPTION (( 'STEP AP214' ), '1' ); FILE_NAME ('6627T67_Stepper Motor.STEP', '2026-11-07T21:12:33', ( 'McMaster Carr Supply' ), ( 'McMaster Carr Supply' ), 'SwSTEP 2.0', 'SolidWorks 2024', '' ); FILE_SCHEMA (( 'AUTOMOTIVE_DESIGN' ));"
+    },
+    "CAD/LM8UU.STEP": {
+      "file": "CAD/LM8UU.STEP",
+      "size_bytes": 71413,
+      "unit": "mm",
+      "unit_note": "",
+      "bbox_raw": {
+        "min": [
+          -45.69,
+          -0.0,
+          -7.5
+        ],
+        "max": [
+          12.0,
+          0.0,
+          7.5
+        ],
+        "size": [
+          57.69,
+          0.0,
+          15.0
+        ],
+        "point_count": 147
+      },
+      "cylinder_diameters_raw": [
+        8.0,
+        9.0,
+        12.8,
+        13.3,
+        15.0
+      ],
+      "header_excerpt": "FILE_DESCRIPTION (( 'STEP AP203' ), '1' ); FILE_NAME ('LM8UU.STEP', '2022-05-13T21:41:53', ( '' ), ( '' ), 'SwSTEP 2.0', 'SolidWorks 2016', '' ); FILE_SCHEMA (( 'CONFIG_CONTROL_DESIGN' ));"
+    },
+    "CAD/LeadScrew 8mm x 2mmPitch.STEP": {
+      "file": "CAD/LeadScrew 8mm x 2mmPitch.STEP",
+      "size_bytes": 2521941,
+      "unit": "mm",
+      "unit_note": "",
+      "bbox_raw": {
+        "min": [
+          -5.774,
+          -5.0,
+          -200.65
+        ],
+        "max": [
+          5.774,
+          5.0,
+          1.25
+        ],
+        "size": [
+          11.547,
+          10.0,
+          201.9
+        ],
+        "point_count": 14112
+      },
+      "cylinder_diameters_raw": [
+        8.0
+      ],
+      "header_excerpt": "FILE_DESCRIPTION (( 'STEP AP214' ), '1' ); FILE_NAME ('LeadScrew 8mm x 2mmPitch.STEP', '2016-11-12T17:39:14', ( '' ), ( '' ), 'SwSTEP 2.0', 'SolidWorks 2016', '' ); FILE_SCHEMA (( 'AUTOMOTIVE_DESIGN' ));"
+    },
+    "CAD/LeadScrew Nut 8mm x 2mmPitch.STEP": {
+      "file": "CAD/LeadScrew Nut 8mm x 2mmPitch.STEP",
+      "size_bytes": 377435,
+      "unit": "mm",
+      "unit_note": "",
+      "bbox_raw": {
+        "min": [
+          -11.0,
+          -8.0,
+          -15.45
+        ],
+        "max": [
+          11.0,
+          8.0,
+          4.45
+        ],
+        "size": [
+          22.0,
+          16.0,
+          19.9
+        ],
+        "point_count": 2018
+      },
+      "cylinder_diameters_raw": [
+        3.5,
+        8.0,
+        10.2,
+        22.0
+      ],
+      "header_excerpt": "FILE_DESCRIPTION (( 'STEP AP214' ), '1' ); FILE_NAME ('LeadScrew Nut 8mm x 2mmPitch.STEP', '2016-11-12T17:39:00', ( '' ), ( '' ), 'SwSTEP 2.0', 'SolidWorks 2016', '' ); FILE_SCHEMA (( 'AUTOMOTIVE_DESIGN' ));"
+    },
+    "CAD/RAMPs14.stp": {
+      "file": "CAD/RAMPs14.stp",
+      "size_bytes": 14859506,
+      "unit": "m",
+      "unit_note": "",
+      "bbox_raw": {
+        "min": [
+          -0.107,
+          -0.02,
+          -0.186
+        ],
+        "max": [
+          0.136,
+          0.046,
+          0.149
+        ],
+        "size": [
+          0.244,
+          0.066,
+          0.335
+        ],
+        "point_count": 57130
+      },
+      "cylinder_diameters_raw": [
+        0.0,
+        0.001,
+        0.002,
+        0.003,
+        0.004,
+        0.005,
+        0.006,
+        0.007,
+        0.008,
+        0.041,
+        0.054
+      ],
+      "header_excerpt": "FILE_DESCRIPTION(('STEP AP214'),'1'); FILE_NAME('RepRap.stp','2023-07-30T13:18:33',(' '),(' '),'Spatial InterOp 3D',' ',' '); FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));"
+    },
+    "CAD/nema17_motor_40mm.step": {
+      "file": "CAD/nema17_motor_40mm.step",
+      "size_bytes": 113913,
+      "unit": "mm",
+      "unit_note": "",
+      "bbox_raw": {
+        "min": [
+          -21.0,
+          0.0,
+          -21.0
+        ],
+        "max": [
+          21.0,
+          61.0,
+          25.0
+        ],
+        "size": [
+          42.0,
+          61.0,
+          46.0
+        ],
+        "point_count": 450
+      },
+      "cylinder_diameters_raw": [
+        2.5,
+        5.0,
+        5.8,
+        9.0,
+        20.0,
+        22.0,
+        50.0
+      ],
+      "header_excerpt": "/* Generated by software containing ST-Developer * from STEP Tools, Inc. (www.steptools.com) */ FILE_DESCRIPTION( /* description */ (''), /* implementation_level */ '2;1'); FILE_NAME( /* name */ 'nema17_motor_40mm.step', /* time_stamp */ '2025-07-12T23:18:34+0"
+    }
+  },
+  "solidcraft_files": {
+    "HyperCube_Z_Carriage_Printed_Bushing.sc": {
+      "file": "HyperCube_Z_Carriage_Printed_Bushing.sc",
+      "size_bytes": 217867,
+      "name": "HyperCube_Z_Carriage_Printed_Bushing",
+      "units": "mm",
+      "format": "solidcraft/105",
+      "params": [
+        {
+          "expr": "12 mm",
+          "model": false,
+          "name": "rod_d",
+          "unit": "mm"
+        },
+        {
+          "expr": "0.225",
+          "model": false,
+          "name": "radial_clr",
+          "unit": "mm"
+        },
+        {
+          "expr": "12",
+          "model": false,
+          "name": "n_teeth",
+          "unit": ""
+        },
+        {
+          "expr": "1.80 mm",
+          "model": false,
+          "name": "tooth_w",
+          "unit": "mm"
+        },
+        {
+          "expr": "1.60 mm",
+          "model": false,
+          "name": "tooth_depth",
+          "unit": "mm"
+        },
+        {
+          "expr": "0.80 mm",
+          "model": false,
+          "name": "chamfer_bore",
+          "unit": "mm"
+        },
+        {
+          "expr": "45",
+          "model": false,
+          "name": "carriage_L",
+          "unit": "mm"
+        },
+        {
+          "expr": "12 mm",
+          "model": false,
+          "name": "rod_offset",
+          "unit": "mm"
+        },
+        {
+          "expr": "2.8 mm",
+          "model": false,
+          "name": "barrel_wall",
+          "unit": "mm"
+        },
+        {
+          "expr": "32 mm",
+          "model": false,
+          "name": "mount_pitch",
+          "unit": "mm"
+        },
+        {
+          "expr": "5.4 mm",
+          "model": false,
+          "name": "mount_hole_d",
+          "unit": "mm"
+        },
+        {
+          "expr": "5.0 mm",
+          "model": false,
+          "name": "flange_t",
+          "unit": "mm"
+        },
+        {
+          "expr": "5.5 mm",
+          "model": false,
+          "name": "ear_end_margin",
+          "unit": "mm"
+        },
+        {
+          "expr": "1.0 mm",
+          "model": false,
+          "name": "edge_chamfer",
+          "unit": "mm"
+        },
+        {
+          "expr": "0.6 mm",
+          "model": false,
+          "name": "inner_chamfer",
+          "unit": "mm"
+        },
+        {
+          "expr": "rod_d + 2 * radial_clr",
+          "model": false,
+          "name": "bore_d",
+          "unit": "mm"
+        },
+        {
+          "expr": "bore_d / 2",
+          "model": false,
+          "name": "r_in",
+          "unit": "mm"
+        },
+        {
+          "expr": "r_in + tooth_depth",
+          "model": false,
+          "name": "r_out",
+          "unit": "mm"
+        },
+        {
+          "expr": "r_out + barrel_wall",
+          "model": false,
+          "name": "barrel_half_w",
+          "unit": "mm"
+        },
+        {
+          "expr": "0.52 * barrel_half_w",
+          "model": false,
+          "name": "crown_chamfer",
+          "unit": "mm"
+        },
+        {
+          "expr": "mount_pitch / 2 + ear_end_margin",
+          "model": false,
+          "name": "ear_half_w",
+          "unit": "mm"
+        },
+        {
+          "expr": "2 * r_out",
+          "model": true,
+          "name": "d1",
+          "unit": "mm"
+        }
+      ],
+      "feature_count": 10,
+      "features": [
+        {
+          "type": "sketch",
+          "name": "Housing_Profile",
+          "id": 1
+        },
+        {
+          "type": "extrude",
+          "name": "Housing_Body",
+          "id": 2
+        },
+        {
+          "type": "sketch",
+          "name": "Tooth_Profile",
+          "id": 3
+        },
+        {
+          "type": "extrude",
+          "name": "Tooth_Single",
+          "id": 4
+        },
+        {
+          "type": "pattern",
+          "name": "Compliant_Teeth_Pattern",
+          "id": 5
+        },
+        {
+          "type": "cylinder",
+          "name": "Bore_Inner_Cut",
+          "id": 6
+        },
+        {
+          "type": "cone",
+          "name": "Bore_Chamfer_Bottom",
+          "id": 7
+        },
+        {
+          "type": "cone",
+          "name": "Bore_Chamfer_Top",
+          "id": 8
+        },
+        {
+          "type": "sketch",
+          "name": "Mount_Holes_Sketch",
+          "id": 9
+        },
+        {
+          "type": "extrude",
+          "name": "Mount_Holes_Cut",
+          "id": 10
+        }
+      ]
+    },
+    "HyperCube_Z_Bushing_Fit_Test_Ring.sc": {
+      "file": "HyperCube_Z_Bushing_Fit_Test_Ring.sc",
+      "size_bytes": 248767,
+      "name": "HyperCube_Z_Bushing_Fit_Test_Ring",
+      "units": "mm",
+      "format": "solidcraft/105",
+      "params": [
+        {
+          "expr": "12 mm",
+          "model": false,
+          "name": "rod_d",
+          "unit": "mm"
+        },
+        {
+          "expr": "0.100 mm",
+          "model": false,
+          "name": "radial_clr",
+          "unit": "mm"
+        },
+        {
+          "expr": "12",
+          "model": false,
+          "name": "n_teeth",
+          "unit": ""
+        },
+        {
+          "expr": "1.80 mm",
+          "model": false,
+          "name": "tooth_w",
+          "unit": "mm"
+        },
+        {
+          "expr": "1.60 mm",
+          "model": false,
+          "name": "tooth_depth",
+          "unit": "mm"
+        },
+        {
+          "expr": "0.80 mm",
+          "model": false,
+          "name": "chamfer_bore",
+          "unit": "mm"
+        },
+        {
+          "expr": "10 mm",
+          "model": false,
+          "name": "ring_H",
+          "unit": "mm"
+        },
+        {
+          "expr": "12 mm",
+          "model": false,
+          "name": "rod_offset",
+          "unit": "mm"
+        },
+        {
+          "expr": "2.8 mm",
+          "model": false,
+          "name": "barrel_wall",
+          "unit": "mm"
+        },
+        {
+          "expr": "0.6 mm",
+          "model": false,
+          "name": "label_depth",
+          "unit": "mm"
+        },
+        {
+          "expr": "rod_d + 2 * radial_clr",
+          "model": false,
+          "name": "bore_d",
+          "unit": "mm"
+        },
+        {
+          "expr": "bore_d / 2",
+          "model": false,
+          "name": "r_in",
+          "unit": "mm"
+        },
+        {
+          "expr": "r_in + tooth_depth",
+          "model": false,
+          "name": "r_out",
+          "unit": "mm"
+        },
+        {
+          "expr": "r_out + barrel_wall",
+          "model": false,
+          "name": "barrel_half_w",
+          "unit": "mm"
+        },
+        {
+          "expr": "0.52 * barrel_half_w",
+          "model": false,
+          "name": "crown_chamfer",
+          "unit": "mm"
+        },
+        {
+          "expr": "2 * r_out",
+          "model": true,
+          "name": "d1",
+          "unit": "mm"
+        }
+      ],
+      "feature_count": 10,
+      "features": [
+        {
+          "type": "sketch",
+          "name": "Ring_Profile",
+          "id": 1
+        },
+        {
+          "type": "extrude",
+          "name": "Ring_Body",
+          "id": 2
+        },
+        {
+          "type": "sketch",
+          "name": "Tooth_Profile",
+          "id": 3
+        },
+        {
+          "type": "extrude",
+          "name": "Tooth_Single",
+          "id": 4
+        },
+        {
+          "type": "pattern",
+          "name": "Compliant_Teeth_Pattern",
+          "id": 5
+        },
+        {
+          "type": "cylinder",
+          "name": "Bore_Inner_Cut",
+          "id": 6
+        },
+        {
+          "type": "cone",
+          "name": "Bore_Chamfer_Bottom",
+          "id": 7
+        },
+        {
+          "type": "cone",
+          "name": "Bore_Chamfer_Top",
+          "id": 8
+        },
+        {
+          "type": "sketch",
+          "name": "Label_Sketch",
+          "id": 9
+        },
+        {
+          "type": "extrude",
+          "name": "Label_Engrave",
+          "id": 10
+        }
+      ]
+    },
+    "CAD/625ZZ Bearing v10.sc": {
+      "file": "CAD/625ZZ Bearing v10.sc",
+      "size_bytes": 3667,
+      "name": "625ZZ Bearing v10",
+      "units": "mm",
+      "format": "solidcraft/23",
+      "params": [],
+      "feature_count": 0,
+      "features": []
+    },
+    "CAD/Acople Flexible.sc": {
+      "file": "CAD/Acople Flexible.sc",
+      "size_bytes": 277479,
+      "name": "Acople Flexible",
+      "units": "mm",
+      "format": "solidcraft/23",
+      "params": [
+        {
+          "expr": "160",
+          "model": true,
+          "name": "D1",
+          "unit": "mm"
+        },
+        {
+          "expr": "0.2 mm",
+          "model": true,
+          "name": "D1_2",
+          "unit": "mm"
+        },
+        {
+          "expr": "0.2 mm",
+          "model": true,
+          "name": "D1_3",
+          "unit": "mm"
+        },
+        {
+          "expr": "0.1",
+          "model": true,
+          "name": "D1_4",
+          "unit": "mm"
+        },
+        {
+          "expr": "160",
+          "model": true,
+          "name": "D1_5",
+          "unit": "mm"
+        },
+        {
+          "expr": "0.3",
+          "model": true,
+          "name": "D1_6",
+          "unit": "mm"
+        },
+        {
+          "expr": "0.3",
+          "model": true,
+          "name": "D1_7",
+          "unit": "mm"
+        },
+        {
+          "expr": "6",
+          "model": true,
+          "name": "D1_8",
+          "unit": "mm"
+        },
+        {
+          "expr": "135 deg",
+          "model": true,
+          "name": "D7",
+          "unit": "deg"
+        },
+        {
+          "expr": "18",
+          "model": true,
+          "name": "D1_9",
+          "unit": "mm"
+        },
+        {
+          "expr": "0.3",
+          "model": true,
+          "name": "D1_10",
+          "unit": ""
+        },
+        {
+          "expr": "3 mm",
+          "model": true,
+          "name": "D1_11",
+          "unit": "mm"
+        },
+        {
+          "expr": "3 mm",
+          "model": true,
+          "name": "D1_12",
+          "unit": "mm"
+        },
+        {
+          "expr": "20 mm",
+          "model": true,
+          "name": "D1_13",
+          "unit": "mm"
+        },
+        {
+          "expr": "8 mm",
+          "model": true,
+          "name": "D1_14",
+          "unit": "mm"
+        },
+        {
+          "expr": "3 mm",
+          "model": true,
+          "name": "D1_15",
+          "unit": "mm"
+        },
+        {
+          "expr": "20 mm",
+          "model": true,
+          "name": "D1_16",
+          "unit": "mm"
+        },
+        {
+          "expr": "18",
+          "model": true,
+          "name": "D1_17",
+          "unit": "mm"
+        },
+        {
+          "expr": "22.5 mm",
+          "model": true,
+          "name": "D1_18",
+          "unit": "mm"
+        },
+        {
+          "expr": "25",
+          "model": true,
+          "name": "D1_19",
+          "unit": "mm"
+        },
+        {
+          "expr": "25",
+          "model": true,
+          "name": "D1_20",
+          "unit": "mm"
+        },
+        {
+          "expr": "45 deg",
+          "model": true,
+          "name": "D2",
+          "unit": "deg"
+        },
+        {
+          "expr": "45 deg",
+          "model": true,
+          "name": "D2_2",
+          "unit": "deg"
+        },
+        {
+          "expr": "45 deg",
+          "model": true,
+          "name": "D2_3",
+          "unit": "deg"
+        },
+        {
+          "expr": "9.2",
+          "model": true,
+          "name": "D3",
+          "unit": ""
+        },
+        {
+          "expr": "11.41",
+          "model": true,
+          "name": "D2_4",
+          "unit": ""
+        },
+        {
+          "expr": "3",
+          "model": true,
+          "name": "D2_5",
+          "unit": ""
+        },
+        {
+          "expr": "22",
+          "model": true,
+          "name": "D2_6",
+          "unit": ""
+        },
+        {
+          "expr": "3mm",
+          "model": true,
+          "name": "D4",
+          "unit": "mm"
+        },
+        {
+          "expr": "1.8",
+          "model": true,
+          "name": "D4_2",
+          "unit": ""
+        },
+        {
+          "expr": "15.4",
+          "model": true,
+          "name": "D3_2",
+          "unit": ""
+        },
+        {
+          "expr": "3",
+          "model": true,
+          "name": "D3_3",
+          "unit": ""
+        },
+        {
+          "expr": "5.1",
+          "model": true,
+          "name": "D5",
+          "unit": ""
+        },
+        {
+          "expr": "3 mm",
+          "model": true,
+          "name": "D2_7",
+          "unit": "mm"
+        },
+        {
+          "expr": "1.2205145645492674mm",
+          "model": true,
+          "name": "D1_reference",
+          "unit": "mm"
+        },
+        {
+          "expr": "1.2",
+          "model": true,
+          "name": "Key_eng",
+          "unit": ""
+        },
+        {
+          "expr": "360 deg",
+          "model": true,
+          "name": "socket_set_screw_cone_point_am__B18_3_6M___M3_x_0_5_x_6_Hex_Socket_Cone_Pt__SS___N__D1",
+          "unit": "deg"
+        },
+        {
+          "expr": "2.1",
+          "model": true,
+          "name": "Key_eng_2",
+          "unit": ""
+        },
+        {
+          "expr": "2.439 mm",
+          "model": true,
+          "name": "Thread_minor",
+          "unit": "mm"
+        },
+        {
+          "expr": "6",
+          "model": true,
+          "name": "Num_teeth",
+          "unit": ""
+        },
+        {
+          "expr": "360 deg",
+          "model": true,
+          "name": "socket_set_screw_cone_point_am__B18_3_6M___M3_x_0_5_x_6_Hex_Socket_Cone_Pt__SS___N__D1_2",
+          "unit": "deg"
+        },
+        {
+          "expr": "10",
+          "model": true,
+          "name": "Num_threads",
+          "unit": ""
+        },
+        {
+          "expr": "45 deg",
+          "model": true,
+          "name": "socket_set_screw_cone_point_am__B18_3_6M___M3_x_0_5_x_6_Hex_Socket_Cone_Pt__SS___N__D1_3",
+          "unit": "deg"
+        },
+        {
+          "expr": "1.2",
+          "model": true,
+          "name": "Key_eng_3",
+          "unit": ""
+        },
+        {
+          "expr": "1.5",
+          "model": true,
+          "name": "Hex_size",
+          "unit": ""
+        },
+        {
+          "expr": "1.295 mm",
+          "model": true,
+          "name": "Spline_n_dim",
+          "unit": "mm"
+        },
+        {
+          "expr": "3",
+          "model": true,
+          "name": "Diameter",
+          "unit": ""
+        },
+        {
+          "expr": "55 deg",
+          "model": true,
+          "name": "SideAngle",
+          "unit": "deg"
+        },
+        {
+          "expr": "4",
+          "model": true,
+          "name": "socket_set_screw_cone_point_am__B18_3_6M___M3_x_0_5_x_6_Hex_Socket_Cone_Pt__SS___N__D1_4",
+          "unit": ""
+        },
+        {
+          "expr": "0.01 mm",
+          "model": true,
+          "name": "Tip_dia",
+          "unit": "mm"
+        },
+        {
+          "expr": "60 deg",
+          "model": true,
+          "name": "socket_set_screw_cone_point_am__B18_3_6M___M3_x_0_5_x_6_Hex_Socket_Cone_Pt__SS___N__D2",
+          "unit": "deg"
+        },
+        {
+          "expr": "0.483",
+          "model": true,
+          "name": "Advance",
+          "unit": ""
+        },
+        {
+          "expr": "90 deg",
+          "model": true,
+          "name": "Spline_a_dim",
+          "unit": "deg"
+        },
+        {
+          "expr": "0.75",
+          "model": true,
+          "name": "socket_set_screw_cone_point_am__B18_3_6M___M3_x_0_5_x_6_Hex_Socket_Cone_Pt__SS___N__D2_2",
+          "unit": ""
+        },
+        {
+          "expr": "1.575 mm",
+          "model": true,
+          "name": "Spline_m_dim",
+          "unit": "mm"
+        },
+        {
+          "expr": "60 deg",
+          "model": true,
+          "name": "Drive_ch_ang",
+          "unit": "deg"
+        },
+        {
+          "expr": "70 deg",
+          "model": true,
+          "name": "VeeAngle",
+          "unit": "deg"
+        },
+        {
+          "expr": "90 deg",
+          "model": true,
+          "name": "socket_set_screw_cone_point_am__B18_3_6M___M3_x_0_5_x_6_Hex_Socket_Cone_Pt__SS___N__D2_3",
+          "unit": "deg"
+        },
+        {
+          "expr": "0.356",
+          "model": true,
+          "name": "Spline_p_dim",
+          "unit": ""
+        },
+        {
+          "expr": "0.75",
+          "model": true,
+          "name": "socket_set_screw_cone_point_am__B18_3_6M___M3_x_0_5_x_6_Hex_Socket_Cone_Pt__SS___N__D3",
+          "unit": ""
+        },
+        {
+          "expr": "30 deg",
+          "model": true,
+          "name": "socket_set_screw_cone_point_am__B18_3_6M___M3_x_0_5_x_6_Hex_Socket_Cone_Pt__SS___N__D1_5",
+          "unit": "deg"
+        },
+        {
+          "expr": "2.439",
+          "model": true,
+          "name": "Minor_dia",
+          "unit": ""
+        },
+        {
+          "expr": "2.439 mm",
+          "model": true,
+          "name": "Thread_minor_2",
+          "unit": "mm"
+        },
+        {
+          "expr": "0.178",
+          "model": true,
+          "name": "socket_set_screw_cone_point_am__B18_3_6M___M3_x_0_5_x_6_Hex_Socket_Cone_Pt__SS___N__D3_2",
+          "unit": ""
+        },
+        {
+          "expr": "60 deg",
+          "model": true,
+          "name": "Spline_a_dim_2",
+          "unit": "deg"
+        },
+        {
+          "expr": "500mm",
+          "model": true,
+          "name": "Advance_2",
+          "unit": "mm"
+        },
+        {
+          "expr": "3.75 mm",
+          "model": true,
+          "name": "Overcut",
+          "unit": "mm"
+        },
+        {
+          "expr": "1.295 mm",
+          "model": true,
+          "name": "Spline_n_dim_2",
+          "unit": "mm"
+        },
+        {
+          "expr": "0.356",
+          "model": true,
+          "name": "Spline_p_dim_2",
+          "unit": ""
+        },
+        {
+          "expr": "6",
+          "model": true,
+          "name": "Length",
+          "unit": ""
+        },
+        {
+          "expr": "3 mm",
+          "model": true,
+          "name": "Diameter_2",
+          "unit": "mm"
+        },
+        {
+          "expr": "1.575 mm",
+          "model": true,
+          "name": "Spline_m_dim_2",
+          "unit": "mm"
+        },
+        {
+          "expr": "0.178",
+          "model": true,
+          "name": "socket_set_screw_cone_point_am__B18_3_6M___M3_x_0_5_x_6_Hex_Socket_Cone_Pt__SS___N__D3_3",
+          "unit": ""
+        },
+        {
+          "expr": "0.01",
+          "model": true,
+          "name": "Tip_dia_2",
+          "unit": ""
+        },
+        {
+          "expr": "0.9881341194104619mm",
+          "model": true,
+          "name": "Start_reference",
+          "unit": "mm"
+        },
+        {
+          "expr": "90 deg",
+          "model": true,
+          "name": "Cone_ang",
+          "unit": "deg"
+        },
+        {
+          "expr": "0.9881341194104619mm",
+          "model": true,
+          "name": "Start_reference_86583",
+          "unit": "mm"
+        },
+        {
+          "expr": "35.921024484276565mm",
+          "model": true,
+          "name": "socket_set_screw_cone_point_am__B18_3_6M___M3_x_0_5_x_6_Hex_Socket_Cone_Pt__SS___N__D1_reference",
+          "unit": "mm"
+        },
+        {
+          "expr": "76.19999999999989mm",
+          "model": true,
+          "name": "D2_reference",
+          "unit": "mm"
+        },
+        {
+          "expr": "35.921024484276565mm",
+          "model": true,
+          "name": "D1_reference_7489",
+          "unit": "mm"
+        },
+        {
+          "expr": "76.19999999999989mm",
+          "model": true,
+          "name": "D2_reference_8260",
+          "unit": "mm"
+        }
+      ],
+      "feature_count": 25,
+      "features": [
+        {
+          "type": "sketch",
+          "name": "Croquis10",
+          "id": 3
+        },
+        {
+          "type": "sketch",
+          "name": "Croquis11",
+          "id": 4
+        },
+        {
+          "type": "sketch",
+          "name": "Croquis12",
+          "id": 5
+        },
+        {
+          "type": "sketch",
+          "name": "Croquis1",
+          "id": 6
+        },
+        {
+          "type": "sketch",
+          "name": "Croquis13",
+          "id": 7
+        },
+        {
+          "type": "sketch",
+          "name": "Croquis14",
+          "id": 8
+        },
+        {
+          "type": "sketch",
+          "name": "Croquis2",
+          "id": 9
+        },
+        {
+          "type": "sketch",
+          "name": "Croquis3",
+          "id": 10
+        },
+        {
+          "type": "sketch",
+          "name": "Croquis7",
+          "id": 11
+        },
+        {
+          "type": "sketch",
+          "name": "Croquis2 (2)",
+          "id": 12
+        },
+        {
+          "type": "sketch",
+          "name": "Sketch11",
+          "id": 13
+        },
+        {
+          "type": "import",
+          "name": "Acople FlexibleSLDPRT [Predeterminado]",
+          "id": 14
+        },
+        {
+          "type": "sketch",
+          "name": "Sketch5",
+          "id": 16
+        },
+        {
+          "type": "sketch",
+          "name": "Sketch2",
+          "id": 17
+        },
+        {
+          "type": "sketch",
+          "name": "Sketch4",
+          "id": 18
+        },
+        {
+          "type": "sketch",
+          "name": "BodySke",
+          "id": 19
+        },
+        {
+          "type": "sketch",
+          "name": "ThdSchSke",
+          "id": 20
+        },
+        {
+          "type": "sketch",
+          "name": "Sketch2 (2)",
+          "id": 21
+        },
+        {
+          "type": "sketch",
+          "name": "Sketch4 (2)",
+          "id": 22
+        },
+        {
+          "type": "sketch",
+          "name": "Sketch5 (2)",
+          "id": 23
+        },
+        {
+          "type": "sketch",
+          "name": "Sketch2 (3)",
+          "id": 24
+        },
+        {
+          "type": "sketch",
+          "name": "BodySke (2)",
+          "id": 25
+        },
+        {
+          "type": "sketch",
+          "name": "ThdSchSke (2)",
+          "id": 26
+        },
+        {
+          "type": "sketch",
+          "name": "Sketch2 (4)",
+          "id": 27
+        },
+        {
+          "type": "import",
+          "name": "socket set screw cone point_am [B18.3.6M - M3 x 0.5 x 6 Hex Socket Cone Pt. SS --N]",
+          "id": 28
+        }
+      ]
+    },
+    "CAD/GT2.sc": {
+      "file": "CAD/GT2.sc",
+      "size_bytes": 570957,
+      "name": "GT2",
+      "units": "mm",
+      "format": "solidcraft/63",
+      "params": [
+        {
+          "expr": "20",
+          "model": false,
+          "name": "N",
+          "unit": ""
+        },
+        {
+          "expr": "2 mm",
+          "model": false,
+          "name": "pitch",
+          "unit": "mm"
+        },
+        {
+          "expr": "0.254 mm",
+          "model": false,
+          "name": "plo",
+          "unit": "mm"
+        },
+        {
+          "expr": "N * pitch / pi",
+          "model": false,
+          "name": "PD",
+          "unit": "mm"
+        },
+        {
+          "expr": "PD - 2 * plo",
+          "model": false,
+          "name": "OD",
+          "unit": "mm"
+        },
+        {
+          "expr": "0.75 mm",
+          "model": false,
+          "name": "tooth_depth",
+          "unit": "mm"
+        },
+        {
+          "expr": "0.555 mm",
+          "model": false,
+          "name": "tooth_r",
+          "unit": "mm"
+        },
+        {
+          "expr": "6 mm",
+          "model": false,
+          "name": "belt_w",
+          "unit": "mm"
+        },
+        {
+          "expr": "belt_w + 1 mm",
+          "model": false,
+          "name": "tooth_len",
+          "unit": "mm"
+        },
+        {
+          "expr": "1 mm",
+          "model": false,
+          "name": "flange_t",
+          "unit": "mm"
+        },
+        {
+          "expr": "OD + 4 mm",
+          "model": false,
+          "name": "flange_d",
+          "unit": "mm"
+        },
+        {
+          "expr": "16 mm",
+          "model": false,
+          "name": "hub_d",
+          "unit": "mm"
+        },
+        {
+          "expr": "7 mm",
+          "model": false,
+          "name": "hub_h",
+          "unit": "mm"
+        },
+        {
+          "expr": "5 mm",
+          "model": false,
+          "name": "shaft_d",
+          "unit": "mm"
+        },
+        {
+          "expr": "4 mm",
+          "model": false,
+          "name": "grub_d",
+          "unit": "mm"
+        },
+        {
+          "expr": "1 mm",
+          "model": true,
+          "name": "d10",
+          "unit": "mm"
+        },
+        {
+          "expr": "2 * tooth_r",
+          "model": true,
+          "name": "d11",
+          "unit": "mm"
+        },
+        {
+          "expr": "OD/2 - tooth_depth + tooth_r + d10",
+          "model": true,
+          "name": "d12",
+          "unit": "mm"
+        },
+        {
+          "expr": "0",
+          "model": true,
+          "name": "d13",
+          "unit": "mm"
+        },
+        {
+          "expr": "0",
+          "model": true,
+          "name": "d14",
+          "unit": "mm"
+        }
+      ],
+      "feature_count": 12,
+      "features": [
+        {
+          "type": "cylinder",
+          "name": "Hub",
+          "id": 1
+        },
+        {
+          "type": "cylinder",
+          "name": "Flange_Bottom",
+          "id": 2
+        },
+        {
+          "type": "cylinder",
+          "name": "Tooth_Ring",
+          "id": 3
+        },
+        {
+          "type": "cylinder",
+          "name": "Flange_Top",
+          "id": 4
+        },
+        {
+          "type": "sketch",
+          "name": "GrooveSketch",
+          "id": 5
+        },
+        {
+          "type": "extrude",
+          "name": "Groove",
+          "id": 6
+        },
+        {
+          "type": "pattern",
+          "name": "Teeth",
+          "id": 7
+        },
+        {
+          "type": "cylinder",
+          "name": "Bore",
+          "id": 8
+        },
+        {
+          "type": "cylinder",
+          "name": "Grub_Screw",
+          "id": 9
+        },
+        {
+          "type": "cylinder",
+          "name": "Grub_Screw_2",
+          "id": 14
+        },
+        {
+          "type": "chamfer",
+          "name": "Chamfer1",
+          "id": 15
+        },
+        {
+          "type": "chamfer",
+          "name": "Chamfer2",
+          "id": 20
+        }
+      ]
+    },
+    "CAD/RAMPs14.sc": {
+      "file": "CAD/RAMPs14.sc",
+      "size_bytes": 3220712,
+      "name": "RAMPs14",
+      "units": "mm",
+      "format": "solidcraft/23",
+      "params": [],
+      "feature_count": 70,
+      "features": [
+        {
+          "type": "import",
+          "name": "Board-RipRap",
+          "id": 3
+        },
+        {
+          "type": "import",
+          "name": "Solid1",
+          "id": 7
+        },
+        {
+          "type": "import",
+          "name": "Solid1",
+          "id": 9
+        },
+        {
+          "type": "import",
+          "name": "Solid",
+          "id": 19
+        },
+        {
+          "type": "import",
+          "name": "Solid",
+          "id": 21
+        },
+        {
+          "type": "import",
+          "name": "Solid11",
+          "id": 23
+        },
+        {
+          "type": "import",
+          "name": "Solid",
+          "id": 29
+        },
+        {
+          "type": "import",
+          "name": "Solid",
+          "id": 31
+        },
+        {
+          "type": "import",
+          "name": "Surface",
+          "id": 33
+        },
+        {
+          "type": "import",
+          "name": "Solid",
+          "id": 43
+        },
+        {
+          "type": "import",
+          "name": "Solid",
+          "id": 45
+        },
+        {
+          "type": "import",
+          "name": "7",
+          "id": 51
+        },
+        {
+          "type": "import",
+          "name": "Solid",
+          "id": 53
+        },
+        {
+          "type": "import",
+          "name": "Solid",
+          "id": 59
+        },
+        {
+          "type": "import",
+          "name": "Solid13",
+          "id": 61
+        },
+        {
+          "type": "import",
+          "name": "Solid",
+          "id": 69
+        },
+        {
+          "type": "import",
+          "name": "Solid",
+          "id": 71
+        },
+        {
+          "type": "import",
+          "name": "Solid1",
+          "id": 73
+        },
+        {
+          "type": "import",
+          "name": "Solid1",
+          "id": 75
+        },
+        {
+          "type": "import",
+          "name": "Solid1",
+          "id": 77
+        },
+        {
+          "type": "import",
+          "name": "Solid1",
+          "id": 79
+        },
+        {
+          "type": "import",
+          "name": "Solid1",
+          "id": 81
+        },
+        {
+          "type": "import",
+          "name": "Solid",
+          "id": 83
+        },
+        {
+          "type": "import",
+          "name": "8",
+          "id": 132
+        },
+        {
+          "type": "import",
+          "name": "Solid",
+          "id": 134
+        },
+        {
+          "type": "import",
+          "name": "4",
+          "id": 139
+        },
+        {
+          "type": "import",
+          "name": "Solid",
+          "id": 141
+        },
+        {
+          "type": "import",
+          "name": "Solid",
+          "id": 201
+        },
+        {
+          "type": "import",
+          "name": "Solid13",
+          "id": 203
+        },
+        {
+          "type": "import",
+          "name": "4x3",
+          "id": 216
+        },
+        {
+          "type": "import",
+          "name": "Solid",
+          "id": 218
+        },
+        {
+          "type": "import",
+          "name": "4x2",
+          "id": 223
+        },
+        {
+          "type": "import",
+          "name": "Solid",
+          "id": 225
+        },
+        {
+          "type": "import",
+          "name": "5",
+          "id": 233
+        },
+        {
+          "type": "import",
+          "name": "Solid",
+          "id": 235
+        },
+        {
+          "type": "import",
+          "name": "3x2",
+          "id": 246
+        },
+        {
+          "type": "import",
+          "name": "Solid",
+          "id": 248
+        },
+        {
+          "type": "import",
+          "name": "18",
+          "id": 268
+        },
+        {
+          "type": "import",
+          "name": "Solid",
+          "id": 270
+        },
+        {
+          "type": "import",
+          "name": "4",
+          "id": 275
+        }
+      ]
+    },
+    "CAD/lm8uu.sc": {
+      "file": "CAD/lm8uu.sc",
+      "size_bytes": 36337,
+      "name": "lm8uu",
+      "units": "mm",
+      "format": "solidcraft/23",
+      "params": [
+        {
+          "expr": "24",
+          "model": true,
+          "name": "D1",
+          "unit": "mm"
+        },
+        {
+          "expr": "360 deg",
+          "model": true,
+          "name": "D1_2",
+          "unit": "deg"
+        },
+        {
+          "expr": "0.5",
+          "model": true,
+          "name": "D1_3",
+          "unit": "mm"
+        },
+        {
+          "expr": "8 mm",
+          "model": true,
+          "name": "D1_4",
+          "unit": "mm"
+        },
+        {
+          "expr": "2.5mm",
+          "model": true,
+          "name": "D1_5",
+          "unit": "mm"
+        },
+        {
+          "expr": "15 mm",
+          "model": true,
+          "name": "D2",
+          "unit": "mm"
+        },
+        {
+          "expr": "0.0013",
+          "model": true,
+          "name": "D2_2",
+          "unit": ""
+        },
+        {
+          "expr": "0.9341255784038188mm",
+          "model": true,
+          "name": "D1_reference",
+          "unit": "mm"
+        }
+      ],
+      "feature_count": 4,
+      "features": [
+        {
+          "type": "import",
+          "name": "lm8uu",
+          "id": 3
+        },
+        {
+          "type": "sketch",
+          "name": "Sketch1",
+          "id": 4
+        },
+        {
+          "type": "sketch",
+          "name": "Sketch2",
+          "id": 5
+        },
+        {
+          "type": "sketch",
+          "name": "Sketch3",
+          "id": 6
+        }
+      ]
+    }
+  }
+}

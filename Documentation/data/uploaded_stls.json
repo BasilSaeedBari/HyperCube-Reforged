@@ -1,0 +1,482 @@
+{
+  "3-way-2020.stl": {
+    "name": "3-way-2020.stl",
+    "uploaded_file": "media_1798565046958_785b7b30.stl",
+    "triangles": 1000,
+    "watertight": true,
+    "bbox_min_mm": [
+      -0.0,
+      -0.0,
+      -5.0
+    ],
+    "bbox_max_mm": [
+      55.0,
+      55.0,
+      50.0
+    ],
+    "bbox_size_mm": [
+      55.0,
+      55.0,
+      55.0
+    ],
+    "volume_mm3": 43180.0,
+    "major_planes": {
+      "-X": [
+        {
+          "offset": 0.0,
+          "area": 2403.4
+        },
+        {
+          "offset": 25.0,
+          "area": 600.0
+        },
+        {
+          "offset": 12.0,
+          "area": 270.0
+        }
+      ],
+      "+X": [
+        {
+          "offset": 5.0,
+          "area": 1682.3
+        },
+        {
+          "offset": 30.0,
+          "area": 500.0
+        },
+        {
+          "offset": 55.0,
+          "area": 350.0
+        }
+      ],
+      "-Y": [
+        {
+          "offset": -0.0,
+          "area": 2403.4
+        },
+        {
+          "offset": 25.0,
+          "area": 600.0
+        },
+        {
+          "offset": 12.0,
+          "area": 270.0
+        }
+      ],
+      "+Y": [
+        {
+          "offset": 5.0,
+          "area": 1680.9
+        },
+        {
+          "offset": 30.0,
+          "area": 500.0
+        },
+        {
+          "offset": 55.0,
+          "area": 350.0
+        }
+      ],
+      "-Z": [
+        {
+          "offset": -5.0,
+          "area": 2434.4
+        }
+      ],
+      "+Z": [
+        {
+          "offset": 0.0,
+          "area": 1374.7
+        },
+        {
+          "offset": 20.0,
+          "area": 275.0
+        },
+        {
+          "offset": 5.0,
+          "area": 234.0
+        }
+      ]
+    }
+  },
+  "2020_Extruder_Motor_Mount.stl": {
+    "name": "2020_Extruder_Motor_Mount.stl",
+    "uploaded_file": "media_1798565262997_b2fdad43.stl",
+    "triangles": 6908,
+    "watertight": true,
+    "bbox_min_mm": [
+      -43.0,
+      -39.0,
+      -3.0
+    ],
+    "bbox_max_mm": [
+      43.0,
+      2.0,
+      42.0
+    ],
+    "bbox_size_mm": [
+      86.0,
+      41.0,
+      45.0
+    ],
+    "volume_mm3": 11838.3,
+    "major_planes": {
+      "-X": [
+        {
+          "offset": -23.0,
+          "area": 865.0
+        },
+        {
+          "offset": 21.5,
+          "area": 796.1
+        },
+        {
+          "offset": 9.0,
+          "area": 28.8
+        }
+      ],
+      "+X": [
+        {
+          "offset": 23.0,
+          "area": 865.0
+        },
+        {
+          "offset": -21.5,
+          "area": 796.1
+        },
+        {
+          "offset": -9.0,
+          "area": 28.8
+        }
+      ],
+      "-Y": [
+        {
+          "offset": 0.5,
+          "area": 739.8
+        },
+        {
+          "offset": -18.0,
+          "area": 71.2
+        },
+        {
+          "offset": -39.0,
+          "area": 62.5
+        }
+      ],
+      "+Y": [
+        {
+          "offset": 2.0,
+          "area": 1078.7
+        },
+        {
+          "offset": 1.98,
+          "area": 16.2
+        }
+      ],
+      "-Z": [
+        {
+          "offset": -3.0,
+          "area": 2053.7
+        }
+      ],
+      "+Z": [
+        {
+          "offset": 0.0,
+          "area": 1836.8
+        },
+        {
+          "offset": 42.0,
+          "area": 18.3
+        }
+      ]
+    }
+  },
+  "RAMPS_mount.stl": {
+    "name": "RAMPS_mount.stl",
+    "uploaded_file": "media_1798565269913_c452e603.stl",
+    "triangles": 4980,
+    "watertight": true,
+    "bbox_min_mm": [
+      -9.0,
+      -111.0,
+      0.0
+    ],
+    "bbox_max_mm": [
+      53.3,
+      5.0,
+      20.5
+    ],
+    "bbox_size_mm": [
+      62.3,
+      116.0,
+      20.5
+    ],
+    "volume_mm3": 20349.6,
+    "major_planes": {
+      "-X": [
+        {
+          "offset": -9.0,
+          "area": 1771.5
+        },
+        {
+          "offset": 47.5,
+          "area": 122.5
+        },
+        {
+          "offset": 43.3,
+          "area": 115.6
+        }
+      ],
+      "+X": [
+        {
+          "offset": -4.0,
+          "area": 1533.5
+        },
+        {
+          "offset": 53.3,
+          "area": 176.6
+        },
+        {
+          "offset": 50.5,
+          "area": 155.0
+        }
+      ],
+      "-Y": [
+        {
+          "offset": -111.0,
+          "area": 950.4
+        },
+        {
+          "offset": -15.25,
+          "area": 397.8
+        },
+        {
+          "offset": -72.25,
+          "area": 397.8
+        }
+      ],
+      "+Y": [
+        {
+          "offset": -106.0,
+          "area": 772.9
+        },
+        {
+          "offset": -67.25,
+          "area": 397.8
+        },
+        {
+          "offset": -10.25,
+          "area": 397.8
+        }
+      ],
+      "-Z": [
+        {
+          "offset": 0.0,
+          "area": 1268.8
+        },
+        {
+          "offset": 15.5,
+          "area": 320.0
+        },
+        {
+          "offset": 19.0,
+          "area": 205.0
+        }
+      ],
+      "+Z": [
+        {
+          "offset": 17.0,
+          "area": 1078.5
+        },
+        {
+          "offset": 5.0,
+          "area": 611.0
+        },
+        {
+          "offset": 20.5,
+          "area": 275.0
+        }
+      ]
+    }
+  },
+  "RepRapDiscount_Smart_Controller_mount.stl": {
+    "name": "RepRapDiscount_Smart_Controller_mount.stl",
+    "uploaded_file": "media_1798565274357_276d3f7f.stl",
+    "triangles": 2302,
+    "watertight": true,
+    "bbox_min_mm": [
+      -4.0,
+      -19.57,
+      0.0
+    ],
+    "bbox_max_mm": [
+      21.66,
+      60.0,
+      10.0
+    ],
+    "bbox_size_mm": [
+      25.66,
+      79.57,
+      10.0
+    ],
+    "volume_mm3": 5563.0,
+    "major_planes": {
+      "-X": [
+        {
+          "offset": 0.0,
+          "area": 379.3
+        },
+        {
+          "offset": -4.0,
+          "area": 90.8
+        },
+        {
+          "offset": 3.5,
+          "area": 19.5
+        }
+      ],
+      "+X": [
+        {
+          "offset": 5.0,
+          "area": 316.3
+        },
+        {
+          "offset": 1.0,
+          "area": 19.5
+        }
+      ],
+      "-Y": [
+        {
+          "offset": 52.0,
+          "area": 38.0
+        },
+        {
+          "offset": 2.25,
+          "area": 38.0
+        },
+        {
+          "offset": 59.0,
+          "area": 16.8
+        }
+      ],
+      "+Y": [
+        {
+          "offset": 60.0,
+          "area": 85.5
+        },
+        {
+          "offset": 10.25,
+          "area": 38.0
+        },
+        {
+          "offset": 53.0,
+          "area": 16.8
+        }
+      ],
+      "-Z": [
+        {
+          "offset": 0.0,
+          "area": 523.1
+        }
+      ],
+      "+Z": [
+        {
+          "offset": 10.0,
+          "area": 498.1
+        },
+        {
+          "offset": 4.0,
+          "area": 95.9
+        }
+      ]
+    }
+  },
+  "EndStopNano_8mm.stl": {
+    "name": "EndStopNano_8mm.stl",
+    "uploaded_file": "media_1798565288054_63327eb4.stl",
+    "triangles": 2160,
+    "watertight": true,
+    "bbox_min_mm": [
+      -9.0,
+      -3.5,
+      -7.0
+    ],
+    "bbox_max_mm": [
+      9.0,
+      14.0,
+      7.0
+    ],
+    "bbox_size_mm": [
+      18.0,
+      17.5,
+      14.0
+    ],
+    "volume_mm3": 2415.0,
+    "major_planes": {
+      "-X": [
+        {
+          "offset": -9.0,
+          "area": 169.2
+        },
+        {
+          "offset": 6.6,
+          "area": 37.2
+        },
+        {
+          "offset": 1.0,
+          "area": 18.0
+        }
+      ],
+      "+X": [
+        {
+          "offset": 9.0,
+          "area": 169.2
+        },
+        {
+          "offset": -6.6,
+          "area": 37.2
+        },
+        {
+          "offset": -1.0,
+          "area": 18.0
+        }
+      ],
+      "-Y": [
+        {
+          "offset": 11.75,
+          "area": 86.1
+        },
+        {
+          "offset": -3.5,
+          "area": 74.7
+        }
+      ],
+      "+Y": [
+        {
+          "offset": 5.55,
+          "area": 127.6
+        },
+        {
+          "offset": 14.0,
+          "area": 73.8
+        },
+        {
+          "offset": 6.55,
+          "area": 18.0
+        }
+      ],
+      "-Z": [
+        {
+          "offset": -7.0,
+          "area": 79.3
+        }
+      ],
+      "+Z": [
+        {
+          "offset": 7.0,
+          "area": 101.4
+        }
+      ]
+    }
+  }
+}
