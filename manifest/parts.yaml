@@ -1,0 +1,1413 @@
+schema_version: 1
+project: HyperCube Reforged
+updated: '2026-12-30'
+coordinate_system:
+  units: mm
+  origin: '[0, 0, 0] = bottom-front-left outer corner of bare 2020 aluminum frame'
+  axes:
+    +X: right
+    +Y: rear (Z rods, leadscrew, XY idlers, RAMPS, extruder)
+    +Z: up
+master_assembly:
+  path: cad/assembly/HyperCube_AsBuilt.sc
+  step_as_built: cad/assembly/HyperCube_AsBuilt.step (Git LFS)
+  step_redesigned: cad/assembly/HyperCube_Redesigned_Z_Bushing.step (Git LFS)
+  configs:
+  - As_Built (614 bodies, occ 100 active)
+  - Redesigned_Z_Bushing (608 bodies, occ 116 active)
+  frame_parameters_warning: frame_w (380), frame_d (343), frame_h (350) are BARE OUTER 2020 FRAME DIMENSIONS — NOT printable
+    build volume.
+  parameters:
+  - name: frame_w
+    expr: 380 mm
+    unit: mm
+  - name: frame_d
+    expr: 343 mm
+    unit: mm
+  - name: frame_h
+    expr: 350 mm
+    unit: mm
+  - name: ext_size
+    expr: 20 mm
+    unit: mm
+  - name: bed_side_l
+    expr: 285 mm
+    unit: mm
+  - name: bed_cross_l
+    expr: 135 mm
+    unit: mm
+  - name: bed_w
+    expr: 200 mm
+    unit: mm
+  - name: bed_d
+    expr: 200 mm
+    unit: mm
+  - name: bed_t
+    expr: 3 mm
+    unit: mm
+  - name: x_rod_d
+    expr: 8 mm
+    unit: mm
+  - name: y_rod_d
+    expr: 8 mm
+    unit: mm
+  - name: z_rod_d
+    expr: 12 mm
+    unit: mm
+  - name: x_rod_l
+    expr: frame_w - 22 mm
+    unit: mm
+  - name: y_rod_l
+    expr: frame_d - 2 * ext_size
+    unit: mm
+  - name: z_rod_l
+    expr: 400 mm
+    unit: mm
+  - name: leadscrew_d
+    expr: 8 mm
+    unit: mm
+  - name: leadscrew_l
+    expr: 300 mm
+    unit: mm
+  - name: bed_z
+    expr: 185 mm
+    unit: mm
+  - name: z_ls_x
+    expr: frame_w / 2
+    unit: mm
+  - name: z_ls_y
+    expr: frame_d - ext_size - 22.5 mm
+    unit: mm
+  - name: z_rod_y
+    expr: frame_d - ext_size - 23.75 mm
+    unit: mm
+  - name: bed_side_x_off
+    expr: bed_cross_l / 2 + ext_size / 2
+    unit: mm
+  - name: z_rod_x_off
+    expr: bed_cross_l / 2 + ext_size + 12 mm
+    unit: mm
+  - name: bed_side_rear_y
+    expr: z_rod_y + 21 mm
+    unit: mm
+  - name: bed_cross_rear_y
+    expr: z_ls_y - 16 mm
+    unit: mm
+  - name: y_rod_x_l
+    expr: ext_size / 2
+    unit: mm
+  - name: y_rod_x_r
+    expr: frame_w - ext_size / 2
+    unit: mm
+  - name: y_rod_z
+    expr: frame_h - 68 mm
+    unit: mm
+  - name: x_rod_pitch
+    expr: 51.5 mm
+    unit: mm
+  - name: gantry_y
+    expr: frame_d / 2
+    unit: mm
+  - name: belt_hi_z
+    expr: y_rod_z + 7 mm
+    unit: mm
+  - name: belt_lo_z
+    expr: y_rod_z - 7 mm
+    unit: mm
+excluded_local_assets:
+- path: references/printrbot_play/play-complete.sc
+  licence: not decided yet
+  reason: Git-ignored pending upstream license decision
+- path: references/photos/community_builds/
+  licence: unknown (third-party photos)
+  reason: Git-ignored; no redistribution permission
+- path: cad/hardware/sources/mcmaster/
+  licence: McMaster-Carr terms
+  reason: Git-ignored; vendor terms restrict redistribution
+parts:
+- id: XY-001
+  name: Left XY motor mount
+  category: as_built_printed
+  qty_as_built: 1
+  qty_redesigned: 1
+  files:
+    source: original/tech2c/stl/XY_Motor_left.stl
+    cad_sc: cad/as_built/printed_parts/XY_Motor_left.sc
+    datasheet: docs/parts/XY-001.md
+  geometry_type: converted_mesh_sc
+  status: active
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    mates_with:
+    - FRM-2020
+    - HW-NEMA17-XYL
+    - XY-007
+    motor_pattern: NEMA17 31x31mm, pilot 22.2mm
+    frame_mount: 2x M5 (5.3mm) to 2020 T-slot
+    belt_plane: upper GREEN (Z = y_rod_z + 7mm)
+    swappable_module: xy_drive
+- id: XY-002
+  name: Right XY motor mount
+  category: as_built_printed
+  qty_as_built: 1
+  qty_redesigned: 1
+  files:
+    source: original/tech2c/stl/XY_Motor_right.stl
+    cad_sc: cad/as_built/printed_parts/XY_Motor_right.sc
+    datasheet: docs/parts/XY-002.md
+  geometry_type: converted_mesh_sc
+  status: active
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    mates_with:
+    - FRM-2020
+    - HW-NEMA17-XYR
+    - XY-006
+    motor_pattern: NEMA17 31x31mm, pilot 22.2mm
+    frame_mount: 2x M5 (5.3mm) to 2020 T-slot
+    belt_plane: lower BLACK (Z = y_rod_z - 7mm)
+    note: Distinct non-mirror part vs XY-001
+    swappable_module: xy_drive
+- id: XY-003
+  name: XY idler mount
+  category: as_built_printed
+  qty_as_built: 2
+  qty_redesigned: 2
+  files:
+    source: original/tech2c/stl/XY_Idler.stl
+    cad_sc: cad/as_built/printed_parts/XY_Idler.sc
+    datasheet: docs/parts/XY-003.md
+  geometry_type: converted_mesh_sc
+  status: active
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    mates_with:
+    - FRM-2020
+    - HW-F623ZZ
+    axle: M3x30 (3.3mm bore)
+    belt_gap_mm: 14.0
+    frame_mount: 2x M5 (5.3mm) to 2020 T-slot
+    note: 1.0mm belt-gap delta vs legacy XY-004 (13.0mm)
+- id: XY-004
+  name: XY joiner (legacy 10mm X-rod original)
+  category: original_printed
+  qty_as_built: 0
+  qty_redesigned: 0
+  files:
+    source: original/tech2c/stl/XY_Joiner_v1.1.stl
+    datasheet: docs/parts/XY-004.md
+  geometry_type: mesh_only
+  status: legacy_superseded
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    x_rod_d_mm: 10.0
+    x_rod_pitch_mm: 51.5
+    y_bearing_cradle_mm: 15.45
+    belt_gap_mm: 13.0
+    note: Superseded on physical printer by XY-004-8MM
+- id: XY-004-8MM
+  name: XY joiner (8mm X-rod as-built variant)
+  category: as_built_printed
+  qty_as_built: 2
+  qty_redesigned: 2
+  files:
+    source: original/community/XY_Joiner_8mm_v1.1.stl
+    cad_sc: cad/as_built/printed_parts/XY_Joiner_8mm_v1.1.sc
+  geometry_type: converted_mesh_sc
+  status: active
+  confidence: STL
+  licence: unknown — verify upstream source
+  parameters: []
+  interfaces:
+    mates_with:
+    - XY-005
+    - HW-LM8LUU
+    - HW-F623ZZ
+    - X-RODS-8MM
+    x_rod_d_mm: 8.0
+    x_rod_pitch_mm: 51.5
+    y_bearing_cradle_mm: 15.45
+    note: Right joiner rotated 180° around Y to match photos; 0.707mm³ F623ZZ flange-lip graze
+    swappable_module: xy_gantry_rod_size
+- id: XY-005
+  name: XY Y-bearing clamp
+  category: as_built_printed
+  qty_as_built: 2
+  qty_redesigned: 2
+  files:
+    source: original/tech2c/stl/XY_Clamp_v1.1.stl
+    cad_sc: cad/as_built/printed_parts/XY_Clamp_v1.1.sc
+    datasheet: docs/parts/XY-005.md
+  geometry_type: converted_mesh_sc
+  status: active
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    mates_with:
+    - XY-004-8MM
+    - HW-LM8LUU
+    y_bearing_cradle_mm: 15.45
+    clamp_bolts: 4x M3 (3.3mm)
+- id: XY-006
+  name: Y shaft clamp (standard)
+  category: as_built_printed
+  qty_as_built: 3
+  qty_redesigned: 3
+  files:
+    source: original/tech2c/stl/Y_Shaft_Clamp.stl
+    cad_sc: cad/as_built/printed_parts/Y_Shaft_Clamp.sc
+    datasheet: docs/parts/XY-006.md
+  geometry_type: converted_mesh_sc
+  status: active
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    mates_with:
+    - FRM-2020
+    - Y-RODS-8MM
+    bore_d_mm: 8.2
+    frame_mount: 2x M5 (5.2mm, 22.5mm pitch)
+- id: XY-007
+  name: Y shaft clamp (left motor side)
+  category: as_built_printed
+  qty_as_built: 1
+  qty_redesigned: 1
+  files:
+    source: original/tech2c/stl/Y_Shaft_Clamp_Left_Motor.stl
+    cad_sc: cad/as_built/printed_parts/Y_Shaft_Clamp_Left_Motor.sc
+    datasheet: docs/parts/XY-007.md
+  geometry_type: converted_mesh_sc
+  status: active
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    mates_with:
+    - FRM-2020
+    - XY-001
+    - Y-RODS-8MM
+    bore_d_mm: 8.2
+    frame_mount: 2x M5 asymmetric 29.75mm pitch
+- id: XY-008
+  name: Y endstop mount (Tech2C original)
+  category: original_printed
+  qty_as_built: 0
+  qty_redesigned: 0
+  files:
+    source: original/tech2c/stl/Y_EndStop.stl
+    datasheet: docs/parts/XY-008.md
+  geometry_type: mesh_only
+  status: legacy_superseded
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    note: Superseded on physical printer by XY-008-ALT
+- id: XY-008-ALT
+  name: EndStopNano 8mm clip-on block (X & Y endstops)
+  category: as_built_printed
+  qty_as_built: 2
+  qty_redesigned: 2
+  files:
+    source: original/community/EndStopNano_8mm.stl
+    cad_sc: cad/as_built/printed_parts/EndStopNano_8mm.sc
+  geometry_type: converted_mesh_sc
+  status: active
+  confidence: STL
+  licence: unknown — verify upstream source
+  parameters: []
+  interfaces:
+    mates_with:
+    - X-RODS-8MM
+    - Y-RODS-8MM
+    rod_d_mm: 8.0
+    note: X_EndStop_Nano placed at y_rod_x_l + 47mm for [-98, +100]mm clean X travel
+- id: XY-009
+  name: X carriage
+  category: as_built_printed
+  qty_as_built: 1
+  qty_redesigned: 1
+  files:
+    source: original/tech2c/stl/X_Carriage_v1.2.stl
+    cad_sc: cad/as_built/printed_parts/X_Carriage_v1.2.sc
+    datasheet: docs/parts/XY-009.md
+  geometry_type: converted_mesh_sc
+  status: active
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    mates_with:
+    - XY-010
+    - HW-LM8UU
+    - HE-001
+    x_rod_pitch_mm: 51.5
+    x_bearing_seat_mm: 15.5
+    toolhead_pattern: 4x M3 on 17.0 x 19.0mm
+    belt_clamp_pattern: 3x M3 at 13.25mm pitch
+    swappable_module: toolhead_mount
+- id: XY-010
+  name: X carriage belt clamp
+  category: as_built_printed
+  qty_as_built: 1
+  qty_redesigned: 1
+  files:
+    source: original/tech2c/stl/X_Carriage_beltclamp.stl
+    cad_sc: cad/as_built/printed_parts/X_Carriage_beltclamp.sc
+    datasheet: docs/parts/XY-010.md
+  geometry_type: converted_mesh_sc
+  status: active
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    mates_with:
+    - XY-009
+    bolts: 3x M3x10 at 13.25mm pitch
+- id: XY-011
+  name: Dual bushing holder (X carriage, unused)
+  category: original_printed
+  qty_as_built: 0
+  qty_redesigned: 0
+  files:
+    source: original/tech2c/stl/Dual_bushing_holder.stl
+    cad_sc: archive/unused_cad/Dual_bushing_holder.sc
+    datasheet: docs/parts/XY-011.md
+  geometry_type: converted_mesh_sc
+  status: unused_archived
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    od_mm: 15.0
+    id_mm: 12.3
+    note: Unused in assembly (X uses 4x LM8UU)
+- id: Z-001
+  name: Z carriage (original — As_Built config)
+  category: as_built_printed
+  qty_as_built: 2
+  qty_redesigned: 0
+  files:
+    source: original/tech2c/stl/Z_Carriage_v1.1.stl
+    cad_sc: cad/as_built/printed_parts/Z_Carriage_v1.1.sc
+    datasheet: docs/parts/Z-001.md
+  geometry_type: converted_mesh_sc
+  status: legacy_installed
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    mates_with:
+    - Z-002
+    - HW-LM12LUU
+    - BED-RAILS
+    rod_d_mm: 12.0
+    rod_offset_mm: 12.0
+    mount_pitch_mm: 32.0
+    flange_t_mm: 5.0
+    axial_length_mm: 63.0
+    swappable_module: z_carriage_bearing
+- id: Z-002
+  name: Z carriage clamp (original — As_Built config)
+  category: as_built_printed
+  qty_as_built: 4
+  qty_redesigned: 0
+  files:
+    source: original/tech2c/stl/Z_Carriage_clamp_v1.1.stl
+    cad_sc: cad/as_built/printed_parts/Z_Carriage_clamp_v1.1.sc
+    datasheet: docs/parts/Z-002.md
+  geometry_type: converted_mesh_sc
+  status: legacy_installed
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    mates_with:
+    - Z-001
+    - HW-LM12LUU
+    cradle_d_mm: 21.0
+    bolt_pitch_mm: 26.0
+    note: Zip-tied on physical printer instead of M3 bolts
+- id: Z-003
+  name: Z carriage with printed compliant bushing (REDESIGN)
+  category: retrofit
+  qty_as_built: 0
+  qty_redesigned: 2
+  files:
+    cad_sc: cad/retrofits/z_bushing/HyperCube_Z_Carriage_Printed_Bushing.sc
+    step: cad/retrofits/z_bushing/HyperCube_Z_Carriage_Printed_Bushing.step
+    preview_png: cad/retrofits/z_bushing/HyperCube_Z_Carriage_Printed_Bushing_iso.png
+    export_stl:
+    - exports/stl/z_bushing/HyperCube_Z_Carriage_12mm_L45_bore_12.48mm.stl
+    - exports/stl/z_bushing/HyperCube_Z_Carriage_12mm_L45_bore_12.50mm.stl
+    datasheet: docs/parts/Z-003.md
+  geometry_type: parametric_sc
+  status: redesign_testing_fit
+  confidence: CAD
+  licence: HyperCube Reforged original CAD (inspired by MIT references/compliant_bushing_mit/)
+  parameters:
+  - name: rod_d
+    expr: 12 mm
+    unit: mm
+  - name: radial_clr
+    expr: '0.250'
+    unit: mm
+  - name: n_teeth
+    expr: '12'
+    unit: ''
+  - name: tooth_w
+    expr: 1.80 mm
+    unit: mm
+  - name: tooth_depth
+    expr: 1.60 mm
+    unit: mm
+  - name: chamfer_top
+    expr: 0.80 mm
+    unit: mm
+  - name: relief_bot_h
+    expr: 7.0 mm
+    unit: mm
+  - name: relief_bot_r
+    expr: 0.22 mm
+    unit: mm
+  - name: carriage_L
+    expr: 45 mm
+    unit: mm
+  - name: rod_offset
+    expr: 12 mm
+    unit: mm
+  - name: barrel_wall
+    expr: 2.8 mm
+    unit: mm
+  - name: mount_pitch
+    expr: 32 mm
+    unit: mm
+  - name: mount_hole_d
+    expr: 5.4 mm
+    unit: mm
+  - name: flange_t
+    expr: 5.0 mm
+    unit: mm
+  - name: ear_end_margin
+    expr: 5.5 mm
+    unit: mm
+  - name: edge_chamfer
+    expr: 1.0 mm
+    unit: mm
+  - name: inner_chamfer
+    expr: 0.6 mm
+    unit: mm
+  - name: bore_d
+    expr: rod_d + 2 * radial_clr
+    unit: mm
+  - name: r_in
+    expr: bore_d / 2
+    unit: mm
+  - name: r_out
+    expr: r_in + tooth_depth
+    unit: mm
+  - name: barrel_half_w
+    expr: r_out + barrel_wall
+    unit: mm
+  - name: crown_chamfer
+    expr: 0.52 * barrel_half_w
+    unit: mm
+  - name: ear_half_w
+    expr: mount_pitch / 2 + ear_end_margin
+    unit: mm
+  interfaces:
+    mates_with:
+    - BED-RAILS
+    - Z-RODS-12MM
+    rod_d_mm: 12.0
+    rod_offset_mm: 12.0
+    mount_pitch_mm: 32.0
+    flange_t_mm: 5.0
+    axial_length_mm: 45.0
+    drop_in_for: Z-001 + 2x Z-002 + LM12LUU
+    endstop_shift_note: Top sits 9.00mm lower than Z-001 at bed_z=185mm; slide Z_Endstop_Holder_APPROX down 9.00mm
+    swappable_module: z_carriage_bearing
+- id: Z-003-TEST
+  name: Z bushing 10mm fit-test ring
+  category: retrofit
+  qty_as_built: 0
+  qty_redesigned: 0
+  files:
+    cad_sc: cad/retrofits/z_bushing/HyperCube_Z_Bushing_Fit_Test_Ring.sc
+    export_stl:
+    - exports/stl/fit_test/Fit_Test_Ring_10mm_bore_12.52mm.stl
+    - exports/stl/fit_test/Fit_Test_Ring_10mm_bore_12.55mm.stl
+    preview_png: exports/stl/fit_test/Fit_Test_Ring_preview.png
+  geometry_type: parametric_sc
+  status: calibration_tool
+  confidence: CAD
+  licence: HyperCube Reforged original CAD (inspired by MIT references/compliant_bushing_mit/)
+  parameters:
+  - name: rod_d
+    expr: 12 mm
+    unit: mm
+  - name: radial_clr
+    expr: 0.260 mm
+    unit: mm
+  - name: n_teeth
+    expr: '12'
+    unit: ''
+  - name: tooth_w
+    expr: 1.80 mm
+    unit: mm
+  - name: tooth_depth
+    expr: 1.60 mm
+    unit: mm
+  - name: chamfer_top
+    expr: 0.80 mm
+    unit: mm
+  - name: ring_H
+    expr: 10 mm
+    unit: mm
+  - name: rod_offset
+    expr: 12 mm
+    unit: mm
+  - name: barrel_wall
+    expr: 2.8 mm
+    unit: mm
+  - name: label_depth
+    expr: 0.6 mm
+    unit: mm
+  - name: bore_d
+    expr: rod_d + 2 * radial_clr
+    unit: mm
+  - name: r_in
+    expr: bore_d / 2
+    unit: mm
+  - name: r_out
+    expr: r_in + tooth_depth
+    unit: mm
+  - name: barrel_half_w
+    expr: r_out + barrel_wall
+    unit: mm
+  - name: crown_chamfer
+    expr: 0.52 * barrel_half_w
+    unit: mm
+  interfaces:
+    rod_d_mm: 12.0
+    note: Standalone tolerance ring; auto-engraves bore_d on flat back
+- id: Z-004
+  name: Z motor mount
+  category: as_built_printed
+  qty_as_built: 1
+  qty_redesigned: 1
+  files:
+    source: original/tech2c/stl/Z_Motor_v1.1.stl
+    cad_sc: cad/as_built/printed_parts/Z_Motor_v1.1.sc
+    datasheet: docs/parts/Z-004.md
+  geometry_type: converted_mesh_sc
+  status: active
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    mates_with:
+    - FRM-2020
+    - HW-NEMA17-Z
+    leadscrew_offset_from_rear_rail_mm: 22.5
+    frame_mount: 2x M5 (65.0mm pitch)
+- id: Z-005
+  name: Z leadscrew nut mount
+  category: as_built_printed
+  qty_as_built: 1
+  qty_redesigned: 1
+  files:
+    source: original/tech2c/stl/Z_nut_mount_v1.1.stl
+    cad_sc: cad/as_built/printed_parts/Z_nut_mount_v1.1.sc
+    datasheet: docs/parts/Z-005.md
+  geometry_type: converted_mesh_sc
+  status: active
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    mates_with:
+    - BED-CROSS-RAIL
+    - HW-T8-NUT
+    leadscrew_offset_from_cross_rail_mm: 16.0
+    nut_flange_mm: 22.0 OD, 10.2 barrel, 4x M3 on 16.0 BCD
+    frame_mount: 2x M5 (27.0mm pitch)
+- id: Z-006
+  name: Z shaft clamp
+  category: as_built_printed
+  qty_as_built: 4
+  qty_redesigned: 4
+  files:
+    source: original/tech2c/stl/Z_Shaft_Clamp_v1.2.stl
+    cad_sc: cad/as_built/printed_parts/Z_Shaft_Clamp_v1.2.sc
+    datasheet: docs/parts/Z-006.md
+  geometry_type: converted_mesh_sc
+  status: active
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    mates_with:
+    - FRM-2020
+    - Z-RODS-12MM
+    bore_d_mm: 12.3
+    rod_offset_from_rear_rail_mm: 23.75
+- id: Z-007
+  name: Z endstop mount (Tech2C original)
+  category: original_printed
+  qty_as_built: 0
+  qty_redesigned: 0
+  files:
+    source: original/tech2c/stl/Z_EndStop_v1.2.stl
+    datasheet: docs/parts/Z-007.md
+  geometry_type: mesh_only
+  status: legacy_superseded
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    note: Not installed; physical printer uses Z-007-APPROX
+- id: Z-007-APPROX
+  name: Z endstop microswitch holder (parametric remodel)
+  category: as_built_printed
+  qty_as_built: 1
+  qty_redesigned: 1
+  files:
+    source: original/community/enstopmicroswitch12mm.scad
+    cad_sc: cad/as_built/printed_parts/Z_Endstop_Holder_APPROX.sc
+  geometry_type: parametric_sc
+  status: active
+  confidence: APPROX
+  licence: unknown — verify upstream enstopmicroswitch12mm.scad
+  parameters:
+  - name: rod_d
+    expr: 12 mm
+    unit: mm
+  - name: rod_clearance
+    expr: 0.10 mm
+    unit: mm
+  - name: switch_w
+    expr: 13.20 mm
+    unit: mm
+  - name: switch_d
+    expr: 6.20 mm
+    unit: mm
+  - name: switch_h
+    expr: 6.00 mm
+    unit: mm
+  - name: part_height
+    expr: 14.00 mm
+    unit: mm
+  - name: rod_to_switch_wall
+    expr: 0.50 mm
+    unit: mm
+  - name: back_wall
+    expr: 2.25 mm
+    unit: mm
+  - name: clip_wall
+    expr: 3.95 mm
+    unit: mm
+  - name: jaw_lead_in
+    expr: 1.20 mm
+    unit: mm
+  - name: front_r
+    expr: 3.00 mm
+    unit: mm
+  - name: back_chamfer
+    expr: 2.00 mm
+    unit: mm
+  - name: wire_cav_w
+    expr: 11.00 mm
+    unit: mm
+  - name: pin_slot_w
+    expr: 12.00 mm
+    unit: mm
+  - name: slit_w
+    expr: 2.00 mm
+    unit: mm
+  - name: rod_r
+    expr: (rod_d + rod_clearance) / 2
+    unit: mm
+  - name: clip_open
+    expr: rod_d * 0.90
+    unit: mm
+  - name: y_clip_lip
+    expr: -sqrt(rod_r * rod_r - (clip_open / 2) * (clip_open / 2))
+    unit: mm
+  - name: jaw_y
+    expr: y_clip_lip - jaw_lead_in
+    unit: mm
+  - name: body_w
+    expr: rod_d + rod_clearance + 2 * clip_wall
+    unit: mm
+  - name: y_pocket_front
+    expr: rod_r + rod_to_switch_wall
+    unit: mm
+  - name: y_pocket_back
+    expr: y_pocket_front + switch_d
+    unit: mm
+  - name: y_back
+    expr: y_pocket_back + back_wall
+    unit: mm
+  interfaces:
+    mates_with:
+    - Z-RODS-12MM
+    - HW-MICROSWITCH
+    rod_d_mm: 12.0
+    mount_side: right Z rod near RAMPS
+    note: Slide down 9.00mm for Redesigned_Z_Bushing config
+    swappable_module: z_endstop
+- id: Z-008
+  name: Z endstop adjust block (Tech2C original)
+  category: original_printed
+  qty_as_built: 0
+  qty_redesigned: 0
+  files:
+    source: original/tech2c/stl/Z_EndStop_Adjust_v1.1.stl
+    datasheet: docs/parts/Z-008.md
+  geometry_type: mesh_only
+  status: optional_not_installed
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces: {}
+- id: BED-001
+  name: Bed support bracket
+  category: as_built_printed
+  qty_as_built: 4
+  qty_redesigned: 4
+  files:
+    source: original/tech2c/stl/Bed_Support_v1.1.stl
+    cad_sc: cad/as_built/printed_parts/Bed_Support_v1.1.sc
+    datasheet: docs/parts/BED-001.md
+  geometry_type: converted_mesh_sc
+  status: active
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    mates_with:
+    - BED-RAILS
+    - BED-PLATE
+    frame_mount: M5 to 2020 T-slot
+    bed_screw: M3 leveling screw + spring
+- id: FRM-BRK-OUT
+  name: 3-way 2020 outer corner bracket
+  category: as_built_printed
+  qty_as_built: 8
+  qty_redesigned: 8
+  files:
+    source: original/community/3-way-2020.stl
+    cad_sc: cad/as_built/printed_parts/3-way-2020.sc
+  geometry_type: converted_mesh_sc
+  status: active
+  confidence: STL
+  licence: unknown — verify upstream source
+  parameters: []
+  interfaces:
+    mates_with:
+    - FRM-2020
+    envelope_mm: 55x55x55 (5mm outer wrap)
+    fasteners: 2x M5x10 per corner (10mm & 38mm offsets)
+- id: FRM-BRK-BED
+  name: 2020 bed corner bracket (M4)
+  category: as_built_printed
+  qty_as_built: 4
+  qty_redesigned: 4
+  files:
+    source: original/community/2020-extrusion-corner-bracket-guides-rotated_M4.stl
+    cad_sc: cad/as_built/printed_parts/Bed_Corner_Bracket_M4.sc
+  geometry_type: converted_mesh_sc
+  status: active
+  confidence: STL
+  licence: unknown — verify upstream source
+  parameters: []
+  interfaces:
+    mates_with:
+    - BED-RAILS
+    note: Minor coplanar tangent STL noise (0.055mm³) vs bed side rail
+- id: HE-001
+  name: E3D hotend mount
+  category: as_built_printed
+  qty_as_built: 1
+  qty_redesigned: 1
+  files:
+    source: original/tech2c/stl/E3D_mount_v1.1.stl
+    cad_sc: cad/as_built/printed_parts/E3D_mount_v1.1.sc
+    datasheet: docs/parts/HE-001.md
+  geometry_type: converted_mesh_sc
+  status: active
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    mates_with:
+    - XY-009
+    - HE-002
+    - HW-E3D-V6
+    - HW-FAN-5015
+    toolhead_pattern: 4x M3 on 17.0x19.0mm
+    groove_mount_mm: 16.2 / 12.2
+    swappable_module: hotend
+- id: HE-002
+  name: E3D groove clamp
+  category: as_built_printed
+  qty_as_built: 1
+  qty_redesigned: 1
+  files:
+    source: original/tech2c/stl/E3D_clamp.stl
+    cad_sc: cad/as_built/printed_parts/E3D_clamp.sc
+    datasheet: docs/parts/HE-002.md
+  geometry_type: converted_mesh_sc
+  status: active
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    mates_with:
+    - HE-001
+    - HW-E3D-V6
+    bolts: 2x M3x16 at 26.0mm pitch
+    groove_mount_mm: 16.2 / 12.2
+    swappable_module: hotend
+- id: HE-003
+  name: E3D inductive sensor mount (not installed)
+  category: original_printed
+  qty_as_built: 0
+  qty_redesigned: 0
+  files:
+    source: original/tech2c/stl/E3D_sensor_mount_v1.2.stl
+    datasheet: docs/parts/HE-003.md
+  geometry_type: mesh_only
+  status: optional_not_installed
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    bore_d_mm: 12.3
+    swappable_module: bed_probe
+- id: HE-004
+  name: Part-cooling fan duct (not installed)
+  category: original_printed
+  qty_as_built: 0
+  qty_redesigned: 0
+  files:
+    source: original/tech2c/stl/Fan_Duct_v1.2.stl
+    datasheet: docs/parts/HE-004.md
+  geometry_type: mesh_only
+  status: optional_not_installed
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    mates_with:
+    - HE-001
+    - HW-FAN-5015
+- id: HE-005
+  name: Bowden motor mount (Tech2C original — NON-WATERTIGHT)
+  category: original_printed
+  qty_as_built: 0
+  qty_redesigned: 0
+  files:
+    source: original/tech2c/stl/Bowden_Motor_v1.1.stl
+    datasheet: docs/parts/HE-005.md
+  geometry_type: mesh_only
+  status: legacy_superseded
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    note: Non-watertight STL; superseded by HE-005-ALT
+- id: HE-005-ALT
+  name: 2020 Bowden extruder motor mount (as-built pink)
+  category: as_built_printed
+  qty_as_built: 1
+  qty_redesigned: 1
+  files:
+    source: original/community/2020_Extruder_Motor_Mount.stl
+    cad_sc: cad/as_built/printed_parts/2020_Extruder_Motor_Mount.sc
+  geometry_type: converted_mesh_sc
+  status: active
+  confidence: STL
+  licence: unknown — verify upstream source
+  parameters: []
+  interfaces:
+    mates_with:
+    - FRM-2020
+    - HW-NEMA17-E
+    - HW-MK8
+    frame_mount: 2x M5x8 on rear-right column +X face
+    swappable_module: extruder
+- id: HE-006
+  name: Bowden idler (Tech2C original)
+  category: original_printed
+  qty_as_built: 0
+  qty_redesigned: 0
+  files:
+    source: original/tech2c/stl/Bowden_Idler.stl
+    datasheet: docs/parts/HE-006.md
+  geometry_type: mesh_only
+  status: legacy_superseded
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces: {}
+- id: HE-007
+  name: Bowden knob (Tech2C original)
+  category: original_printed
+  qty_as_built: 0
+  qty_redesigned: 0
+  files:
+    source: original/tech2c/stl/Bowden_Knob.stl
+    datasheet: docs/parts/HE-007.md
+  geometry_type: mesh_only
+  status: legacy_superseded
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces: {}
+- id: HE-008
+  name: Spool axle clamp (Tech2C original)
+  category: original_printed
+  qty_as_built: 0
+  qty_redesigned: 0
+  files:
+    source: original/tech2c/stl/Spool_Axle_Clamp.stl
+    datasheet: docs/parts/HE-008.md
+  geometry_type: mesh_only
+  status: optional_not_installed
+  confidence: STL
+  licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
+  parameters: []
+  interfaces:
+    bore_d_mm: 8.2
+- id: EL-RAMPS-MNT
+  name: RAMPS 1.4 / Arduino Mega mount (as-built pink)
+  category: as_built_printed
+  qty_as_built: 1
+  qty_redesigned: 1
+  files:
+    source: original/community/RAMPS_mount.stl
+    cad_sc: cad/as_built/printed_parts/RAMPS_mount.sc
+  geometry_type: converted_mesh_sc
+  status: active
+  confidence: STL
+  licence: unknown — verify upstream source
+  parameters: []
+  interfaces:
+    mates_with:
+    - FRM-2020
+    - HW-RAMPS14
+    frame_mount: 2x M3x10 (Ø3.5mm holes w/ counterbore) on rear-right column +Y face
+    swappable_module: controller_board
+- id: EL-LCD-MNT
+  name: RepRapDiscount LCD2004 mount bracket (as-built pink)
+  category: as_built_printed
+  qty_as_built: 2
+  qty_redesigned: 2
+  files:
+    source: original/community/RepRapDiscount_Smart_Controller_mount.stl
+    cad_sc: cad/as_built/printed_parts/RepRapDiscount_LCD_mount.sc
+  geometry_type: converted_mesh_sc
+  status: active
+  confidence: STL
+  licence: unknown — verify upstream source
+  parameters: []
+  interfaces:
+    mates_with:
+    - FRM-2020
+    - HW-LCD2004
+    tilt_deg: 32.7
+    swappable_module: display
+- id: HW-NEMA17
+  name: NEMA 17 stepper motor (40mm body)
+  category: hardware
+  qty_as_built: 4
+  qty_redesigned: 4
+  files:
+    source: cad/hardware/sources/nema17_motor_40mm.step
+    cad_sc: cad/hardware/vitamins/nema17_40mm.sc
+  geometry_type: vendor_step
+  status: active
+  confidence: CAD
+  licence: unknown — verify upstream vendor STEP
+  parameters: []
+  interfaces:
+    pitch_mm: 31x31
+    pilot_d_mm: 22.0
+    shaft_d_mm: 5.0
+- id: HW-GT2-20T
+  name: GT2 20T timing pulley (5mm bore, 6mm belt)
+  category: hardware
+  qty_as_built: 2
+  qty_redesigned: 2
+  files:
+    cad_sc: cad/hardware/vitamins/gt2_20t_pulley.sc
+  geometry_type: parametric_sc
+  status: active
+  confidence: CAD
+  licence: unknown — verify upstream source
+  parameters:
+  - name: N
+    expr: '20'
+    unit: ''
+  - name: pitch
+    expr: 2 mm
+    unit: mm
+  - name: plo
+    expr: 0.254 mm
+    unit: mm
+  - name: PD
+    expr: N * pitch / pi
+    unit: mm
+  - name: OD
+    expr: PD - 2 * plo
+    unit: mm
+  - name: tooth_depth
+    expr: 0.75 mm
+    unit: mm
+  - name: tooth_r
+    expr: 0.555 mm
+    unit: mm
+  - name: belt_w
+    expr: 6 mm
+    unit: mm
+  - name: tooth_len
+    expr: belt_w + 1 mm
+    unit: mm
+  - name: flange_t
+    expr: 1 mm
+    unit: mm
+  - name: flange_d
+    expr: OD + 4 mm
+    unit: mm
+  - name: hub_d
+    expr: 16 mm
+    unit: mm
+  - name: hub_h
+    expr: 7 mm
+    unit: mm
+  - name: shaft_d
+    expr: 5 mm
+    unit: mm
+  - name: grub_d
+    expr: 4 mm
+    unit: mm
+  interfaces:
+    bore_d_mm: 5.0
+    pitch_d_mm: 12.732
+    belt_w_mm: 6.0
+    note: Check grub_d=4mm vs standard M3
+- id: HW-F623ZZ
+  name: F623ZZ flanged ball bearing (3x10x4mm)
+  category: hardware
+  qty_as_built: 16
+  qty_redesigned: 16
+  files:
+    cad_sc: cad/hardware/vitamins/f623zz.sc
+  geometry_type: approx_solid_sc
+  status: active
+  confidence: STD
+  licence: HyperCube Reforged CAD
+  parameters: []
+  interfaces:
+    id_mm: 3.0
+    od_mm: 10.0
+    width_mm: 4.0
+- id: HW-LM8UU
+  name: LM8UU linear bearing (8x15x24mm)
+  category: hardware
+  qty_as_built: 4
+  qty_redesigned: 4
+  files:
+    source: cad/hardware/sources/LM8UU.STEP
+    cad_sc: cad/hardware/vitamins/lm8uu.sc
+  geometry_type: parametric_sc
+  status: active
+  confidence: CAD
+  licence: unknown — verify upstream source
+  parameters: []
+  interfaces:
+    id_mm: 8.0
+    od_mm: 15.0
+    length_mm: 24.0
+- id: HW-LM8LUU
+  name: LM8LUU long linear bearing (8x15x45mm, Y axis)
+  category: hardware
+  qty_as_built: 2
+  qty_redesigned: 2
+  files:
+    cad_sc: cad/hardware/vitamins/lm8luu.sc
+  geometry_type: approx_solid_sc
+  status: active
+  confidence: STD
+  licence: HyperCube Reforged CAD
+  parameters: []
+  interfaces:
+    id_mm: 8.0
+    od_mm: 15.0
+    length_mm: 45.0
+- id: HW-LM12LUU
+  name: LM12LUU long linear bearing (12x21x57mm, Z axis As_Built)
+  category: hardware
+  qty_as_built: 2
+  qty_redesigned: 0
+  files:
+    cad_sc: cad/hardware/vitamins/lm12luu.sc
+  geometry_type: approx_solid_sc
+  status: legacy_installed
+  confidence: STD
+  licence: HyperCube Reforged CAD
+  parameters: []
+  interfaces:
+    id_mm: 12.0
+    od_mm: 21.0
+    length_mm: 57.0
+- id: HW-COUPLER-5X8
+  name: 5x8mm flexible shaft coupler
+  category: hardware
+  qty_as_built: 1
+  qty_redesigned: 1
+  files:
+    source: cad/hardware/sources/Acople Flexible.sc
+    cad_sc: cad/hardware/vitamins/coupler_5x8.sc
+  geometry_type: approx_solid_sc
+  status: active
+  confidence: CAD
+  licence: unknown — verify upstream source
+  parameters: []
+  interfaces:
+    bore_1_mm: 5.0
+    bore_2_mm: 8.0
+    note: Source Acople Flexible.sc has 81 params (not linked directly)
+- id: HW-T8-NUT
+  name: T8x8 flanged brass leadscrew nut (2mm pitch x 4 starts)
+  category: hardware
+  qty_as_built: 1
+  qty_redesigned: 1
+  files:
+    source: cad/hardware/sources/LeadScrew Nut 8mm x 2mmPitch.STEP
+    cad_sc: cad/hardware/vitamins/t8_brass_nut.sc
+  geometry_type: vendor_step
+  status: active
+  confidence: CAD
+  licence: unknown — verify upstream vendor STEP
+  parameters: []
+  interfaces:
+    lead_mm_per_rev: 8.0
+    flange_od_mm: 22.0
+    bcd_mm: 16.0
+- id: HW-E3D-V6
+  name: E3D V6 Bowden hotend (APPROX)
+  category: hardware
+  qty_as_built: 1
+  qty_redesigned: 1
+  files:
+    cad_sc: cad/hardware/vitamins/e3d_v6_hotend_APPROX.sc
+  geometry_type: approx_solid_sc
+  status: active
+  confidence: APPROX
+  licence: HyperCube Reforged CAD
+  parameters: []
+  interfaces:
+    groove_mount_mm: 16.0 / 12.0
+    nozzle_tip_z_mm: 228.1
+    swappable_module: hotend
+- id: HW-FAN-3010
+  name: 3010 heatsink cooling fan (APPROX)
+  category: electronics
+  qty_as_built: 1
+  qty_redesigned: 1
+  files:
+    cad_sc: cad/hardware/vitamins/fan_3010_APPROX.sc
+  geometry_type: approx_solid_sc
+  status: active
+  confidence: APPROX
+  licence: HyperCube Reforged CAD
+  parameters: []
+  interfaces:
+    size_mm: 30x30x10
+    note: Verify vs cad/hardware/sources/4020fan.STEP (40x40x20)
+- id: HW-FAN-5015
+  name: 5015 radial part-cooling blower (APPROX)
+  category: electronics
+  qty_as_built: 1
+  qty_redesigned: 1
+  files:
+    cad_sc: cad/hardware/vitamins/fan_5015_APPROX.sc
+  geometry_type: approx_solid_sc
+  status: active
+  confidence: APPROX
+  licence: HyperCube Reforged CAD
+  parameters: []
+  interfaces:
+    size_mm: 50x50x15
+- id: HW-MK8
+  name: Creality MK8 metal Bowden extruder (APPROX)
+  category: hardware
+  qty_as_built: 1
+  qty_redesigned: 1
+  files:
+    cad_sc: cad/hardware/vitamins/mk8_extruder_APPROX.sc
+  geometry_type: approx_solid_sc
+  status: active
+  confidence: APPROX
+  licence: HyperCube Reforged CAD
+  parameters: []
+  interfaces:
+    shaft_bore_mm: 5.5
+    swappable_module: extruder
+- id: HW-MOTOR-CAP
+  name: NEMA 17 rear brass damper/cap (APPROX)
+  category: hardware
+  qty_as_built: 2
+  qty_redesigned: 2
+  files:
+    cad_sc: cad/hardware/vitamins/motor_rear_cap_APPROX.sc
+  geometry_type: approx_solid_sc
+  status: active
+  confidence: APPROX
+  licence: HyperCube Reforged CAD
+  parameters: []
+  interfaces:
+    size_mm: Ø36x12 (EST)
+- id: HW-MICROSWITCH
+  name: Subminiature lever microswitch (APPROX)
+  category: electronics
+  qty_as_built: 1
+  qty_redesigned: 1
+  files:
+    cad_sc: cad/hardware/vitamins/microswitch_submini_APPROX.sc
+  geometry_type: approx_solid_sc
+  status: active
+  confidence: APPROX
+  licence: HyperCube Reforged CAD
+  parameters: []
+  interfaces:
+    body_mm: 12.8x5.8x6.5
+    mates_with:
+    - Z-007-APPROX
+- id: HW-RAMPS14
+  name: RAMPS 1.4 + Arduino Mega board (visual only)
+  category: electronics
+  qty_as_built: 1
+  qty_redesigned: 1
+  files:
+    source: cad/hardware/sources/RAMPs14.stp
+    cad_sc: cad/hardware/vitamins/ramps14.sc
+  geometry_type: vendor_step
+  status: active
+  confidence: CAD
+  licence: unknown — verify upstream RepRap source
+  parameters: []
+  interfaces:
+    note: 438 bodies / 166 open shells; excluded from boolean checks. Source .stp is in METERS.
+    swappable_module: controller_board
+- id: HW-PSU-SE450
+  name: Mean Well SE-450-12 PSU (450W 12V 37.5A)
+  category: electronics
+  qty_as_built: 1
+  qty_redesigned: 1
+  files:
+    cad_sc: cad/hardware/vitamins/meanwell_se450_12.sc
+  geometry_type: approx_solid_sc
+  status: active
+  confidence: DIM
+  licence: HyperCube Reforged CAD (envelope from Mean Well SE-450-SPEC datasheet)
+  parameters: []
+  interfaces:
+    envelope_mm: 225x124x50
+    mount_holes: 8x M4 side (160x25), 4x M4 bottom (150x50)
+- id: HW-LCD2004
+  name: RepRapDiscount Smart Controller 2004 LCD (APPROX)
+  category: electronics
+  qty_as_built: 1
+  qty_redesigned: 1
+  files:
+    cad_sc: cad/hardware/vitamins/lcd2004_pcb_APPROX.sc
+  geometry_type: approx_solid_sc
+  status: active
+  confidence: APPROX
+  licence: HyperCube Reforged CAD
+  parameters: []
+  interfaces:
+    pcb_mm: 150x55
+    mates_with:
+    - EL-LCD-MNT
+    swappable_module: display
+- id: HW-FASTENERS
+  name: SHCS fasteners (M3x10, M3x16, M3x30, M5x8, M5x10)
+  category: hardware
+  qty_as_built: 37
+  qty_redesigned: 37
+  files:
+    cad_sc:
+    - cad/hardware/vitamins/m3x10_shcs.sc
+    - cad/hardware/vitamins/m3x16_shcs.sc
+    - cad/hardware/vitamins/m3x30_shcs.sc
+    - cad/hardware/vitamins/m5x8_shcs.sc
+    - cad/hardware/vitamins/m5x10_shcs.sc
+  geometry_type: approx_solid_sc
+  status: active
+  confidence: APPROX
+  licence: HyperCube Reforged CAD
+  parameters: []
+  interfaces:
+    note: Minor/clearance shank dia (Ø4.8mm for M5, Ø2.45mm for M3); all 37 verified 0.000mm³ overlap
+- id: HW-ZROD-BLK
+  name: Z-rod placeholder block (superseded, unused)
+  category: hardware
+  qty_as_built: 0
+  qty_redesigned: 0
+  files:
+    cad_sc: archive/unused_cad/z_rod_block_APPROX.sc
+  geometry_type: approx_solid_sc
+  status: unused_archived
+  confidence: APPROX
+  licence: HyperCube Reforged CAD
+  parameters: []
+  interfaces:
+    note: Replaced by Z-007-APPROX on right Z rod
+- id: FW-REF
+  name: Tech2C Marlin reference config & binary (SKR v1.3)
+  category: firmware
+  qty_as_built: 0
+  qty_redesigned: 0
+  files:
+    config_h: original/tech2c/firmware/Configuration.h
+    binary: original/tech2c/firmware/firmware.bin
+    notice: original/tech2c/NOTICE.md
+  geometry_type: none
+  status: reference_only
+  confidence: DIM
+  licence: GPL-3.0 (source for firmware.bin not bundled — see original/tech2c/NOTICE.md)
+  parameters: []
+  interfaces:
+    note: Targets BOARD_BIGTREE_SKR_V1_3; physical printer runs RAMPS 1.4
+- id: REF-BUSHING
+  name: JXY1-300 compliant linear bushing reference (MIT)
+  category: reference
+  qty_as_built: 0
+  qty_redesigned: 0
+  files:
+    scad: references/compliant_bushing_mit/jxy1_scs_compliant_bushing.scad
+    cad_sc: references/compliant_bushing_mit/jxy1_scs_printed_bearing_v1.sc
+    step: references/compliant_bushing_mit/jxy1_scs_printed_bearing_v1.step
+    notice: references/compliant_bushing_mit/NOTICE.md
+  geometry_type: parametric_sc
+  status: reference_only
+  confidence: CAD
+  licence: MIT
+  parameters: []
+  interfaces:
+    note: Design inspiration for Z-003 and Z-003-TEST
