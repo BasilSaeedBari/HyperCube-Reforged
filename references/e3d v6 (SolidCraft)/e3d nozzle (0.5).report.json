@@ -1,0 +1,1677 @@
+{
+  "arch": "x86_64",
+  "choices": {
+    "history": true,
+    "joints": true,
+    "part_positions": "smart",
+    "preset": "standard",
+    "sketches": true,
+    "stored_placements": false
+  },
+  "commit": "2397126",
+  "elapsed_ms": 6116,
+  "estimate": {
+    "band": 1.0,
+    "memory_band": 1.0,
+    "peak_bytes": 76595132,
+    "seconds": 1,
+    "seconds_exact": 0.8286625366210938,
+    "time_band": null
+  },
+  "generator": {
+    "name": "Dutchman",
+    "source": {
+      "path_sha256": "8202fb7050049cbe63b80b41a79db5b053b4d70496064a30d340a178a2bcacc2"
+    },
+    "version": "0.6.6"
+  },
+  "history": {
+    "features": [
+      {
+        "kind": "tree_node",
+        "name": "Annotations",
+        "ordinal": 0,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:1",
+        "status": "not_needed",
+        "variant": null
+      },
+      {
+        "kind": "tree_node",
+        "name": "Surface Bodies",
+        "ordinal": 1,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:2",
+        "status": "not_needed",
+        "variant": null
+      },
+      {
+        "kind": "tree_node",
+        "name": "Brass",
+        "ordinal": 2,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:3",
+        "status": "not_needed",
+        "variant": null
+      },
+      {
+        "kind": "tree_node",
+        "name": "Ambient",
+        "ordinal": 3,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:4",
+        "status": "not_needed",
+        "variant": null
+      },
+      {
+        "kind": "tree_node",
+        "name": "Directional1",
+        "ordinal": 4,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:5",
+        "status": "not_needed",
+        "variant": null
+      },
+      {
+        "kind": "tree_node",
+        "name": "Directional2",
+        "ordinal": 5,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:6",
+        "status": "not_needed",
+        "variant": null
+      },
+      {
+        "kind": "tree_node",
+        "name": "Directional3",
+        "ordinal": 6,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:7",
+        "status": "not_needed",
+        "variant": null
+      },
+      {
+        "kind": "tree_node",
+        "name": "Equations",
+        "ordinal": 7,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:8",
+        "status": "not_needed",
+        "variant": null
+      },
+      {
+        "kind": "tree_node",
+        "name": null,
+        "ordinal": 8,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:9",
+        "status": "not_needed",
+        "variant": null
+      },
+      {
+        "kind": "tree_node",
+        "name": "Sensors",
+        "ordinal": 9,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:10",
+        "status": "not_needed",
+        "variant": null
+      },
+      {
+        "kind": "datum_principal_plane",
+        "name": "Front Plane",
+        "ordinal": 10,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:11",
+        "status": "not_needed",
+        "variant": null
+      },
+      {
+        "kind": "tree_node",
+        "name": "Favorites",
+        "ordinal": 11,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:12",
+        "status": "not_needed",
+        "variant": null
+      },
+      {
+        "kind": "tree_node",
+        "name": "History",
+        "ordinal": 12,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:13",
+        "status": "not_needed",
+        "variant": null
+      },
+      {
+        "kind": "tree_node",
+        "name": "Selection Sets",
+        "ordinal": 13,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:14",
+        "status": "not_needed",
+        "variant": null
+      },
+      {
+        "kind": "datum_plane",
+        "name": "Plane1",
+        "ordinal": 14,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:15",
+        "status": "not_needed",
+        "variant": null
+      },
+      {
+        "kind": "datum_principal_plane",
+        "name": "Top Plane",
+        "ordinal": 15,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:16",
+        "status": "not_needed",
+        "variant": null
+      },
+      {
+        "kind": "datum_plane",
+        "name": "Plane2",
+        "ordinal": 16,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:17",
+        "status": "not_needed",
+        "variant": null
+      },
+      {
+        "kind": "datum_principal_plane",
+        "name": "Right Plane",
+        "ordinal": 17,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:19",
+        "status": "not_needed",
+        "variant": null
+      },
+      {
+        "kind": "tree_node",
+        "name": "Lights, Cameras and Scene",
+        "ordinal": 18,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:23",
+        "status": "not_needed",
+        "variant": null
+      },
+      {
+        "kind": "tree_node",
+        "name": "Design Binder",
+        "ordinal": 19,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:24",
+        "status": "not_needed",
+        "variant": null
+      },
+      {
+        "kind": "tree_node",
+        "name": "Comments",
+        "ordinal": 20,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:25",
+        "status": "not_needed",
+        "variant": null
+      },
+      {
+        "kind": "tree_node",
+        "name": "Solid Bodies",
+        "ordinal": 21,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:26",
+        "status": "not_needed",
+        "variant": null
+      },
+      {
+        "kind": "sketch",
+        "name": "Sketch1",
+        "ordinal": 22,
+        "output_ids": [
+          1
+        ],
+        "output_match": "emitted",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:27",
+        "status": "mapped",
+        "variant": null
+      },
+      {
+        "body_unchecked": true,
+        "kind": "extrude",
+        "name": "Boss-Extrude1",
+        "ordinal": 23,
+        "output_ids": [
+          2
+        ],
+        "output_match": "emitted",
+        "profile_unverified": true,
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:0",
+        "status": "mapped",
+        "variant": "extrude, blind"
+      },
+      {
+        "kind": "sketch",
+        "name": "Sketch2",
+        "ordinal": 24,
+        "output_ids": [
+          3
+        ],
+        "output_match": "emitted",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:28",
+        "status": "mapped",
+        "variant": null
+      },
+      {
+        "body_unchecked": true,
+        "kind": "revolve",
+        "name": "Revolve1",
+        "ordinal": 25,
+        "output_ids": [
+          4
+        ],
+        "output_match": "emitted",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:18",
+        "status": "mapped",
+        "variant": null
+      },
+      {
+        "kind": "sketch",
+        "name": "Sketch3",
+        "ordinal": 26,
+        "output_ids": [
+          5
+        ],
+        "output_match": "emitted",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:29",
+        "status": "mapped",
+        "variant": null
+      },
+      {
+        "body_unchecked": true,
+        "kind": "revolve",
+        "name": "Revolve2",
+        "ordinal": 27,
+        "output_ids": [
+          6
+        ],
+        "output_match": "emitted",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:20",
+        "status": "mapped",
+        "variant": null
+      },
+      {
+        "kind": "sketch",
+        "name": "Sketch4",
+        "ordinal": 28,
+        "output_ids": [
+          7
+        ],
+        "output_match": "emitted",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:30",
+        "status": "mapped",
+        "variant": null
+      },
+      {
+        "body_unchecked": true,
+        "kind": "revolve",
+        "name": "Cut-Revolve1",
+        "ordinal": 29,
+        "output_ids": [
+          8
+        ],
+        "output_match": "emitted",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:21",
+        "status": "mapped",
+        "variant": null
+      },
+      {
+        "kind": "chamfer",
+        "name": "Chamfer1",
+        "ordinal": 30,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": "its generated edge identity has no resolved source geometry, which is not supported yet",
+        "source_id": "sldprt:model:feature#90514:22",
+        "status": "blocked",
+        "variant": "chamfer, 1 distance group"
+      },
+      {
+        "kind": "tree_node",
+        "name": "Origin",
+        "ordinal": 31,
+        "output_ids": [],
+        "output_match": "no_output",
+        "reason": null,
+        "source_id": "sldprt:model:feature#90514:31",
+        "status": "not_needed",
+        "variant": null
+      }
+    ],
+    "mapped": 31,
+    "needing": 9,
+    "reapplied": 0,
+    "rebuilt": 8,
+    "rest_imported_from": "Chamfer1",
+    "total": 32,
+    "unchecked": 4
+  },
+  "input": {
+    "extension": "SLDPRT",
+    "format": "solidworks_part",
+    "format_name": "SolidWorks part (.sldprt)",
+    "path": "D:\\NextCloud\\Documents\\Jiddat3D\\3DPrinting\\HyperCubePartsRedesign\\references\\e3d v6\\e3d nozzle (0.5).SLDPRT",
+    "program": "SolidWorks",
+    "words": "reads geometry"
+  },
+  "link_record": "e3d nozzle (0.5).link.json",
+  "losses": [
+    {
+      "code": "sldprt/feature.input-archive-walk-stopped",
+      "level": "Degraded",
+      "message": "the archive walk of Contents/Config-0 stopped before the end of the stream, so its scalars keep no parameter class",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/feature.input-archive-walk-stopped",
+      "summary": "the archive walk of Contents/Config-0 stopped before the end of the stream, so its scalars keep no parameter class",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 6978: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 6978: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 7062: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 7062: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 7146: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 7146: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 7230: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 7230: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 7314: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 7314: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 7398: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 7398: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 16956: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 16956: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 17040: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 17040: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 17124: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 17124: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 17208: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 17208: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 17292: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 17292: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 17376: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 17376: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 17460: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 17460: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 22296: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 22296: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 22380: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 22380: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 22464: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 22464: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 22548: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 22548: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 22632: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 22632: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 27725: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 27725: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 27809: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 27809: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 27893: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 27893: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 27977: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 27977: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 28061: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 28061: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 28145: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 28145: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 28229: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 28229: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 28313: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 28313: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/sketch.point-record-index-basis-assumed",
+      "level": "Degraded",
+      "message": "curve record at 28397: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/sketch.point-record-index-basis-assumed",
+      "summary": "curve record at 28397: locus 05 00 01 00 uses assumed zero-based point-record positions in its sgSketch for endpoint and centre indices",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/metadata.configuration-manager-opaque",
+      "level": "Degraded",
+      "message": "Configuration-manager fields and serializer bounds are unresolved; retained bytes are preserved without editable scalar metadata.",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/metadata.configuration-manager-opaque",
+      "summary": "Configuration-manager fields and serializer bounds are unresolved; retained bytes are preserved without editable scalar metadata.",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/feature.extrude-reversal-contradicted",
+      "level": "Degraded",
+      "message": "Extrusion \"Boss-Extrude1\" (sldprt:model:feature#90514:0) travels along the profile normal, as its solid shows, against the reversal flag its record states.",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/feature.extrude-reversal-contradicted",
+      "summary": "Extrusion \"Boss-Extrude1\" (sldprt:model:feature#90514:0) travels along the profile normal, as its solid shows, against the reversal flag its record states.",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/feature.blend-edge-generator-unstated",
+      "level": "Degraded",
+      "message": "the edges of Chamfer1 are named by feature-local component paths; the sketch entities that generate some of them are not established",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/feature.blend-edge-generator-unstated",
+      "summary": "the edges of Chamfer1 are named by feature-local component paths; the sketch entities that generate some of them are not established",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/design.chamfer-reference-unread",
+      "level": "Degraded",
+      "message": "1 chamfers retain their dimensions as native options because their reference face and flip are not established: sldprt:model:feature#90514:22",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/design.chamfer-reference-unread",
+      "summary": "1 chamfers retain their dimensions as native options because their reference face and flip are not established: sldprt:model:feature#90514:22",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/design.revolve-axis-line-inferred",
+      "level": "Info",
+      "message": "3 revolves pick, as their axis, the line of their profile sketch that lies on the axis their record stores; the decoder does not read which entity the record's axis reference names: sldprt:model:feature#90514:18 \"Revolve1\" (sldprt:model:sketch-entity#markers:19239:28:25, one of 2 lines on the axis), sldprt:model:feature#90514:20 \"Revolve2\" (sldprt:model:sketch-entity#markers:19239:29:34, one of 2 lines on the axis), sldprt:model:feature#90514:21 \"Cut-Revolve1\" (sldprt:model:sketch-entity#markers:19239:30:51, one of 3 lines on the axis)",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/design.revolve-axis-line-inferred",
+      "summary": "3 revolves pick, as their axis, the line of their profile sketch that lies on the axis their record stores; the decoder does not read which entity the record's axis reference names: sldprt:model:feature#90514:18 \"Revolve1\" (sldprt:model:sketch-entity#markers:19239:28:25, one of 2 lines on the axis), sldprt:model:feature#90514:20 \"Revolve2\" (sldprt:model:sketch-entity#markers:19239:29:34, one of 2 lines on the axis), sldprt:model:feature#90514:21 \"Cut-Revolve1\" (sldprt:model:sketch-entity#markers:19239:30:51, one of 3 lines on the axis)",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/design.parameter-display-rounded",
+      "level": "Degraded",
+      "message": "2 parameters hold their dimension's displayed number, rounded to the display precision, as their literal and value: sldprt:model:parameter#90514:0:0, sldprt:model:parameter#90514:22:0",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/design.parameter-display-rounded",
+      "summary": "2 parameters hold their dimension's displayed number, rounded to the display precision, as their literal and value: sldprt:model:parameter#90514:0:0, sldprt:model:parameter#90514:22:0",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "sldprt/history.rollback-unread",
+      "level": "Degraded",
+      "message": "The rollback position of the feature tree is not read (the archive walk names no feature for a mark record from current mark 76 on); the timeline's rollback is not stated.",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "sldprt/history.rollback-unread",
+      "summary": "The rollback position of the feature tree is not read (the archive walk names no feature for a mark record from current mark 76 on); the timeline's rollback is not stated.",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": null,
+      "level": "Info",
+      "message": "0 parts placed as last shown in the original program (0 directly bound, 0 holders derived from displayed children), 0 at current poses, 0 as first placed (smart); first-placement reasons: 0 without a current pose, 0 ambiguous, 0 unsupported, 0 joint checks, 0 bounds checks, 0 inserted-design checks; 0 holder conflicts",
+      "shown_by_default": false,
+      "stage": "map",
+      "subject": "part positions",
+      "summary": "Parts were placed with the position rule chosen for this conversion.",
+      "upstream": null
+    },
+    {
+      "code": null,
+      "level": "Info",
+      "message": "Stood up: the format convention says this design is Y-up",
+      "shown_by_default": true,
+      "stage": "write",
+      "subject": "orientation",
+      "summary": "Stood up: the format convention says this design is Y-up",
+      "upstream": null
+    },
+    {
+      "code": "step/design.parametric-records-omitted",
+      "level": "Info",
+      "message": "96 parametric/design records were not represented in STEP: scope=1, container=1, feature=15, sketch=4, sketch entity=53, sketch constraint=3, parameter=14, configuration=1, evaluation=4",
+      "shown_by_default": true,
+      "stage": "write",
+      "subject": "step/design.parametric-records-omitted",
+      "summary": "96 parametric/design records were not represented in STEP: scope=1, container=1, feature=15, sketch=4, sketch entity=53, sketch constraint=3, parameter=14, configuration=1, evaluation=4",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "step/appearance.reduced-to-base-color",
+      "level": "Info",
+      "message": "20 appearance assets were reduced to STYLED_ITEM base colors; unsupported schemas, textures, and shader properties were not written to STEP",
+      "shown_by_default": true,
+      "stage": "write",
+      "subject": "step/appearance.reduced-to-base-color",
+      "summary": "20 appearance assets were reduced to STYLED_ITEM base colors; unsupported schemas, textures, and shader properties were not written to STEP",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "step/appearance.binding-metadata-reduced",
+      "level": "Info",
+      "message": "5 appearance bindings carry source object or channel metadata not represented in STEP",
+      "shown_by_default": true,
+      "stage": "write",
+      "subject": "step/appearance.binding-metadata-reduced",
+      "summary": "5 appearance bindings carry source object or channel metadata not represented in STEP",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "step/attribute.source-record-not-written",
+      "level": "Info",
+      "message": "60 source attribute records were not written to STEP",
+      "shown_by_default": false,
+      "stage": "write",
+      "subject": "step/attribute.source-record-not-written",
+      "summary": "Some of the file's internal attributes have no STEP equivalent and were not written to the STEP copy; the shape is not affected.",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "export/native.records-omitted",
+      "level": "Degraded",
+      "message": "the STEP write omits 1 native record of `sldprt` arena `configurations` which the STEP writer does not write: sldprt:history:configuration#90514:0",
+      "shown_by_default": false,
+      "stage": "write",
+      "subject": "export/native.records-omitted",
+      "summary": "Some of the file's internal records have no STEP equivalent and were not written to the STEP copy; the shape is not affected.",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "export/native.records-omitted",
+      "level": "Degraded",
+      "message": "the STEP write omits 1 native record of `sldprt` arena `feature_histories` which the STEP writer does not write: sldprt:history:feature-history#90514",
+      "shown_by_default": false,
+      "stage": "write",
+      "subject": "export/native.records-omitted",
+      "summary": "Some of the file's internal records have no STEP equivalent and were not written to the STEP copy; the shape is not affected.",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "export/native.records-omitted",
+      "level": "Degraded",
+      "message": "the STEP write omits 55 native records of `sldprt` arena `feature_input_classes` which the STEP writer does not write: sldprt:feature-input:class#19239:10517, sldprt:feature-input:class#19239:12371, sldprt:feature-input:class#19239:1279, sldprt:feature-input:class#19239:12863, sldprt:feature-input:class#19239:12883, sldprt:feature-input:class#19239:1482, sldprt:feature-input:class#19239:15278, sldprt:feature-input:class#19239:1659, sldprt:feature-input:class#19239:1846, sldprt:feature-input:class#19239:18610, sldprt:feature-input:class#19239:187, sldprt:feature-input:class#19239:18831, sldprt:feature-input:class#19239:19668, sldprt:feature-input:class#19239:19685, sldprt:feature-input:class#19239:19896, sldprt:feature-input:class#19239:2052, sldprt:feature-input:class#19239:2258, sldprt:feature-input:class#19239:2460, sldprt:feature-input:class#19239:2638, sldprt:feature-input:class#19239:2821, sldprt:feature-input:class#19239:28519, sldprt:feature-input:class#19239:28672, sldprt:feature-input:class#19239:29917, sldprt:feature-input:class#19239:3148, sldprt:feature-input:class#19239:31806, sldprt:feature-input:class#19239:378, sldprt:feature-input:class#19239:40601, sldprt:feature-input:class#19239:43415, sldprt:feature-input:class#19239:43717, sldprt:feature-input:class#19239:43753, sldprt:feature-input:class#19239:43818, sldprt:feature-input:class#19239:44085, sldprt:feature-input:class#19239:4430, sldprt:feature-input:class#19239:4623, sldprt:feature-input:class#19239:4875, sldprt:feature-input:class#19239:5151, sldprt:feature-input:class#19239:558, sldprt:feature-input:class#19239:5593, sldprt:feature-input:class#19239:5829, sldprt:feature-input:class#19239:6, sldprt:feature-input:class#19239:605, sldprt:feature-input:class#19239:6112, sldprt:feature-input:class#19239:7858, sldprt:feature-input:class#19239:8181, sldprt:feature-input:class#19239:8413, sldprt:feature-input:class#19239:8443, sldprt:feature-input:class#19239:8498, sldprt:feature-input:class#19239:8526, sldprt:feature-input:class#19239:8618, sldprt:feature-input:class#19239:8973, sldprt:feature-input:class#19239:9345, sldprt:feature-input:class#19239:9386, sldprt:feature-input:class#19239:9814, sldprt:feature-input:class#19239:9907, sldprt:feature-input:class#19239:9943",
+      "shown_by_default": false,
+      "stage": "write",
+      "subject": "export/native.records-omitted",
+      "summary": "Some of the file's internal records have no STEP equivalent and were not written to the STEP copy; the shape is not affected.",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "export/native.records-omitted",
+      "level": "Degraded",
+      "message": "the STEP write omits 3 native records of `sldprt` arena `feature_input_edge_selections` which the STEP writer does not write: sldprt:feature-input:edge-selection#19239:43855, sldprt:feature-input:edge-selection#19239:43979, sldprt:feature-input:edge-selection#19239:47453",
+      "shown_by_default": false,
+      "stage": "write",
+      "subject": "export/native.records-omitted",
+      "summary": "Some of the file's internal records have no STEP equivalent and were not written to the STEP copy; the shape is not affected.",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "export/native.records-omitted",
+      "level": "Degraded",
+      "message": "the STEP write omits 23 native records of `sldprt` arena `feature_input_generated_surface_identities` which the STEP writer does not write: sldprt:feature-input:generated-surface#19239:18963, sldprt:feature-input:generated-surface#19239:19133, sldprt:feature-input:generated-surface#19239:19153, sldprt:feature-input:generated-surface#19239:19175, sldprt:feature-input:generated-surface#19239:19287, sldprt:feature-input:generated-surface#19239:24028, sldprt:feature-input:generated-surface#19239:24048, sldprt:feature-input:generated-surface#19239:41115, sldprt:feature-input:generated-surface#19239:41135, sldprt:feature-input:generated-surface#19239:41157, sldprt:feature-input:generated-surface#19239:41269, sldprt:feature-input:generated-surface#19239:43741, sldprt:feature-input:generated-surface#19239:43780, sldprt:feature-input:generated-surface#19239:43800, sldprt:feature-input:generated-surface#19239:44001, sldprt:feature-input:generated-surface#19239:8649, sldprt:feature-input:generated-surface#19239:8669, sldprt:feature-input:generated-surface#19239:8689, sldprt:feature-input:generated-surface#19239:8709, sldprt:feature-input:generated-surface#19239:8729, sldprt:feature-input:generated-surface#19239:8749, sldprt:feature-input:generated-surface#19239:8819, sldprt:feature-input:generated-surface#19239:8843",
+      "shown_by_default": false,
+      "stage": "write",
+      "subject": "export/native.records-omitted",
+      "summary": "Some of the file's internal records have no STEP equivalent and were not written to the STEP copy; the shape is not affected.",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "export/native.records-omitted",
+      "level": "Degraded",
+      "message": "the STEP write omits 1 native record of `sldprt` arena `feature_input_lanes` which the STEP writer does not write: sldprt:feature-input:resolved-features#19239",
+      "shown_by_default": false,
+      "stage": "write",
+      "subject": "export/native.records-omitted",
+      "summary": "Some of the file's internal records have no STEP equivalent and were not written to the STEP copy; the shape is not affected.",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "export/native.records-omitted",
+      "level": "Degraded",
+      "message": "the STEP write omits 52 native records of `sldprt` arena `feature_input_names` which the STEP writer does not write: sldprt:feature-input:name#19239:11440, sldprt:feature-input:name#19239:12907, sldprt:feature-input:name#19239:1307, sldprt:feature-input:name#19239:14316, sldprt:feature-input:name#19239:1504, sldprt:feature-input:name#19239:15333, sldprt:feature-input:name#19239:15847, sldprt:feature-input:name#19239:1679, sldprt:feature-input:name#19239:18630, sldprt:feature-input:name#19239:1869, sldprt:feature-input:name#19239:20447, sldprt:feature-input:name#19239:2079, sldprt:feature-input:name#19239:211, sldprt:feature-input:name#19239:21495, sldprt:feature-input:name#19239:2283, sldprt:feature-input:name#19239:23542, sldprt:feature-input:name#19239:2479, sldprt:feature-input:name#19239:25260, sldprt:feature-input:name#19239:26308, sldprt:feature-input:name#19239:2662, sldprt:feature-input:name#19239:2839, sldprt:feature-input:name#19239:28543, sldprt:feature-input:name#19239:28692, sldprt:feature-input:name#19239:28829, sldprt:feature-input:name#19239:28966, sldprt:feature-input:name#19239:29103, sldprt:feature-input:name#19239:29240, sldprt:feature-input:name#19239:29377, sldprt:feature-input:name#19239:29514, sldprt:feature-input:name#19239:29651, sldprt:feature-input:name#19239:29788, sldprt:feature-input:name#19239:29945, sldprt:feature-input:name#19239:30, sldprt:feature-input:name#19239:30082, sldprt:feature-input:name#19239:30219, sldprt:feature-input:name#19239:30356, sldprt:feature-input:name#19239:30493, sldprt:feature-input:name#19239:30630, sldprt:feature-input:name#19239:30767, sldprt:feature-input:name#19239:3340, sldprt:feature-input:name#19239:3884, sldprt:feature-input:name#19239:401, sldprt:feature-input:name#19239:40617, sldprt:feature-input:name#19239:42369, sldprt:feature-input:name#19239:43430, sldprt:feature-input:name#19239:4460, sldprt:feature-input:name#19239:44812, sldprt:feature-input:name#19239:46338, sldprt:feature-input:name#19239:5294, sldprt:feature-input:name#19239:5853, sldprt:feature-input:name#19239:8200, sldprt:feature-input:name#19239:9968",
+      "shown_by_default": false,
+      "stage": "write",
+      "subject": "export/native.records-omitted",
+      "summary": "Some of the file's internal records have no STEP equivalent and were not written to the STEP copy; the shape is not affected.",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "export/native.records-omitted",
+      "level": "Degraded",
+      "message": "the STEP write omits 34 native records of `sldprt` arena `feature_input_references` which the STEP writer does not write: sldprt:feature-input:reference#19239:28614, sldprt:feature-input:reference#19239:28626, sldprt:feature-input:reference#19239:28763, sldprt:feature-input:reference#19239:28775, sldprt:feature-input:reference#19239:28900, sldprt:feature-input:reference#19239:28912, sldprt:feature-input:reference#19239:29037, sldprt:feature-input:reference#19239:29049, sldprt:feature-input:reference#19239:29174, sldprt:feature-input:reference#19239:29186, sldprt:feature-input:reference#19239:29311, sldprt:feature-input:reference#19239:29323, sldprt:feature-input:reference#19239:29448, sldprt:feature-input:reference#19239:29460, sldprt:feature-input:reference#19239:29585, sldprt:feature-input:reference#19239:29597, sldprt:feature-input:reference#19239:29722, sldprt:feature-input:reference#19239:29734, sldprt:feature-input:reference#19239:29859, sldprt:feature-input:reference#19239:29871, sldprt:feature-input:reference#19239:30016, sldprt:feature-input:reference#19239:30028, sldprt:feature-input:reference#19239:30153, sldprt:feature-input:reference#19239:30165, sldprt:feature-input:reference#19239:30290, sldprt:feature-input:reference#19239:30302, sldprt:feature-input:reference#19239:30427, sldprt:feature-input:reference#19239:30439, sldprt:feature-input:reference#19239:30564, sldprt:feature-input:reference#19239:30576, sldprt:feature-input:reference#19239:30701, sldprt:feature-input:reference#19239:30713, sldprt:feature-input:reference#19239:30838, sldprt:feature-input:reference#19239:30850",
+      "shown_by_default": false,
+      "stage": "write",
+      "subject": "export/native.records-omitted",
+      "summary": "Some of the file's internal records have no STEP equivalent and were not written to the STEP copy; the shape is not affected.",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "export/native.records-omitted",
+      "level": "Degraded",
+      "message": "the STEP write omits 3 native records of `sldprt` arena `feature_input_relation_instances` which the STEP writer does not write: sldprt:feature-input:relation-instance#19239:28571, sldprt:feature-input:relation-instance#19239:28720, sldprt:feature-input:relation-instance#19239:29973",
+      "shown_by_default": false,
+      "stage": "write",
+      "subject": "export/native.records-omitted",
+      "summary": "Some of the file's internal records have no STEP equivalent and were not written to the STEP copy; the shape is not affected.",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "export/native.records-omitted",
+      "level": "Degraded",
+      "message": "the STEP write omits 26 native records of `sldprt` arena `feature_input_scalars` which the STEP writer does not write: sldprt:feature-input:scalar#19239:11468, sldprt:feature-input:scalar#19239:12935, sldprt:feature-input:scalar#19239:14344, sldprt:feature-input:scalar#19239:20475, sldprt:feature-input:scalar#19239:25288, sldprt:feature-input:scalar#19239:28571, sldprt:feature-input:scalar#19239:28720, sldprt:feature-input:scalar#19239:28857, sldprt:feature-input:scalar#19239:28994, sldprt:feature-input:scalar#19239:29131, sldprt:feature-input:scalar#19239:29268, sldprt:feature-input:scalar#19239:29405, sldprt:feature-input:scalar#19239:29542, sldprt:feature-input:scalar#19239:29679, sldprt:feature-input:scalar#19239:29816, sldprt:feature-input:scalar#19239:29973, sldprt:feature-input:scalar#19239:30110, sldprt:feature-input:scalar#19239:30247, sldprt:feature-input:scalar#19239:30384, sldprt:feature-input:scalar#19239:30521, sldprt:feature-input:scalar#19239:30658, sldprt:feature-input:scalar#19239:30795, sldprt:feature-input:scalar#19239:42397, sldprt:feature-input:scalar#19239:44840, sldprt:feature-input:scalar#19239:46366, sldprt:feature-input:scalar#19239:9996",
+      "shown_by_default": false,
+      "stage": "write",
+      "subject": "export/native.records-omitted",
+      "summary": "Some of the file's internal records have no STEP equivalent and were not written to the STEP copy; the shape is not affected.",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "export/native.records-omitted",
+      "level": "Degraded",
+      "message": "the STEP write omits 32 native records of `sldprt` arena `features` which the STEP writer does not write: sldprt:history:feature#90514:0, sldprt:history:feature#90514:1, sldprt:history:feature#90514:10, sldprt:history:feature#90514:11, sldprt:history:feature#90514:12, sldprt:history:feature#90514:13, sldprt:history:feature#90514:14, sldprt:history:feature#90514:15, sldprt:history:feature#90514:16, sldprt:history:feature#90514:17, sldprt:history:feature#90514:18, sldprt:history:feature#90514:19, sldprt:history:feature#90514:2, sldprt:history:feature#90514:20, sldprt:history:feature#90514:21, sldprt:history:feature#90514:22, sldprt:history:feature#90514:23, sldprt:history:feature#90514:24, sldprt:history:feature#90514:25, sldprt:history:feature#90514:26, sldprt:history:feature#90514:27, sldprt:history:feature#90514:28, sldprt:history:feature#90514:29, sldprt:history:feature#90514:3, sldprt:history:feature#90514:30, sldprt:history:feature#90514:31, sldprt:history:feature#90514:4, sldprt:history:feature#90514:5, sldprt:history:feature#90514:6, sldprt:history:feature#90514:7, sldprt:history:feature#90514:8, sldprt:history:feature#90514:9",
+      "shown_by_default": false,
+      "stage": "write",
+      "subject": "export/native.records-omitted",
+      "summary": "Some of the file's internal records have no STEP equivalent and were not written to the STEP copy; the shape is not affected.",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "export/native.records-omitted",
+      "level": "Degraded",
+      "message": "the STEP write omits 52 native records of `sldprt` arena `sketch_input_entities` which the STEP writer does not write: sldprt:feature-input:sketch-entity#19239:16028, sldprt:feature-input:sketch-entity#19239:16182, sldprt:feature-input:sketch-entity#19239:16336, sldprt:feature-input:sketch-entity#19239:16490, sldprt:feature-input:sketch-entity#19239:16644, sldprt:feature-input:sketch-entity#19239:16798, sldprt:feature-input:sketch-entity#19239:16956, sldprt:feature-input:sketch-entity#19239:17040, sldprt:feature-input:sketch-entity#19239:17124, sldprt:feature-input:sketch-entity#19239:17208, sldprt:feature-input:sketch-entity#19239:17292, sldprt:feature-input:sketch-entity#19239:17376, sldprt:feature-input:sketch-entity#19239:17460, sldprt:feature-input:sketch-entity#19239:21676, sldprt:feature-input:sketch-entity#19239:21830, sldprt:feature-input:sketch-entity#19239:21984, sldprt:feature-input:sketch-entity#19239:22138, sldprt:feature-input:sketch-entity#19239:22296, sldprt:feature-input:sketch-entity#19239:22380, sldprt:feature-input:sketch-entity#19239:22464, sldprt:feature-input:sketch-entity#19239:22548, sldprt:feature-input:sketch-entity#19239:22632, sldprt:feature-input:sketch-entity#19239:26489, sldprt:feature-input:sketch-entity#19239:26643, sldprt:feature-input:sketch-entity#19239:26797, sldprt:feature-input:sketch-entity#19239:26951, sldprt:feature-input:sketch-entity#19239:27105, sldprt:feature-input:sketch-entity#19239:27259, sldprt:feature-input:sketch-entity#19239:27413, sldprt:feature-input:sketch-entity#19239:27567, sldprt:feature-input:sketch-entity#19239:27725, sldprt:feature-input:sketch-entity#19239:27809, sldprt:feature-input:sketch-entity#19239:27893, sldprt:feature-input:sketch-entity#19239:27977, sldprt:feature-input:sketch-entity#19239:28061, sldprt:feature-input:sketch-entity#19239:28145, sldprt:feature-input:sketch-entity#19239:28229, sldprt:feature-input:sketch-entity#19239:28313, sldprt:feature-input:sketch-entity#19239:28397, sldprt:feature-input:sketch-entity#19239:4651, sldprt:feature-input:sketch-entity#19239:6034, sldprt:feature-input:sketch-entity#19239:6204, sldprt:feature-input:sketch-entity#19239:6358, sldprt:feature-input:sketch-entity#19239:6512, sldprt:feature-input:sketch-entity#19239:6666, sldprt:feature-input:sketch-entity#19239:6820, sldprt:feature-input:sketch-entity#19239:6978, sldprt:feature-input:sketch-entity#19239:7062, sldprt:feature-input:sketch-entity#19239:7146, sldprt:feature-input:sketch-entity#19239:7230, sldprt:feature-input:sketch-entity#19239:7314, sldprt:feature-input:sketch-entity#19239:7398",
+      "shown_by_default": false,
+      "stage": "write",
+      "subject": "export/native.records-omitted",
+      "summary": "Some of the file's internal records have no STEP equivalent and were not written to the STEP copy; the shape is not affected.",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": null,
+      "level": "Info",
+      "message": "renamed to D1_2: another parameter already has that name",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "parameter D1",
+      "summary": "renamed to D1_2: another parameter already has that name",
+      "upstream": null
+    },
+    {
+      "code": null,
+      "level": "Info",
+      "message": "renamed to D1_3: another parameter already has that name",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "parameter D1",
+      "summary": "renamed to D1_3: another parameter already has that name",
+      "upstream": null
+    },
+    {
+      "code": null,
+      "level": "Info",
+      "message": "renamed to D1_4: another parameter already has that name",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "parameter D1",
+      "summary": "renamed to D1_4: another parameter already has that name",
+      "upstream": null
+    },
+    {
+      "code": null,
+      "level": "Info",
+      "message": "renamed to D1_5: another parameter already has that name",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "parameter D1",
+      "summary": "renamed to D1_5: another parameter already has that name",
+      "upstream": null
+    },
+    {
+      "code": null,
+      "level": "Info",
+      "message": "renamed to D2_2: another parameter already has that name",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "parameter D2",
+      "summary": "renamed to D2_2: another parameter already has that name",
+      "upstream": null
+    },
+    {
+      "code": null,
+      "level": "Info",
+      "message": "renamed to D1_6: another parameter already has that name",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "parameter D1",
+      "summary": "renamed to D1_6: another parameter already has that name",
+      "upstream": null
+    },
+    {
+      "code": null,
+      "level": "Degraded",
+      "message": "renamed to D1_reference: SolidCraft cannot use that name",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "parameter D1@reference",
+      "summary": "renamed to D1_reference: SolidCraft cannot use that name",
+      "upstream": null
+    },
+    {
+      "code": null,
+      "level": "Info",
+      "message": "expression `0.25` is a rounded display number, not the value 0.00025; kept as its value",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "parameter D2",
+      "summary": "expression `0.25` is a rounded display number, not the value 0.00025; kept as its value",
+      "upstream": null
+    },
+    {
+      "code": null,
+      "level": "Info",
+      "message": "expression `0.8` is a rounded display number, not the value 0.00079999999996; kept as its value",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "parameter D5",
+      "summary": "expression `0.8` is a rounded display number, not the value 0.00079999999996; kept as its value",
+      "upstream": null
+    },
+    {
+      "code": null,
+      "level": "Info",
+      "message": "expression `0.75` is a rounded display number, not the value 0.000749999999993; kept as its value",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "parameter D3",
+      "summary": "expression `0.75` is a rounded display number, not the value 0.000749999999993; kept as its value",
+      "upstream": null
+    },
+    {
+      "code": null,
+      "level": "Info",
+      "message": "expression `0.23` is a rounded display number, not the value 0.000227272727273; kept as its value",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "parameter D6",
+      "summary": "expression `0.23` is a rounded display number, not the value 0.000227272727273; kept as its value",
+      "upstream": null
+    },
+    {
+      "code": null,
+      "level": "Info",
+      "message": "expression `0.47` is a rounded display number, not the value 0.000472727272727; kept as its value",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "parameter D7",
+      "summary": "expression `0.47` is a rounded display number, not the value 0.000472727272727; kept as its value",
+      "upstream": null
+    },
+    {
+      "code": null,
+      "level": "Degraded",
+      "message": "history stopped at feature \"Chamfer1\": its generated edge identity has no resolved source geometry, which is not supported yet (8 of 9 features rebuilt); the rest is the imported final shape; retained features replay in SolidCraft; the full history is not verified; the position and shape of 4 rebuilt features could not be confirmed against the original",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "history",
+      "summary": "history stopped at feature \"Chamfer1\": its generated edge identity has no resolved source geometry, which is not supported yet (8 of 9 features rebuilt); the rest is the imported final shape; retained features replay in SolidCraft; the full history is not verified; the position and shape of 4 rebuilt features could not be confirmed against the original",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.face-pick-missed",
+      "level": "Dropped",
+      "message": "Appearance binding sldprt:appearance:binding#face:235:389 to face sldprt:brep:face#210 is left out: its face has no resolved interior point",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.face-pick-missed",
+      "level": "Dropped",
+      "message": "Appearance binding sldprt:appearance:native-binding#84777:280:0 to face sldprt:brep:face#108 is left out: its face has no resolved interior point",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance sldprt:appearance:entity53#287 keeps its resolved look; these source fields are not supported yet: schema",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance sldprt:appearance:entity53#391 keeps its resolved look; these source fields are not supported yet: schema",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance sldprt:appearance:entity53#292 keeps its resolved look; these source fields are not supported yet: schema",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance sldprt:appearance:entity53#397 keeps its resolved look; these source fields are not supported yet: schema",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance sldprt:appearance:entity53#386 keeps its resolved look; these source fields are not supported yet: schema",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance sldprt:appearance:entity53#387 keeps its resolved look; these source fields are not supported yet: schema",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance sldprt:appearance:entity53#388 keeps its resolved look; these source fields are not supported yet: schema",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance sldprt:appearance:entity53#390 keeps its resolved look; these source fields are not supported yet: schema",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance sldprt:appearance:entity53#392 keeps its resolved look; these source fields are not supported yet: schema",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance sldprt:appearance:entity53#393 keeps its resolved look; these source fields are not supported yet: schema",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance sldprt:appearance:entity53#394 keeps its resolved look; these source fields are not supported yet: schema",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance sldprt:appearance:entity53#395 keeps its resolved look; these source fields are not supported yet: schema",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance sldprt:appearance:entity53#396 keeps its resolved look; these source fields are not supported yet: schema",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance sldprt:appearance:entity53#398 keeps its resolved look; these source fields are not supported yet: schema",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance sldprt:appearance:entity53#270 keeps its resolved look; these source fields are not supported yet: schema",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance sldprt:appearance:material#0 keeps its resolved look; these source fields are not supported yet: schema",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": null,
+      "level": "Degraded",
+      "message": "solid #798: 5 seam edges added to faces that wind around their surface",
+      "shown_by_default": true,
+      "stage": "solidcraft",
+      "subject": "geometry",
+      "summary": "solid #798: 5 seam edges added to faces that wind around their surface",
+      "upstream": "solidcraft"
+    }
+  ],
+  "mode": "partial_history",
+  "names": [
+    "3D printer",
+    "3DPrinting",
+    ": TRANSMIT FILE (partition) created by modeller version 2800191",
+    "Ambient",
+    "AngleDim_c",
+    "Annotations",
+    "Boss-Extrude1",
+    "Brass",
+    "C:",
+    "C:\\Users\\gebruiker\\OneDrive - Office 365 Fontys\\projecten\\3D printer\\Recources\\e3d v6\\e3d nozzle (0.5).SLDPRT",
+    "Chamfer1",
+    "Chamfer_c",
+    "Comments",
+    "Component Type",
+    "Cut-Revolve1",
+    "D1",
+    "D1@reference",
+    "D1_2",
+    "D1_3",
+    "D1_4",
+    "D1_5",
+    "D1_6",
+    "D1_reference",
+    "D2",
+    "D2_2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "D:",
+    "D:\\NextCloud\\Documents\\Jiddat3D\\3DPrinting\\HyperCubePartsRedesign\\references\\e3d v6",
+    "D:\\NextCloud\\Documents\\Jiddat3D\\3DPrinting\\HyperCubePartsRedesign\\references\\e3d v6\\e3d nozzle (0.5).SLDPRT",
+    "Default",
+    "Design Binder",
+    "Directional1",
+    "Directional2",
+    "Directional3",
+    "Documents",
+    "Equations",
+    "Favorites",
+    "Front Plane",
+    "History",
+    "HyperCubePartsRedesign",
+    "Jiddat3D",
+    "Lights, Cameras and Scene",
+    "NextCloud",
+    "OneDrive - Office 365 Fontys",
+    "Origin",
+    "ParallelPlaneDistanceDim_c",
+    "Plane1",
+    "Plane2",
+    "Recources",
+    "Revolve1",
+    "Revolve2",
+    "Right Plane",
+    "SOLIDWORKS Materials|Brass|27",
+    "SW-Author",
+    "SW-Author(Author)",
+    "SW-Comments",
+    "SW-Comments(Comments)",
+    "SW-Configuration Name",
+    "SW-Configuration Name(Configuration Name)",
+    "SW-Created Date",
+    "SW-Created Date(Created Date)",
+    "SW-File Name",
+    "SW-File Name(File Name)",
+    "SW-Folder Name",
+    "SW-Folder Name(Folder Name)",
+    "SW-HasDesignTable",
+    "SW-Keywords",
+    "SW-Keywords(Keywords)",
+    "SW-Last Saved By",
+    "SW-Last Saved By(Last Saved By)",
+    "SW-Last Saved Date",
+    "SW-Last Saved Date(Last Saved Date)",
+    "SW-Long Date",
+    "SW-Long Date(Long Date)",
+    "SW-Short Date",
+    "SW-Short Date(Short Date)",
+    "SW-Subject",
+    "SW-Subject(Subject)",
+    "SW-Title",
+    "SW-Title(Title)",
+    "SW_UnitSystem",
+    "SW_UnitsAngular",
+    "SW_UnitsAngularDecimalPlaces",
+    "SW_UnitsDecimalRounding",
+    "SW_UnitsDualLinear",
+    "SW_UnitsDualLinearDecimalDisplay",
+    "SW_UnitsDualLinearDecimalPlaces",
+    "SW_UnitsDualLinearFeetAndInchesFormat",
+    "SW_UnitsDualLinearFractionDenominator",
+    "SW_UnitsDualLinearRoundToNearestFraction",
+    "SW_UnitsEnergyDecimalPlaces",
+    "SW_UnitsEnergyUnits",
+    "SW_UnitsForce",
+    "SW_UnitsForceDecimalPlaces",
+    "SW_UnitsLinear",
+    "SW_UnitsLinearDecimalDisplay",
+    "SW_UnitsLinearDecimalPlaces",
+    "SW_UnitsLinearFeetAndInchesFormat",
+    "SW_UnitsLinearFractionDenominator",
+    "SW_UnitsLinearRoundToNearestFraction",
+    "SW_UnitsMassPropDecimalPlaces",
+    "SW_UnitsMassPropLength",
+    "SW_UnitsMassPropMass",
+    "SW_UnitsMassPropVolume",
+    "SW_UnitsPowerDecimalPlaces",
+    "SW_UnitsPowerUnits",
+    "SW_UnitsTimeDecimalPlaces",
+    "SW_UnitsTimeUnits",
+    "Selection Sets",
+    "Sensors",
+    "Sketch1",
+    "Sketch2",
+    "Sketch3",
+    "Sketch4",
+    "Solid Bodies",
+    "Surface Bodies",
+    "Top Plane",
+    "Users",
+    "\\\\?\\D:\\NextCloud\\Documents\\Jiddat3D\\3DPrinting\\HyperCubePartsRedesign\\references\\e3d v6\\e3d nozzle (0.5).SLDPRT",
+    "bounding_envelope",
+    "default_reference_plane",
+    "e3d nozzle (0",
+    "e3d nozzle (0.5)",
+    "e3d nozzle (0.5).SLDPRT",
+    "e3d v6",
+    "gebruiker",
+    "moAngleParameter_c",
+    "moBBoxCenterData_c",
+    "moCommentsFolder_c",
+    "moCompEdge_c",
+    "moCompFeature_c",
+    "moCompRefPlane_c",
+    "moCompSketchEntHandle_c",
+    "moCompSolidBody_c",
+    "moDefaultRefPlnData_c",
+    "moDetailCabinet_c",
+    "moDisplayAngularDim_c",
+    "moDisplayDistanceDim_c",
+    "moDocsFolder_c",
+    "moEdgeRef_c",
+    "moEndFaceSurfIdRep_c",
+    "moEndSpec_c",
+    "moEqnFolder_c",
+    "moExtrusion_c",
+    "moFR_c",
+    "moFaceRef_c",
+    "moFavoriteFolder_c",
+    "moFavoriteHandle_c",
+    "moFeatureDimHandle_c",
+    "moFilletSurfIdRep_c",
+    "moFixedRefPlnData_c",
+    "moFromEndSpec_c",
+    "moFromSktEntSurfIdRep_c",
+    "moHistoryFeatItemData_c",
+    "moHistoryFolder_c",
+    "moLengthParameter_c",
+    "moLineRef_w",
+    "moMaterialFolder_c",
+    "moOriginProfileFeature_c",
+    "moPerBodyChooserData_c",
+    "moProfileFeature_c",
+    "moRefPlane_c",
+    "moRevCut_c",
+    "moRevEndSpec_c",
+    "moRevolution_c",
+    "moSelectionSetFolder_c",
+    "moSensorFolder_c",
+    "moSkDimHandleValG2_c",
+    "moSketchChain_c",
+    "moSolidBodyFolder_c",
+    "moSurfaceBodyFolder_c",
+    "moSurfaceIdRep_c",
+    "part_record",
+    "projecten",
+    "references",
+    "sgLLDist",
+    "sgLineHandle",
+    "sgPntPntDist",
+    "sgPntPntVertDist",
+    "sgPointHandle",
+    "sgSketch",
+    "sldprt:feature-input:name#19239:11440",
+    "sldprt:feature-input:name#19239:12907",
+    "sldprt:feature-input:name#19239:14316",
+    "sldprt:feature-input:name#19239:20447",
+    "sldprt:feature-input:name#19239:25260",
+    "sldprt:feature-input:name#19239:28543",
+    "sldprt:feature-input:name#19239:28692",
+    "sldprt:feature-input:name#19239:28829",
+    "sldprt:feature-input:name#19239:28966",
+    "sldprt:feature-input:name#19239:29103",
+    "sldprt:feature-input:name#19239:29240",
+    "sldprt:feature-input:name#19239:29377",
+    "sldprt:feature-input:name#19239:29514",
+    "sldprt:feature-input:name#19239:29651",
+    "sldprt:feature-input:name#19239:29788",
+    "sldprt:feature-input:name#19239:29945",
+    "sldprt:feature-input:name#19239:30082",
+    "sldprt:feature-input:name#19239:30219",
+    "sldprt:feature-input:name#19239:30356",
+    "sldprt:feature-input:name#19239:30493",
+    "sldprt:feature-input:name#19239:30630",
+    "sldprt:feature-input:name#19239:30767",
+    "sldprt:feature-input:name#19239:42369",
+    "sldprt:feature-input:name#19239:43430",
+    "sldprt:feature-input:name#19239:44812",
+    "sldprt:feature-input:name#19239:46338",
+    "sldprt:feature-input:name#19239:9968",
+    "transformed_reference_enclosure"
+  ],
+  "ok": true,
+  "os": "windows",
+  "output": {
+    "format": "solidcraft/23",
+    "path": "D:\\NextCloud\\Documents\\Jiddat3D\\3DPrinting\\HyperCubePartsRedesign\\references\\e3d v6 (SolidCraft)\\e3d nozzle (0.5).sc"
+  },
+  "part_positions": {
+    "assumed": [],
+    "bound_displayed": 0,
+    "current": 0,
+    "derived_holders": 0,
+    "displayed": 0,
+    "fallbacks": {
+      "ambiguous": 0,
+      "bounds": 0,
+      "instances": 0,
+      "joints": 0,
+      "no_current_pose": 0,
+      "unsupported": 0
+    },
+    "first_placed": 0,
+    "holder_conflicts": 0,
+    "mode": "smart",
+    "total": 0
+  },
+  "schema": "dutchman.convert/1",
+  "solidcraft": {
+    "found": "0.79.0",
+    "known_newest": "0.67",
+    "status": "newer",
+    "target": "0.60",
+    "target_reason": "explicit"
+  },
+  "solidcraft_target": "0.60",
+  "threads": {
+    "requested": 0,
+    "used": 1
+  },
+  "up_axis": {
+    "applied": "stood_up",
+    "found": "y",
+    "mode": "auto",
+    "origin": "format_convention",
+    "summary": "Stood up: the format convention says this design is Y-up"
+  },
+  "verification": {
+    "reason": "history stopped at feature \"Chamfer1\": its generated edge identity has no resolved source geometry, which is not supported yet (8 of 9 features rebuilt); the rest is the imported final shape; retained features replay in SolidCraft; the full history is not verified; the position and shape of 4 rebuilt features could not be confirmed against the original",
+    "status": "partial"
+  },
+  "verification_checks": [
+    {
+      "checked": 8,
+      "features": [
+        {
+          "name": "Sketch1",
+          "output_ids": [
+            1
+          ],
+          "source_id": "sldprt:model:feature#90514:27",
+          "status": "checked"
+        },
+        {
+          "name": "Boss-Extrude1",
+          "output_ids": [
+            2
+          ],
+          "source_id": "sldprt:model:feature#90514:0",
+          "status": "checked"
+        },
+        {
+          "name": "Sketch2",
+          "output_ids": [
+            3
+          ],
+          "source_id": "sldprt:model:feature#90514:28",
+          "status": "checked"
+        },
+        {
+          "name": "Revolve1",
+          "output_ids": [
+            4
+          ],
+          "source_id": "sldprt:model:feature#90514:18",
+          "status": "checked"
+        },
+        {
+          "name": "Sketch3",
+          "output_ids": [
+            5
+          ],
+          "source_id": "sldprt:model:feature#90514:29",
+          "status": "checked"
+        },
+        {
+          "name": "Revolve2",
+          "output_ids": [
+            6
+          ],
+          "source_id": "sldprt:model:feature#90514:20",
+          "status": "checked"
+        },
+        {
+          "name": "Sketch4",
+          "output_ids": [
+            7
+          ],
+          "source_id": "sldprt:model:feature#90514:30",
+          "status": "checked"
+        },
+        {
+          "name": "Cut-Revolve1",
+          "output_ids": [
+            8
+          ],
+          "source_id": "sldprt:model:feature#90514:21",
+          "status": "checked"
+        }
+      ],
+      "kind": "saved_design_replay",
+      "not_checked": 0,
+      "reason": null,
+      "status": "complete",
+      "step": "checkpoint batch starting at Sketch1",
+      "subject": "saved design"
+    }
+  ],
+  "verification_tolerances": {
+    "cap_proof": {
+      "area_min_mm2": 1.0,
+      "area_relative": 0.03,
+      "plane_mm": 0.0001
+    },
+    "edge_proof": {
+      "blame_distance_mm": 0.01,
+      "direction": 1e-6,
+      "position_mm": 1e-6
+    },
+    "face_proof": {
+      "arc_radius_relative": 0.001,
+      "area_relative_curved": 0.02,
+      "area_relative_straight": 0.0001,
+      "direction": 0.00001,
+      "line_cover_relative": 0.0001,
+      "plane_mm": 0.0001,
+      "position_mm": 0.00001,
+      "turn_rad": 0.002
+    },
+    "import": {
+      "no_volume_mm3": 1e-6
+    },
+    "replay": {
+      "area_relative": 0.001,
+      "bodies": "the replayed and original design hold the same number of bodies",
+      "center": "the center of each body's box, not its center of mass",
+      "exact": "where SolidCraft measures both bodies from their exact surfaces, the exact numbers apply to volume, area, and center of mass, with no allowance for a measuring mesh",
+      "exact_centroid_diagonal_relative": 0.00001,
+      "exact_centroid_min_mm": 0.001,
+      "exact_measure_relative": 0.00001,
+      "face_count": "not compared: SolidCraft merges faces that share a surface",
+      "mesh_chord_floor_mm": 0.0001,
+      "mesh_chord_relative": 0.00005,
+      "position_diagonal_relative": 0.0002,
+      "position_min_mm": 0.01,
+      "surface_area_min_mm2": 0.01,
+      "surface_area_relative": 0.001,
+      "surface_direction": 0.0001,
+      "surface_mesh_area_relative": 0.02,
+      "surface_position_mm": 0.01,
+      "volume_relative": 0.0001
+    },
+    "source_comparison": {
+      "centroid_diagonal_relative": 0.0002,
+      "centroid_min_mm": 0.01,
+      "counts": "raw kernel counts are informational; available merged analytic face counts must match; edge counts are informational; free-form or mesh totals are not compared; analytic surface-kind counts must match when available, or meet source minimums when the source has free-form faces",
+      "manifold": "not checked: no explicit evaluator result",
+      "parameter_relative": 5e-12,
+      "parameter_scale_floor": 1.0
+    },
+    "stored_bodies": {
+      "exact_box_diagonal_relative": 0.01,
+      "exact_box_min_mm": 0.5,
+      "sampled_box_diagonal_relative": 0.02,
+      "sampled_box_min_mm": 1.0
+    },
+    "version": 1
+  },
+  "verify": true,
+  "version": "0.6.6"
+}

@@ -1,0 +1,38 @@
+{
+  "cadmpeg": {
+    "version": "0.6.12+3b7d67f"
+  },
+  "converted_at": "2026-12-31T19:19:45Z",
+  "dutchman": {
+    "commit": "239712681a484a03eb38d224b184ccfa6cf4be07",
+    "version": "0.6.6"
+  },
+  "options": {
+    "history": true,
+    "joints": true,
+    "layers": [],
+    "part": null,
+    "part_positions": "smart",
+    "preset": "standard",
+    "project": null,
+    "search": [],
+    "sketches": true,
+    "solidcraft_version": "0.60.0",
+    "stand_up": null,
+    "to": "solidcraft"
+  },
+  "output": {
+    "file": "V6-175-SINK.sc",
+    "sha256": "6a9dbd2715d8ca38befc7a002e24c94907d57df73ed8718a377024db3267bd72"
+  },
+  "schema": "dutchman.link/1",
+  "source": {
+    "modified": "2022-10-23T19:31:28Z",
+    "original_path": "D:\\NextCloud\\Documents\\Jiddat3D\\3DPrinting\\HyperCubePartsRedesign\\references\\e3d-v6-hotend\\V6-175-SINK.SLDPRT",
+    "path": "../e3d-v6-hotend/V6-175-SINK.SLDPRT",
+    "read_at": "2026-12-31T19:19:39Z",
+    "sha256": "840e554140b250e32dfcaf5187845991165fab907231b085c21b2c763b42bdd5",
+    "size": 522240,
+    "url": null
+  }
+}

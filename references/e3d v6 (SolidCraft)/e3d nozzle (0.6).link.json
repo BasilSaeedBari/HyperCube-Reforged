@@ -1,0 +1,38 @@
+{
+  "cadmpeg": {
+    "version": "0.6.12+3b7d67f"
+  },
+  "converted_at": "2026-12-31T19:25:36Z",
+  "dutchman": {
+    "commit": "239712681a484a03eb38d224b184ccfa6cf4be07",
+    "version": "0.6.6"
+  },
+  "options": {
+    "history": true,
+    "joints": true,
+    "layers": [],
+    "part": null,
+    "part_positions": "smart",
+    "preset": "standard",
+    "project": null,
+    "search": [],
+    "sketches": true,
+    "solidcraft_version": "0.60.0",
+    "stand_up": null,
+    "to": "solidcraft"
+  },
+  "output": {
+    "file": "e3d nozzle (0.6).sc",
+    "sha256": "a76a58529f18f4bbe08c67ff1c979a828d24ccee76fdcf73be60374f38dac7d6"
+  },
+  "schema": "dutchman.link/1",
+  "source": {
+    "modified": "2017-12-19T09:33:38Z",
+    "original_path": "D:\\NextCloud\\Documents\\Jiddat3D\\3DPrinting\\HyperCubePartsRedesign\\references\\e3d v6\\e3d nozzle (0.6).SLDPRT",
+    "path": "../e3d v6/e3d nozzle (0.6).SLDPRT",
+    "read_at": "2026-12-31T19:25:30Z",
+    "sha256": "29455993fc2d903b6e2e00c6e661b87f5573b03940b8693eb34345b8111d70f7",
+    "size": 97021,
+    "url": null
+  }
+}

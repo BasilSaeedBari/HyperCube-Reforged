@@ -1,0 +1,38 @@
+{
+  "cadmpeg": {
+    "version": "0.6.12+3b7d67f"
+  },
+  "converted_at": "2026-12-31T19:19:43Z",
+  "dutchman": {
+    "commit": "239712681a484a03eb38d224b184ccfa6cf4be07",
+    "version": "0.6.6"
+  },
+  "options": {
+    "history": true,
+    "joints": true,
+    "layers": [],
+    "part": null,
+    "part_positions": "smart",
+    "preset": "standard",
+    "project": null,
+    "search": [],
+    "sketches": true,
+    "solidcraft_version": "0.60.0",
+    "stand_up": null,
+    "to": "solidcraft"
+  },
+  "output": {
+    "file": "V6-BLOCK.sc",
+    "sha256": "c369759b3c5538d964192973c68fc7bd9be4bf895a1c4e53fe03a93200c3e9cd"
+  },
+  "schema": "dutchman.link/1",
+  "source": {
+    "modified": "2022-10-23T19:31:28Z",
+    "original_path": "D:\\NextCloud\\Documents\\Jiddat3D\\3DPrinting\\HyperCubePartsRedesign\\references\\e3d-v6-hotend\\V6-BLOCK.SLDPRT",
+    "path": "../e3d-v6-hotend/V6-BLOCK.SLDPRT",
+    "read_at": "2026-12-31T19:19:39Z",
+    "sha256": "8b3c5747914427ae9480e265d02c4b41e86b3a877d80951f962b8d19190085e8",
+    "size": 485888,
+    "url": null
+  }
+}

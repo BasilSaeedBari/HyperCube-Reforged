@@ -1,0 +1,576 @@
+{
+  "arch": "x86_64",
+  "choices": {
+    "history": true,
+    "joints": true,
+    "part_positions": "smart",
+    "preset": "standard",
+    "sketches": true,
+    "stored_placements": false
+  },
+  "commit": "2397126",
+  "completeness": {
+    "left_out": [],
+    "placed": 9,
+    "placed_empty": 0,
+    "placements": 9,
+    "unplaced": {}
+  },
+  "elapsed_ms": 10326,
+  "estimate": {
+    "band": 1.0,
+    "memory_band": 1.0,
+    "peak_bytes": 315887040,
+    "seconds": 5,
+    "seconds_exact": 4.404327392578125,
+    "time_band": null
+  },
+  "generator": {
+    "name": "Dutchman",
+    "source": {
+      "path_sha256": "79392faf875bc4cc2316c447b3309d06ff264a450905a575b8ed17bafd0bc1e1"
+    },
+    "version": "0.6.6"
+  },
+  "history": {
+    "features": [],
+    "mapped": 0,
+    "needing": 0,
+    "parts": [
+      {
+        "mapped": 0,
+        "name": "e3d nozzle (0.4)",
+        "needing": 0,
+        "reapplied": 0,
+        "reason": "the design carries no feature history",
+        "rebuilt": 0,
+        "status": "not_applicable",
+        "total": 0,
+        "unchecked": 0
+      },
+      {
+        "mapped": 0,
+        "name": "e3d heaterblock",
+        "needing": 0,
+        "reapplied": 0,
+        "reason": "the design carries no feature history",
+        "rebuilt": 0,
+        "status": "not_applicable",
+        "total": 0,
+        "unchecked": 0
+      },
+      {
+        "mapped": 0,
+        "name": "e3d heat break",
+        "needing": 0,
+        "reapplied": 0,
+        "reason": "the design carries no feature history",
+        "rebuilt": 0,
+        "status": "not_applicable",
+        "total": 0,
+        "unchecked": 0
+      },
+      {
+        "mapped": 0,
+        "name": "e3d heatsink",
+        "needing": 0,
+        "reapplied": 0,
+        "reason": "the design carries no feature history",
+        "rebuilt": 0,
+        "status": "not_applicable",
+        "total": 0,
+        "unchecked": 0
+      },
+      {
+        "mapped": 0,
+        "name": "fan duct",
+        "needing": 0,
+        "reapplied": 0,
+        "reason": "the design carries no feature history",
+        "rebuilt": 0,
+        "status": "not_applicable",
+        "total": 0,
+        "unchecked": 0
+      },
+      {
+        "mapped": 0,
+        "name": "fan sub1",
+        "needing": 0,
+        "reapplied": 0,
+        "reason": "the design carries no feature history",
+        "rebuilt": 0,
+        "status": "not_applicable",
+        "total": 0,
+        "unchecked": 0
+      },
+      {
+        "mapped": 0,
+        "name": "fan sub2",
+        "needing": 0,
+        "reapplied": 0,
+        "reason": "the design carries no feature history",
+        "rebuilt": 0,
+        "status": "not_applicable",
+        "total": 0,
+        "unchecked": 0
+      }
+    ],
+    "reapplied": 0,
+    "rebuilt": 0,
+    "total": 0,
+    "unchecked": 0
+  },
+  "input": {
+    "extension": "STEP",
+    "format": "step",
+    "format_name": "STEP (.step, .stp)",
+    "path": "D:\\NextCloud\\Documents\\Jiddat3D\\3DPrinting\\HyperCubePartsRedesign\\references\\e3d v6\\e3d v6.STEP",
+    "program": "STEP",
+    "words": "reads geometry"
+  },
+  "link_record": "e3d v6.link.json",
+  "losses": [
+    {
+      "code": "step/geometry.edge-vertex-off-carrier",
+      "level": "Degraded",
+      "message": "edge step:data:edge#5260-root-6608-shell-499: a vertex lies 3.710029e-5 off its circular carrier, 4x the document's stated accuracy of 1.000000e-5; the arc's parameter range was derived from the carrier's own closed form, which the offset cannot change, and the vertex was transferred as authored; the edge carries 4.710029e-5 as its tolerance",
+      "shown_by_default": true,
+      "stage": "project",
+      "subject": "step/geometry.edge-vertex-off-carrier",
+      "summary": "edge step:data:edge#5260-root-6608-shell-499: a vertex lies 3.710029e-5 off its circular carrier, 4x the document's stated accuracy of 1.000000e-5; the arc's parameter range was derived from the carrier's own closed form, which the offset cannot change, and the vertex was transferred as authored; the edge carries 4.710029e-5 as its tolerance",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "step/decode.opaque-record-preserved",
+      "level": "Degraded",
+      "message": "preserved 20 APPLICATION_PROTOCOL_DEFINITION instances as named opaque STEP records",
+      "shown_by_default": false,
+      "stage": "project",
+      "subject": "step/decode.opaque-record-preserved",
+      "summary": "Some of the file's standard STEP records were kept but not interpreted; the shape is not affected.",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "step/decode.opaque-record-preserved",
+      "level": "Degraded",
+      "message": "preserved 14 MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION instances as named opaque STEP records",
+      "shown_by_default": false,
+      "stage": "project",
+      "subject": "step/decode.opaque-record-preserved",
+      "summary": "Some of the file's standard STEP records were kept but not interpreted; the shape is not affected.",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "step/decode.opaque-record-preserved",
+      "level": "Degraded",
+      "message": "preserved 10 PRODUCT_RELATED_PRODUCT_CATEGORY instances as named opaque STEP records",
+      "shown_by_default": false,
+      "stage": "project",
+      "subject": "step/decode.opaque-record-preserved",
+      "summary": "Some of the file's standard STEP records were kept but not interpreted; the shape is not affected.",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance binding step:presentation:binding#1822:0-0 is left out: its target has no placed component geometry",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance binding step:presentation:binding#3002:0-0 is left out: its target has no placed component geometry",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance binding step:presentation:binding#4464:0-0 is left out: its target has no placed component geometry",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance binding step:presentation:binding#7127:0-0 is left out: its target has no placed component geometry",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance binding step:presentation:binding#8134:0-0 is left out: its target has no placed component geometry",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance binding step:presentation:binding#8950:0-0 is left out: its target has no placed component geometry",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance binding step:presentation:binding#9403:0-0 is left out: its target has no placed component geometry",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": null,
+      "level": "Info",
+      "message": "0 parts placed as last shown in the original program (0 directly bound, 0 holders derived from displayed children), 0 at current poses, 9 as first placed (smart); first-placement reasons: 9 without a current pose, 0 ambiguous, 0 unsupported, 0 joint checks, 0 bounds checks, 0 inserted-design checks; 0 holder conflicts",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "part positions",
+      "summary": "Parts were placed with the position rule chosen for this conversion.",
+      "upstream": null
+    },
+    {
+      "code": null,
+      "level": "Info",
+      "message": "7 parts rest on a stored pose that no joint, saved view, or usable later pose confirms. Most are right; check these if one looks misplaced:  ;  ;  ;  ;   /  ;   /   /  ;   /   /  . See https://github.com/dutchman-cad/dutchman/issues/512",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "part positions",
+      "summary": "Some parts use a stored position that nothing else confirms; check them if one looks misplaced.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance step:presentation:appearance#6683 keeps its resolved look; these source fields are not supported yet: schema, name",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance step:presentation:appearance#11235 keeps its resolved look; these source fields are not supported yet: schema, name",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance step:presentation:appearance#4233 keeps its resolved look; these source fields are not supported yet: schema, name",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance step:presentation:appearance#5753 keeps its resolved look; these source fields are not supported yet: schema, name",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "step/topology.metadata-not-represented",
+      "level": "Info",
+      "message": "1 topology metadata value was not represented in STEP: edge tolerance=1 (largest 0.00004710029277912005 mm)",
+      "shown_by_default": false,
+      "stage": "write",
+      "subject": "step/topology.metadata-not-represented",
+      "summary": "Some edge tolerances have no STEP equivalent and were not written to the STEP copy; the shape is not affected.",
+      "upstream": "cadmpeg"
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance step:presentation:appearance#3535 keeps its resolved look; these source fields are not supported yet: schema, name",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance step:presentation:appearance#1882 keeps its resolved look; these source fields are not supported yet: schema, name",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": "dutchman/appearance.other",
+      "level": "Dropped",
+      "message": "Appearance step:presentation:appearance#4712 keeps its resolved look; these source fields are not supported yet: schema, name",
+      "shown_by_default": true,
+      "stage": "map",
+      "subject": "appearance",
+      "summary": "Some colors or appearances weren't carried over to the converted design.",
+      "upstream": null
+    },
+    {
+      "code": null,
+      "level": "Info",
+      "message": "\"e3d nozzle (0.4)\": 1 feature grouped",
+      "shown_by_default": false,
+      "stage": "map",
+      "subject": "timeline folders",
+      "summary": "The features of each part were grouped into a folder in the timeline.",
+      "upstream": null
+    },
+    {
+      "code": null,
+      "level": "Info",
+      "message": "\"e3d heaterblock\": 1 feature grouped",
+      "shown_by_default": false,
+      "stage": "map",
+      "subject": "timeline folders",
+      "summary": "The features of each part were grouped into a folder in the timeline.",
+      "upstream": null
+    },
+    {
+      "code": null,
+      "level": "Info",
+      "message": "\"e3d heat break\": 1 feature grouped",
+      "shown_by_default": false,
+      "stage": "map",
+      "subject": "timeline folders",
+      "summary": "The features of each part were grouped into a folder in the timeline.",
+      "upstream": null
+    },
+    {
+      "code": null,
+      "level": "Info",
+      "message": "\"e3d heatsink\": 1 feature grouped",
+      "shown_by_default": false,
+      "stage": "map",
+      "subject": "timeline folders",
+      "summary": "The features of each part were grouped into a folder in the timeline.",
+      "upstream": null
+    },
+    {
+      "code": null,
+      "level": "Info",
+      "message": "\"fanduct\": 3 features grouped",
+      "shown_by_default": false,
+      "stage": "map",
+      "subject": "timeline folders",
+      "summary": "The features of each part were grouped into a folder in the timeline.",
+      "upstream": null
+    },
+    {
+      "code": null,
+      "level": "Degraded",
+      "message": "solid 'Fillet2': 1 spline patches continued past their knot range to their faces' trims; solid 'Fillet2': 5 spline faces kept to the piece of their surface between creases beyond them; solid 'Fillet2': 98 edges lie off their faces' surfaces (up to 7.722e-3 mm, the edge from (-14.239, 11.750, 12.910) to (-14.238, 11.750, -12.910)): their tolerances cover the gaps (+2 more); solid 'Boss-Extrude3': 32 edges lie off their faces' surfaces (up to 1.323e-3 mm, the edge from (-4.767, 4.611, 7.729) to (-4.767, 4.396, 7.853)): their tolerances cover the gaps; solid 'Boss-Extrude3': 4 spline faces kept to the piece of their surface between creases beyond them",
+      "shown_by_default": true,
+      "stage": "solidcraft",
+      "subject": "geometry",
+      "summary": "solid 'Fillet2': 1 spline patches continued past their knot range to their faces' trims; solid 'Fillet2': 5 spline faces kept to the piece of their surface between creases beyond them; solid 'Fillet2': 98 edges lie off their faces' surfaces (up to 7.722e-3 mm, the edge from (-14.239, 11.750, 12.910) to (-14.238, 11.750, -12.910)): their tolerances cover the gaps (+2 more); solid 'Boss-Extrude3': 32 edges lie off their faces' surfaces (up to 1.323e-3 mm, the edge from (-4.767, 4.611, 7.729) to (-4.767, 4.396, 7.853)): their tolerances cover the gaps; solid 'Boss-Extrude3': 4 spline faces kept to the piece of their surface between creases beyond them",
+      "upstream": "solidcraft"
+    },
+    {
+      "code": "project/step-fallback",
+      "level": "Degraded",
+      "message": "The native file could not be converted; tried its same-name STEP export.",
+      "stage": "input",
+      "subject": "STEP fallback",
+      "upstream": "dutchman"
+    }
+  ],
+  "mode": "import",
+  "names": [
+    "1",
+    "2017-12-19T13:42:41",
+    "3DPrinting",
+    "AUTOMOTIVE_DESIGN",
+    "Boss-Extrude3",
+    "Chamfer1",
+    "D:",
+    "D:\\NextCloud\\Documents\\Jiddat3D\\3DPrinting\\HyperCubePartsRedesign\\references\\e3d v6",
+    "D:\\NextCloud\\Documents\\Jiddat3D\\3DPrinting\\HyperCubePartsRedesign\\references\\e3d v6\\e3d v6.STEP",
+    "Documents",
+    "Fillet1",
+    "Fillet2",
+    "HyperCubePartsRedesign",
+    "Jiddat3D",
+    "NONE",
+    "NextCloud",
+    "Revolve1",
+    "STEP AP214",
+    "SolidWorks 2016",
+    "SwSTEP 2",
+    "SwSTEP 2.0",
+    "\\\\?\\D:\\NextCloud\\Documents\\Jiddat3D\\3DPrinting\\HyperCubePartsRedesign\\references\\e3d v6\\e3d v6.STEP",
+    "e3d heat break",
+    "e3d heaterblock",
+    "e3d heatsink",
+    "e3d nozzle (0",
+    "e3d nozzle (0.4)",
+    "e3d v6",
+    "e3d v6.STEP",
+    "fan",
+    "fan duct",
+    "fan sub1",
+    "fan sub2",
+    "fanduct",
+    "references"
+  ],
+  "native_failure": {
+    "arch": "x86_64",
+    "choices": {
+      "history": true,
+      "joints": true,
+      "part_positions": "smart",
+      "preset": "standard",
+      "sketches": true,
+      "stored_placements": false
+    },
+    "commit": "2397126",
+    "elapsed_ms": 451,
+    "error": {
+      "kind": "not_supported_yet",
+      "message": "Dutchman doesn't convert IGES yet: open it in SolidCraft directly (File > Import).",
+      "stage": "decode",
+      "upstream": null
+    },
+    "estimate": null,
+    "input": {
+      "extension": "IGS",
+      "format": "iges",
+      "format_name": "IGES (.igs, .iges)",
+      "path": "D:\\NextCloud\\Documents\\Jiddat3D\\3DPrinting\\HyperCubePartsRedesign\\references\\e3d v6\\e3d v6.IGS",
+      "program": "IGES",
+      "words": "open it in SolidCraft directly"
+    },
+    "ok": false,
+    "os": "windows",
+    "schema": "dutchman.convert/1",
+    "solidcraft": {
+      "found": "0.79.0",
+      "known_newest": "0.67",
+      "status": "newer",
+      "target": "0.60",
+      "target_reason": "explicit"
+    },
+    "solidcraft_target": "0.60",
+    "verify": true,
+    "version": "0.6.6"
+  },
+  "ok": true,
+  "os": "windows",
+  "output": {
+    "format": "solidcraft/23",
+    "path": "D:\\NextCloud\\Documents\\Jiddat3D\\3DPrinting\\HyperCubePartsRedesign\\references\\e3d v6 (SolidCraft)\\e3d v6.sc"
+  },
+  "part_positions": {
+    "assumed": [
+      {
+        "part": " ",
+        "reason": "only_stored_pose"
+      },
+      {
+        "part": " ",
+        "reason": "only_stored_pose"
+      },
+      {
+        "part": " ",
+        "reason": "only_stored_pose"
+      },
+      {
+        "part": " ",
+        "reason": "only_stored_pose"
+      },
+      {
+        "part": "  /  ",
+        "reason": "only_stored_pose"
+      },
+      {
+        "part": "  /   /  ",
+        "reason": "only_stored_pose"
+      },
+      {
+        "part": "  /   /  ",
+        "reason": "only_stored_pose"
+      }
+    ],
+    "bound_displayed": 0,
+    "current": 0,
+    "derived_holders": 0,
+    "displayed": 0,
+    "fallbacks": {
+      "ambiguous": 0,
+      "bounds": 0,
+      "instances": 0,
+      "joints": 0,
+      "no_current_pose": 9,
+      "unsupported": 0
+    },
+    "first_placed": 9,
+    "holder_conflicts": 0,
+    "mode": "smart",
+    "total": 9
+  },
+  "schema": "dutchman.convert/1",
+  "solidcraft": {
+    "found": "0.79.0",
+    "known_newest": "0.67",
+    "status": "newer",
+    "target": "0.60",
+    "target_reason": "explicit"
+  },
+  "solidcraft_target": "0.60",
+  "threads": {
+    "requested": 0,
+    "used": 2
+  },
+  "verification": {
+    "reason": "no part's history was written; the parts are placed as geometry",
+    "status": "not_applicable"
+  },
+  "verification_checks": [
+    {
+      "checked": 0,
+      "features": [],
+      "kind": "saved_design_replay",
+      "not_checked": 0,
+      "reason": null,
+      "status": "complete",
+      "step": "saved design opening",
+      "subject": "saved design"
+    }
+  ],
+  "verify": true,
+  "version": "0.6.6"
+}

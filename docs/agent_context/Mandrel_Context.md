@@ -894,3 +894,32 @@ Every file below is a verified watertight single-solid (`closed = true`, `0` non
 - **Unitless parameters & rotations:** `parameters.add` defaults bare numbers to `mm` unless `"unit": ""` is set; rotation matrices must use full 16-digit trig precision (`|R^T R - I| < 1e-9`).
 - **Raw vendor CAD units:** `mcmaster/6627T67_Stepper Motor.STEP` = inches; `RAMPs14.stp` = meters.
 - **Context log rule:** `docs/agent_context/Mandrel_Context.md` is strictly **append-only** (never edit, delete, or reorder prior entries).
+
+
+---
+
+## Addendum — 2027-01-01 — Replace `E3D_V6_APPROX` with `e3d_v6_hotend.sc`
+
+- **Active replacement:** Component `225` in `cad/assembly/HyperCube_AsBuilt.sc` was relinked from `../hardware/vitamins/e3d_v6_hotend_APPROX.sc` to `../hardware/vitamins/e3d_v6_hotend.sc` and renamed `E3D_V6_APPROX` → `E3D_V6`. Legacy `cad/hardware/vitamins/e3d_v6_hotend_APPROX.sc` and `fan_3010_APPROX.sc` remain untouched on disk.
+- **Source selected:** Built from `references/e3d v6 (SolidCraft)/e3d v6.sc` (`309 KB`, STEP-converted, `7` closed watertight solids: 11-fin heatsink, heatbreak, heater block, 0.4 mm nozzle, contoured blue clip-on fan shroud, 3010 fan frame, 7-blade impeller) per user follow-up requesting the more complete assembly with shroud and fan.
+  - **Licence flag:** `references/e3d v6/` contains no licence document (**`UNKNOWN` — verify upstream source before public redistribution**).
+  - **CC0-1.0 fallback preserved:** All 4 EA3D Printables `#301726` `.sc` parts (`V6-175-SINK`, `V6-175-BREAK`, `V6-BLOCK`, `V6-NOZZLE-175-035`) were audited, cleared of stale SolidWorks face colors, and kept in `cad/hardware/vitamins/e3d_v6/` with `NOTICE.md`. (All 4 carry `56` total `SmBrep::Test #59/#82` edge-tolerance warnings vs. `0` on the 4 hotend solids and `8` minor edge warnings on `Fillet2` shroud in `e3d v6.sc`.)
+- **Duplicate fan suppressed:** Occurrence `229` (`Fan_3010_APPROX:1`) is suppressed in both `As_Built` and `Redesigned_Z_Bushing` via new config column `suppress_occurrence:229 = true` (non-destructive, reversible).
+- **Exact datums, orientation & added `APPROX` top cap:**
+  - `e3d_v6_hotend.sc` (`724 KB`, `9` closed solids, `open_bodies_skipped = 0`), placed at parent `205` local `[0.0, 124.75, 282.3]` (world `[190.0, 124.75, 282.3]`).
+  - Groove mount top (`Revolve1 (e3d heatsink)`): local `Z = +6.000 mm` / world `Z = 288.300 mm` (**`0.000 mm`** delta vs. `E3D_V6_APPROX`).
+  - `Bowden_Collet_APPROX` (brass `Ø10 × 8 mm`) + `Bowden_Collet_Clip_APPROX` (black `Ø8 × 3 mm`): local `Z = +6.0..+17.0 mm` / world top **`Z = 299.300 mm`** (**`0.000 mm`** delta vs. `E3D_V6_APPROX`; seats `Bowden_PTFE_Tube` anchor `[4]` at `300.2 mm`).
+  - **Heater block orientation** (matched to `references/photos/my_printer/WhatsApp Image 2026-12-29 at 9.29.24 PM.jpeg`): clamp slot faces `-Y` (front); heater bore + thermistor hole + M3 grub screw face `+X` (right, toward RAMPS/extruder). Note: `Cable_Hotend_Harness` (route `320`) currently drops along carriage local `X = -18.0 mm` (opposite side from the photo) and was left untouched per scope.
+  - **Nozzle tip (`0.4 mm` brass):** local `Z = -55.300 mm` / world **`Z = 227.000 mm`** (**`-1.100 mm`** delta vs. legacy `228.100 mm`; note for `Z_Endstop_Holder_APPROX` when homing physically).
+  - **Heater cartridge & thermistor leads:** omitted (not in upstream CAD).
+- **Verification (`solidcraft-cli 0.79.0`, `--keep-plugin-approvals`, saved via `file.save` compact):**
+  - `cad/assembly/HyperCube_AsBuilt.sc`: `15,129,870` bytes (`14.43 MB`, `+0.80 MB` vs. `13.63 MB`).
+  - `component.links`: **`49/49` found, `0` missing, `0` absolute paths** (`link[225].path = ../hardware/vitamins/e3d_v6_hotend.sc`).
+  - `config.rebuild_all`: **`failed = 0`**, `warned = 2` on both `As_Built` and `Redesigned_Z_Bushing` (pre-existing `RAMPS_14_Mega` + `e3d v6` `Fillet2` edge-tolerance warning only).
+  - `route.list` (`380 mm`): **`8` routes, `55` anchors, `0` broken** (all anchors on routes `316` & `320` attach to comp `205` and remained intact).
+  - Parametric flex test (`frame_w = 380 → 400 mm`, read-only): **`0` broken anchors**; all `6` right-side belt anchors shifted **`+20.000 mm`** in `+X`.
+  - Targeted interference (`E3D_V6` 9 bodies vs. `E3D_mount_v1.1`, `E3D_clamp`, `Fan_5015_APPROX`, `X_Carriage_v1.2`, `Bed_Plate_MK3_EST`): `7` candidate pairs (`4` cleared, `3` boolean-tested), **`0` interferences, `0` unchecked** (`203 ms` boolean time).
+  - GPU verification snapshots saved in `cad/assembly/screenshots/`: `08_e3d_v6_front.png`, `08_e3d_v6_side.png` (`+X` heater/thermistor side), `08_e3d_v6_iso.png`, `08_e3d_v6_bottom_nozzle.png` (bed hidden), `08_e3d_v6_asbuilt_iso.png`.
+- **Viewer/STEP note:** Per `.sc`-first policy, large `.step` exports were **not** regenerated; re-exporting any website `.glb.gz` viewer snapshot can be done next if desired.
+
+- **Attribution update (2027-01-01):** User confirmed `references/e3d v6/` comes from GrabCAD Community Library — [E3D V6 Hotend](https://grabcad.com/library/e3d-v6-hotend-3/details?folder_id=3904724) (open-source community CAD intended for reuse in other assemblies; E3D V6 itself is open source). Attribution updated in `cad/hardware/vitamins/e3d_v6/NOTICE.md`, `manifest/parts.yaml`, and `cad/assembly/README_APPROX_AND_OPEN.md`.

@@ -3449,36 +3449,42 @@ parts:
     flange_od_mm: 22.0
     bcd_mm: 16.0
 - id: HW-E3D-V6
-  name: E3D V6 Bowden hotend (APPROX)
+  name: E3D V6 Bowden hotend + clip-on shroud + 3010 fan
   category: hardware
   qty_as_built: 1
   qty_redesigned: 1
   files:
-    cad_sc: cad/hardware/vitamins/e3d_v6_hotend_APPROX.sc
-  geometry_type: approx_solid_sc
+    cad_sc: cad/hardware/vitamins/e3d_v6_hotend.sc
+    legacy_approx_sc: cad/hardware/vitamins/e3d_v6_hotend_APPROX.sc
+    cc0_fallback_dir: cad/hardware/vitamins/e3d_v6/
+    notice: cad/hardware/vitamins/e3d_v6/NOTICE.md
+  geometry_type: step_assembly_sc
   status: active
-  confidence: APPROX
-  licence: HyperCube Reforged CAD
+  confidence: REF
+  licence: GrabCAD Community Library — open-source E3D V6 CAD (https://grabcad.com/library/e3d-v6-hotend-3/details?folder_id=3904724); CC0-1.0 EA3D Printables #301726 fallback kept in cad/hardware/vitamins/e3d_v6/
   parameters: []
   interfaces:
     groove_mount_mm: 16.0 / 12.0
-    nozzle_tip_z_mm: 228.1
+    nozzle_tip_z_mm: 227.0
+    nozzle_diameter_mm: 0.4
+    bowden_collet_top_z_mm: 299.3
+    note: Replaces E3D_V6_APPROX; includes integrated 3010 fan + shroud (occ 229 Fan_3010_APPROX suppressed); Bowden_Collet_APPROX/Clip remain APPROX; heater cartridge & thermistor omitted
     swappable_module: hotend
 - id: HW-FAN-3010
-  name: 3010 heatsink cooling fan (APPROX)
+  name: 3010 heatsink cooling fan (APPROX, suppressed — included in HW-E3D-V6)
   category: electronics
-  qty_as_built: 1
-  qty_redesigned: 1
+  qty_as_built: 0
+  qty_redesigned: 0
   files:
     cad_sc: cad/hardware/vitamins/fan_3010_APPROX.sc
   geometry_type: approx_solid_sc
-  status: active
+  status: suppressed_by_e3d_v6_assembly
   confidence: APPROX
   licence: HyperCube Reforged CAD
   parameters: []
   interfaces:
     size_mm: 30x30x10
-    note: Verify vs cad/hardware/sources/4020fan.STEP (40x40x20)
+    note: Suppressed in As_Built and Redesigned_Z_Bushing (occ 229); real 3010 fan + blue clip-on shroud now live in cad/hardware/vitamins/e3d_v6_hotend.sc
 - id: HW-FAN-5015
   name: 5015 radial part-cooling blower (APPROX)
   category: electronics

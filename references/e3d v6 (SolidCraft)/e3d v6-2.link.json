@@ -1,0 +1,38 @@
+{
+  "cadmpeg": {
+    "version": "0.6.12+3b7d67f"
+  },
+  "converted_at": "2026-12-31T19:25:45Z",
+  "dutchman": {
+    "commit": "239712681a484a03eb38d224b184ccfa6cf4be07",
+    "version": "0.6.6"
+  },
+  "options": {
+    "history": true,
+    "joints": true,
+    "layers": [],
+    "part": null,
+    "part_positions": "smart",
+    "preset": "standard",
+    "project": null,
+    "search": [],
+    "sketches": true,
+    "solidcraft_version": "0.60.0",
+    "stand_up": null,
+    "to": "solidcraft"
+  },
+  "output": {
+    "file": "e3d v6-2.sc",
+    "sha256": "c7f0367ceffbdc11bd7fb3c3bfefe67766202ae8483a25b25f82eae47b659bcb"
+  },
+  "schema": "dutchman.link/1",
+  "source": {
+    "modified": "2017-12-19T09:33:38Z",
+    "original_path": "D:\\NextCloud\\Documents\\Jiddat3D\\3DPrinting\\HyperCubePartsRedesign\\references\\e3d v6\\e3d v6.SLDASM",
+    "path": "../e3d v6/e3d v6.SLDASM",
+    "read_at": "2026-12-31T19:25:30Z",
+    "sha256": "4a9d6223e7c67b43c40853d828c5d519a95108ba49c05e586d156411de825752",
+    "size": 508962,
+    "url": null
+  }
+}

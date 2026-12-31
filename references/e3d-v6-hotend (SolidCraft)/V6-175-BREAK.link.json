@@ -1,0 +1,38 @@
+{
+  "cadmpeg": {
+    "version": "0.6.12+3b7d67f"
+  },
+  "converted_at": "2026-12-31T19:19:43Z",
+  "dutchman": {
+    "commit": "239712681a484a03eb38d224b184ccfa6cf4be07",
+    "version": "0.6.6"
+  },
+  "options": {
+    "history": true,
+    "joints": true,
+    "layers": [],
+    "part": null,
+    "part_positions": "smart",
+    "preset": "standard",
+    "project": null,
+    "search": [],
+    "sketches": true,
+    "solidcraft_version": "0.60.0",
+    "stand_up": null,
+    "to": "solidcraft"
+  },
+  "output": {
+    "file": "V6-175-BREAK.sc",
+    "sha256": "21e28b0b4791e7891dee27432533e939d4a85c73efe690bfc6920202b9b54380"
+  },
+  "schema": "dutchman.link/1",
+  "source": {
+    "modified": "2022-10-23T19:31:28Z",
+    "original_path": "D:\\NextCloud\\Documents\\Jiddat3D\\3DPrinting\\HyperCubePartsRedesign\\references\\e3d-v6-hotend\\V6-175-BREAK.SLDPRT",
+    "path": "../e3d-v6-hotend/V6-175-BREAK.SLDPRT",
+    "read_at": "2026-12-31T19:19:38Z",
+    "sha256": "3bac2c0a7352479f851beb3e50858777881378a5e28aecfe4f7df2f43a2b1479",
+    "size": 615936,
+    "url": null
+  }
+}
