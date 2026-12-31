@@ -1,23 +1,45 @@
 # HyperCube Reforged
 
-Preserving, documenting, and retrofitting **Tech2C's HyperCube** CoreXY 3D printer in **SolidCraft** — starting with an accurate as-built digital twin, moving to drop-in printed retrofits, and building toward a fully parametric printer and web configurator.
+Preserving, documenting, and redesigning **Tech2C's HyperCube** CoreXY 3D printer in **SolidCraft**.
+
+This repository serves **two jobs kept strictly separate**:
+1. **Permanent historical record of the original HyperCube** (untouched upstream STLs, measurement-backed specs, native parametric rebuilds, and the relinked as-built SolidCraft assembly).
+2. **Upcoming Reforged Edition** (`reforged/`) — significant redesigns, retrofits, and build-volume parameterization live separately so anyone can always compare original vs. Reforged side-by-side.
 
 > [!NOTE]
-> **Honest status (2026-12-30):** The as-built SolidCraft assembly (`614` bodies) and redesigned Z-bushing configuration (`608` bodies) are complete, verified, and exported to STEP via Git LFS. Only **3 printed/retrofit parts** are truly parametric today; the rest are converted STL meshes or `APPROX` stand-ins. Physical frame/bed measurements flagged `EST`, the **low-cost probe retrofit**, and the **web configurator** are not finished yet.
+> **`.sc`-first policy (2026-12-31):** Active CAD work uses native SolidCraft `.sc` files (`cad/assembly/HyperCube_AsBuilt.sc` and `cad/parametric/*.sc`). Existing Git LFS `.step` exports inside `cad/assembly/` are pre-relink historical snapshots — fresh STEP regeneration is deferred until final publish.
 
 ---
 
-## Current Status
+## Looking for the Original HyperCube Files?
+
+If you only want the **original Tech2C HyperCube** (for building, reference, or comparing against future Reforged changes), everything is preserved intact in these specific folders:
+
+| What you want | Exact location |
+|---|---|
+| **Untouched original Tech2C STLs (`27`) & firmware ref** | [`original/tech2c/`](original/tech2c/) (`stl/`, `firmware/`, [`NOTICE.md`](original/tech2c/NOTICE.md)) |
+| **Community printed mounts used on this build (`7` STLs + `.scad`)** | [`original/community/`](original/community/) |
+| **Master as-built SolidCraft assembly (native parametric links, `13.63 MB`)** | [`cad/assembly/HyperCube_AsBuilt.sc`](cad/assembly/HyperCube_AsBuilt.sc) |
+| **Native parametric `.sc` rebuilds of every original part (`21` core + `10` optional)** | [`cad/parametric/`](cad/parametric/) & [`cad/parametric/optional/`](cad/parametric/optional/) |
+| **Pre-relink converted-mesh backup assembly (`34.12 MB`)** | [`archive/assembly/HyperCube_AsBuilt_converted_meshes.sc`](archive/assembly/HyperCube_AsBuilt_converted_meshes.sc) |
+| **Legacy converted-mesh `.sc` printed parts** | [`cad/as_built/printed_parts/`](cad/as_built/printed_parts/) (plus native `Z_Endstop_Holder_APPROX.sc`) |
+| **Original Tech2C reference photos** | [`references/photos/tech2c_original/`](references/photos/tech2c_original/) |
+| **Measurement specs & dimensioned drawings (`34` parts, `68` PNGs)** | [`docs/design_specs/README.md`](docs/design_specs/README.md) |
+
+---
+
+## Current Status (2026-12-31)
 
 | Area | Status | Details |
 |---|---|---|
-| **As-built assembly** (`As_Built`) | Working (`EST` dims) | `cad/assembly/HyperCube_AsBuilt.sc` — `614` bodies, `380 × 343 × 350 mm` bare outer 2020 envelope, `8 mm` X & Y rods, `12 mm` Z rods, `T8×8` leadscrew, RAMPS 1.4 + LCD2004 + Mean Well SE-450-12 + MK8 extruder |
+| **Original HyperCube specs** | Complete | [`docs/design_specs/`](docs/design_specs/README.md) — `34` specs, `34` dimensioned 4-view + Section A–A drawings, `34` shaded iso renders |
+| **Parametric rebuild of original parts** | Complete | `31` native parametric `.sc` files (`21` core in `cad/parametric/` + `10` optional/legacy in `cad/parametric/optional/`), plus `3` pre-existing parametric parts (`HyperCube_Z_Carriage_Printed_Bushing.sc`, `HyperCube_Z_Bushing_Fit_Test_Ring.sc`, `Z_Endstop_Holder_APPROX.sc`) |
+| **As-built master assembly** | Relinked & verified (`EST` dims) | `cad/assembly/HyperCube_AsBuilt.sc` (`13.63 MB`, down `60.1%` from `34.12 MB`) — all `23` printed parts relinked to `cad/parametric/*.sc`, `49/49` links found, `0` broken route anchors across `8` belt/cable routes, `config.rebuild_all` `failed=0` on both configs, `frame_w = 380 → 400 mm` flex verified |
 | **Z-bushing retrofit** (`Redesigned_Z_Bushing`) | Testing fit | `cad/retrofits/z_bushing/HyperCube_Z_Carriage_Printed_Bushing.sc` — parametric 12-tooth compliant PLA slip bushing (`L = 45 mm`, `bore_d = 12.50 mm` w/ `88.2°` bottom relief taper); `12.52` / `12.55 mm` fit-test rings exported |
-| **Low-cost probe retrofit** | Not started | No CAD exists yet (legacy `E3D_sensor_mount_v1.2.stl` is preserved in `original/tech2c/stl/` only) |
-| **Full parametric conversion** | Early | 24 printed parts in `cad/as_built/printed_parts/` are converted STL meshes (`0` params); see [`manifest/parts.yaml`](manifest/parts.yaml) |
-| **Web configurator** | Not started | Frame parameters (`frame_w`, `frame_d`, `frame_h`) are **outer 2020 dimensions, not build volume** |
+| **Reforged Edition** | Reserved | [`reforged/`](reforged/README.md) initialized and empty — ready for major redesigns (probe retrofit, unified belt planes, build-volume parameterization) without touching original files |
+| **Web configurator** | Not started | Frame parameters (`frame_w`, `frame_d`, `frame_h`) are **bare outer 2020 dimensions, not build volume** |
 
-For the full list of `APPROX` stand-ins, `EST` measurements needed on the physical printer, known overlaps, and nozzle-reach findings, see [`cad/assembly/README_APPROX_AND_OPEN.md`](cad/assembly/README_APPROX_AND_OPEN.md).
+For `APPROX` stand-ins, remaining physical `EST` measurements, known overlaps, and nozzle-reach findings, see [`cad/assembly/README_APPROX_AND_OPEN.md`](cad/assembly/README_APPROX_AND_OPEN.md).
 
 ---
 
@@ -27,33 +49,34 @@ For the full list of `APPROX` stand-ins, `EST` measurements needed on the physic
 |---|---|
 | [`manifest/parts.yaml`](manifest/parts.yaml) | Machine-readable parts manifest (ID, files, status, licence, geometry type, parameters, interfaces) |
 | [`AGENTS.md`](AGENTS.md) | Fast-start instructions, source-of-truth order, and safety rules for AI agents |
-| `original/tech2c/` | Read-only upstream Tech2C STLs (`stl/`), firmware reference (`firmware/`), and [`NOTICE.md`](original/tech2c/NOTICE.md) |
+| `original/tech2c/` | **Original HyperCube** read-only upstream STLs (`stl/`), firmware reference (`firmware/`), and [`NOTICE.md`](original/tech2c/NOTICE.md) |
 | `original/community/` | User-supplied third-party STLs and OpenSCAD source (`enstopmicroswitch12mm.scad`) |
-| `cad/assembly/` | Master SolidCraft assembly (`HyperCube_AsBuilt.sc`), Git LFS STEP exports, verification screenshots, and [`README_APPROX_AND_OPEN.md`](cad/assembly/README_APPROX_AND_OPEN.md) |
-| `cad/as_built/printed_parts/` | Active as-built `.sc` printed parts (23 converted STLs + parametric `Z_Endstop_Holder_APPROX.sc`) |
+| `cad/assembly/` | Master as-built SolidCraft assembly (`HyperCube_AsBuilt.sc`), pre-relink Git LFS STEP snapshots, screenshots, and [`README_APPROX_AND_OPEN.md`](cad/assembly/README_APPROX_AND_OPEN.md) |
+| `cad/parametric/` | Native parametric `.sc` rebuilds of the original HyperCube (`21` core + `10` in `optional/`) |
+| `cad/as_built/printed_parts/` | Preserved converted-mesh `.sc` shells + native `Z_Endstop_Holder_APPROX.sc` |
 | `cad/retrofits/z_bushing/` | Parametric printed compliant-bushing Z carriage, fit-test ring, STEP export, and preview |
-| `cad/hardware/vitamins/` | Shared COTS vitamin `.sc` files linked by the assembly (motors, bearings, electronics, fasteners, `APPROX` parts) |
-| `cad/hardware/sources/` | Non-duplicate raw vendor STEP/STP/`.sc` models (`mcmaster/` is locally kept and git-ignored) |
+| `cad/hardware/` | Shared COTS vitamin `.sc` files (`vitamins/`) and raw vendor STEP/STP/`.sc` models (`sources/`; `mcmaster/` git-ignored) |
+| **`reforged/`** | **Dedicated workspace for upcoming Reforged Edition** (`assembly/`, `parts/`, `exports/`, `docs/`, [`README.md`](reforged/README.md)) |
 | `exports/` | Printable outputs: `stl/z_bushing/`, `stl/fit_test/`, `3mf/`, `gcode/`, and `slicer_profiles/` |
-| `docs/` | Engineering docs (`Assembly.md`, `BOM.csv`, `OpenQuestions.md`, `PlayReferenceAnalysis.md`, `Verification.md`, `assembly.yaml`), `parts/` datasheets, `data/` JSONs, `renders/`, and `print_logs/` |
+| `docs/` | Legacy rev-eng docs (`Assembly.md`, `BOM.csv`, `OpenQuestions.md`, `PlayReferenceAnalysis.md`, `Verification.md`, `assembly.yaml`), `parts/`, **`design_specs/`**, **`agent_context/`** (`Vernier_Context.md`, `Mandrel_Context.md`), `data/`, `renders/`, and `print_logs/` |
 | `references/` | Photos (`my_printer/`, `tech2c_original/`, git-ignored `community_builds/`), MIT compliant-bushing inspiration (`compliant_bushing_mit/`), and git-ignored `printrbot_play/` |
 | `scripts/` | Python measurement, kinematics, rendering, and documentation scripts (portable `ROOT` via `__file__`) |
-| `archive/` | Preserved historical items (nothing deleted): `agent_context/`, `duplicates/`, `legacy_build123d/`, `legacy_docs/`, `unused_cad/` |
+| `archive/` | Preserved historical items (nothing deleted): `assembly/`, `converted_meshes/`, `agent_context/`, `duplicates/`, `legacy_build123d/`, `legacy_docs/`, `unused_cad/` |
 
 ---
 
 ## How to Open & Rebuild the CAD
 
 ### Requirements
-- **SolidCraft `0.76.0`** (GUI or `solidcraft-cli`)
+- **SolidCraft `0.78.0`** (GUI or `solidcraft-cli`)
 - **`techsquid-extrusions` plugin** (generates all 15 T-slot 2020 extrusions; pass `--keep-plugin-approvals` when running headless via `solidcraft-cli`)
-- **Git LFS** (for `*.step` / `*.STEP` / `*.stp` / `*.STP` — run `git lfs pull` after cloning to fetch the two full-assembly STEP exports)
+- **Git LFS** (optional right now — only needed if you pull the older pre-relink `.step` snapshots via `git lfs pull`)
 
-### Opening the Master Assembly
+### Opening the Original As-Built Assembly
 1. Open `cad/assembly/HyperCube_AsBuilt.sc` in SolidCraft.
-2. Switch between the two configurations in the configurations table:
-   - **`As_Built`** (default) — legacy `Z_Carriage_v1.1` + `Z_Carriage_clamp_v1.1` + `LM12LUU` (`614` bodies)
-   - **`Redesigned_Z_Bushing`** — linked parametric `HyperCube_Z_Carriage_Printed_Bushing.sc` (`608` bodies; physically slide `Z_Endstop_Holder_APPROX` down `9.00 mm` to match the shorter `45 mm` carriage)
+2. Switch between the two configurations:
+   - **`As_Built`** (default) — `Z_Carriage_v1.1` + `Z_Carriage_clamp_v1.1` + `LM12LUU` (all printed parts now native parametric `.sc` pinned to exact as-built config rows; real-printer olive-green, off-white, and pink colors applied at assembly level)
+   - **`Redesigned_Z_Bushing`** — linked parametric `HyperCube_Z_Carriage_Printed_Bushing.sc` (physically slide `Z_Endstop_Holder_APPROX` down `9.00 mm` to match the shorter `45 mm` carriage)
 3. **Important:** `frame_w` (`380 mm`), `frame_d` (`343 mm`), and `frame_h` (`350 mm`) are **bare outer 2020 frame dimensions**, not printable build volume.
 
 ### Regenerating Z-Bushing STLs (Headless CLI)
@@ -81,11 +104,12 @@ Use Python 3.13 (`py -3.13` on Windows; dependencies: `numpy`, `trimesh`, `scipy
 
 ## Roadmap
 
-1. **Recreate Tech2C's HyperCube as built in SolidCraft** — *Complete (pending final physical measurements listed in `cad/assembly/README_APPROX_AND_OPEN.md`).*
-2. **Convert remaining STL parts to clean native `.sc` and STEP** — *In progress (currently mesh-converted `.sc` shells with `0` parameters).*
-3. **Retrofit the machine** — *In progress:* printed compliant Z bushings (fit-testing `12.50–12.55 mm`), planned low-cost DIY probe, and optional cable/duct updates.
-4. **Make the entire assembly properly parametric** — drive frame, bed, rods, belts, and brackets from **build volume** `(build_x, build_y, build_z)` rather than outer frame dimensions, and standardize swappable module interfaces.
-5. **Build a web configurator** — let builders choose build volume (e.g., `200³` to `300³ mm`) and swap modules (e.g., E3D V6 vs. Prusa hotend, metal bearings vs. printed bushings, probe options).
+1. **Recreate Tech2C's HyperCube as built in SolidCraft** — *Complete (pending final physical `EST` measurements in `cad/assembly/README_APPROX_AND_OPEN.md`).*
+2. **Document & rebuild every STL as a native parametric `.sc` part** — *Complete (`34` specs in `docs/design_specs/`, `31` new native parametric `.sc` files in `cad/parametric/`, master assembly relinked!).*
+3. **HyperCube Reforged Edition (`reforged/`)** — *Next:* significant redesigns kept separate from the original baseline (printed compliant bushings, low-cost DIY probe, unified belt-plane spacing, symmetric carriages, clean cable management).
+4. **Drive geometry from build volume** — derive frame, bed, rods, belts, and brackets from `(build_x, build_y, build_z)` rather than outer frame dimensions, and standardize swappable module interfaces.
+5. **Build a web configurator** — choose build volume (e.g., `200³` to `300³ mm`) and swap modules (e.g., E3D V6 vs. Prusa hotend, metal bearings vs. printed bushings, probe options).
+6. **Publish final STEP exports** — regenerate Git LFS `.step` exports from the finalized `.sc` assemblies at publish time.
 
 ---
 

@@ -8,10 +8,11 @@ Editable parametric SolidCraft assembly of the as-built HyperCube CoreXY 3D prin
 
 | Deliverable | Path | Size / Bodies | Notes |
 |---|---|---|---|
-| **Master SolidCraft Assembly** | `cad/assembly/HyperCube_AsBuilt.sc` | 38.3 MB · 614 bodies (`As_Built`) / 608 (`Redesigned_Z_Bushing`) | Active config: `As_Built`; all joints at `0`; `frame_w=380`, `frame_d=343`, `frame_h=350` |
-| **STEP Export — As-Built** | `cad/assembly/HyperCube_AsBuilt.step` | 136.3 MB · 614/614 bodies verified on reopen | Reopened & rendered in `screenshots/07_step_asbuilt_verify.png` |
-| **STEP Export — Redesigned Z** | `cad/assembly/HyperCube_Redesigned_Z_Bushing.step` | 131.2 MB · 608/608 bodies verified on reopen | Reopened & rendered in `screenshots/07_step_redesign_verify.png` |
-| **Printed Parts (`.sc`)** | `cad/as_built/printed_parts/` | 25 converted STLs + 1 parametric `.sc` (`Z_Endstop_Holder_APPROX.sc`) | Source STLs converted via `mesh.convert` (`standard`); originals untouched |
+| **Master SolidCraft Assembly** | `cad/assembly/HyperCube_AsBuilt.sc` | 13.63 MB (relinked to native parametric `.sc`; pre-relink mesh backup `34.12 MB` in `archive/assembly/HyperCube_AsBuilt_converted_meshes.sc`) | Active config: `As_Built`; all `23` printed parts relinked to `cad/parametric/*.sc` (`49/49` links found, `0` broken route anchors, `0` config failures); `frame_w=380`, `frame_d=343`, `frame_h=350` |
+| **STEP Export — As-Built** | `cad/assembly/HyperCube_AsBuilt.step` | 136.3 MB · 614/614 bodies verified on reopen *(pre-relink snapshot; STEP regeneration deferred until final publish — use `.sc` files during active design)* | Reopened & rendered in `screenshots/07_step_asbuilt_verify.png` |
+| **STEP Export — Redesigned Z** | `cad/assembly/HyperCube_Redesigned_Z_Bushing.step` | 131.2 MB · 608/608 bodies verified on reopen *(pre-relink snapshot; STEP regeneration deferred until final publish — use `.sc` files during active design)* | Reopened & rendered in `screenshots/07_step_redesign_verify.png` |
+| **Native Parametric Printed Parts (`.sc`)** | `cad/parametric/` & `cad/parametric/optional/` | 31 native parametric `.sc` files covering all 34 queued parts | Linked directly by `HyperCube_AsBuilt.sc` (`23` active components with multi-config rows pinned); real-printer filament colors applied at assembly component level |
+| **Legacy Converted-Mesh Printed Parts (`.sc`)** | `cad/as_built/printed_parts/` | 25 converted STLs + 1 native parametric `.sc` (`Z_Endstop_Holder_APPROX.sc`) | Preserved untouched for reference; `Z_Endstop_Holder_APPROX.sc` remains linked directly |
 | **Hardware Vitamins (`.sc`)** | `cad/hardware/vitamins/` | 21 linked parts | Motors, bearings, pulleys, fasteners, PSU, RAMPS, hotend, fans, microswitch |
 | **Verification Screenshots** | `cad/assembly/screenshots/` | 37 PNG renders (`01_*` through `07_*`) | Subassembly checks, travel limits, parameter tests, STEP verification |
 | **Archived User Sources** | `original/community/` | `XY_Joiner_8mm_v1.1.stl`, `enstopmicroswitch12mm.scad` | User-supplied files archived read-only |

@@ -126,42 +126,173 @@ excluded_local_assets:
   reason: Git-ignored; vendor terms restrict redistribution
 parts:
 - id: XY-001
-  name: Left XY motor mount
+  name: Left XY motor mount (unified XY_Motor_Mount family)
   category: as_built_printed
   qty_as_built: 1
   qty_redesigned: 1
   files:
     source: original/tech2c/stl/XY_Motor_left.stl
-    cad_sc: cad/as_built/printed_parts/XY_Motor_left.sc
+    cad_sc: cad/parametric/XY_Motor_Mount.sc
+    converted_mesh_sc: cad/as_built/printed_parts/XY_Motor_left.sc
     datasheet: docs/parts/XY-001.md
-  geometry_type: converted_mesh_sc
+    design_spec: docs/design_specs/XY_Motor_left.md
+  geometry_type: parametric_sc
   status: active
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  configurations:
+  - Left
+  - Right
+  parameters:
+  - name: hand_sign
+    expr: '1'
+    unit: ''
+  - name: deck_t
+    expr: 6.00 mm
+    unit: mm
+  - name: wall_h
+    expr: 31.00 mm
+    unit: mm
+  - name: flange_t
+    expr: 5.00 mm
+    unit: mm
+  - name: flange_x_out
+    expr: -26.50 mm
+    unit: mm
+  - name: wing_len
+    expr: 20.00 mm
+    unit: mm
+  - name: wing_y_in
+    expr: -1.50 mm
+    unit: mm
+  - name: flange_y_outer
+    expr: -26.50 mm
+    unit: mm
+  - name: deck_x_max
+    expr: 23.50 mm
+    unit: mm
+  - name: deck_y_far
+    expr: 27.50 mm
+    unit: mm
+  - name: front_gusset_x
+    expr: 5.00 mm
+    unit: mm
+  - name: inner_gusset_y
+    expr: 21.50 mm
+    unit: mm
+  - name: inner_rib_t
+    expr: 2.00 mm
+    unit: mm
+  - name: motor_cx
+    expr: 2.00 mm
+    unit: mm
+  - name: motor_cy
+    expr: 6.00 mm
+    unit: mm
+  - name: pilot_d
+    expr: 22.20 mm
+    unit: mm
+  - name: motor_pitch
+    expr: 31.00 mm
+    unit: mm
+  - name: m3_hole_d
+    expr: 3.30 mm
+    unit: mm
+  - name: m5_y
+    expr: -16.50 mm
+    unit: mm
+  - name: m5_z1
+    expr: 11.00 mm
+    unit: mm
+  - name: m5_z2
+    expr: 23.25 mm
+    unit: mm
+  - name: m5_hole_d
+    expr: 5.30 mm
+    unit: mm
+  - name: slot_cx
+    expr: -36.50 mm
+    unit: mm
+  - name: slot_cz
+    expr: 15.00 mm
+    unit: mm
+  - name: slot_narrow_w
+    expr: 5.50 mm
+    unit: mm
+  - name: slot_narrow_h
+    expr: 22.00 mm
+    unit: mm
+  - name: slot_wide_w
+    expr: 6.50 mm
+    unit: mm
+  - name: slot_wide_h
+    expr: 11.00 mm
+    unit: mm
+  - name: left_tab_x
+    expr: 10.00 mm
+    unit: mm
+  - name: left_tab_y
+    expr: -23.50 mm
+    unit: mm
+  - name: left_notch1_y
+    expr: -16.50 mm
+    unit: mm
+  - name: left_notch2_x
+    expr: 20.50 mm
+    unit: mm
+  - name: left_notch2_y
+    expr: -4.50 mm
+    unit: mm
+  - name: clamp_pocket_d
+    expr: 2.00 mm
+    unit: mm
+  - name: clamp_pocket_y1
+    expr: -22.50 mm
+    unit: mm
+  - name: clamp_pocket_y2
+    expr: -10.50 mm
+    unit: mm
+  - name: clamp_pocket_h
+    expr: 16.00 mm
+    unit: mm
+  - name: bottom_chamfer
+    expr: 0.50 mm
+    unit: mm
   interfaces:
     mates_with:
     - FRM-2020
     - HW-NEMA17-XYL
     - XY-007
     motor_pattern: NEMA17 31x31mm, pilot 22.2mm
-    frame_mount: 2x M5 (5.3mm) to 2020 T-slot
+    frame_mount: 2x M5 (5.3mm) to 2020 T-slot + 2.0mm rear clamp recess pocket
     belt_plane: upper GREEN (Z = y_rod_z + 7mm)
+    config_name: Left
     swappable_module: xy_drive
 - id: XY-002
-  name: Right XY motor mount
+  name: Right XY motor mount (unified XY_Motor_Mount family)
   category: as_built_printed
   qty_as_built: 1
   qty_redesigned: 1
   files:
     source: original/tech2c/stl/XY_Motor_right.stl
-    cad_sc: cad/as_built/printed_parts/XY_Motor_right.sc
+    cad_sc: cad/parametric/XY_Motor_Mount.sc
+    converted_mesh_sc: cad/as_built/printed_parts/XY_Motor_right.sc
     datasheet: docs/parts/XY-002.md
-  geometry_type: converted_mesh_sc
+    design_spec: docs/design_specs/XY_Motor_right.md
+  geometry_type: parametric_sc
   status: active
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  configurations:
+  - Left
+  - Right
+  parameters:
+  - name: hand_sign
+    expr: '-1'
+    unit: ''
+  - name: front_gusset_x
+    expr: 3.50 mm
+    unit: mm
   interfaces:
     mates_with:
     - FRM-2020
@@ -170,7 +301,8 @@ parts:
     motor_pattern: NEMA17 31x31mm, pilot 22.2mm
     frame_mount: 2x M5 (5.3mm) to 2020 T-slot
     belt_plane: lower BLACK (Z = y_rod_z - 7mm)
-    note: Distinct non-mirror part vs XY-001
+    config_name: Right
+    note: Non-mirror config suppressing Left clamp pocket, endstop tab, and deck clearance notches
     swappable_module: xy_drive
 - id: XY-003
   name: XY idler mount
@@ -179,53 +311,254 @@ parts:
   qty_redesigned: 2
   files:
     source: original/tech2c/stl/XY_Idler.stl
-    cad_sc: cad/as_built/printed_parts/XY_Idler.sc
+    cad_sc: cad/parametric/XY_Idler.sc
+    converted_mesh_sc: cad/as_built/printed_parts/XY_Idler.sc
     datasheet: docs/parts/XY-003.md
-  geometry_type: converted_mesh_sc
+    design_spec: docs/design_specs/XY_Idler.md
+  geometry_type: parametric_sc
   status: active
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  parameters:
+  - name: back_x
+    expr: -26.50 mm
+    unit: mm
+  - name: flange_t
+    expr: 5.00 mm
+    unit: mm
+  - name: flange_y_max
+    expr: -6.50 mm
+    unit: mm
+  - name: flange_y_min
+    expr: -21.50 mm
+    unit: mm
+  - name: flange_h
+    expr: 33.00 mm
+    unit: mm
+  - name: flange_r
+    expr: 3.00 mm
+    unit: mm
+  - name: z_pad_h
+    expr: 0.50 mm
+    unit: mm
+  - name: z_pad_w
+    expr: 10.00 mm
+    unit: mm
+  - name: m5_y
+    expr: -16.50 mm
+    unit: mm
+  - name: m5_pitch
+    expr: 14.50 mm
+    unit: mm
+  - name: m5_hole_d
+    expr: 5.30 mm
+    unit: mm
+  - name: axle_x
+    expr: -15.25 mm
+    unit: mm
+  - name: axle_y
+    expr: -30.00 mm
+    unit: mm
+  - name: axle_d
+    expr: 3.30 mm
+    unit: mm
+  - name: boss_r
+    expr: 4.50 mm
+    unit: mm
+  - name: arm_slope
+    expr: '0.70'
+    unit: ''
+  - name: arm_upper_hw
+    expr: 4.3604 mm
+    unit: mm
+  - name: arm_lower_hw
+    expr: 4.3829 mm
+    unit: mm
+  - name: belt_slot_h
+    expr: 9.00 mm
+    unit: mm
+  - name: belt_plane_gap
+    expr: 14.00 mm
+    unit: mm
+  - name: end_step_h
+    expr: 1.00 mm
+    unit: mm
+  - name: step_dist_bot
+    expr: 4.5466 mm
+    unit: mm
+  - name: step_dist_top
+    expr: 4.6918 mm
+    unit: mm
+  - name: spacer_d
+    expr: 4.80 mm
+    unit: mm
+  - name: spacer_h
+    expr: 0.50 mm
+    unit: mm
+  - name: back_chamfer
+    expr: 0.50 mm
+    unit: mm
   interfaces:
     mates_with:
     - FRM-2020
     - HW-F623ZZ
-    axle: M3x30 (3.3mm bore)
+    axle: M3x30 (3.3mm bore, Ø4.8x0.5mm integrated bearing spacers)
     belt_gap_mm: 14.0
-    frame_mount: 2x M5 (5.3mm) to 2020 T-slot
+    frame_mount: 2x M5 (5.3mm, 14.5mm pitch) to 2020 T-slot
     note: 1.0mm belt-gap delta vs legacy XY-004 (13.0mm)
 - id: XY-004
-  name: XY joiner (legacy 10mm X-rod original)
+  name: XY joiner (legacy 10mm X-rod original — unified XY_Joiner family)
   category: original_printed
   qty_as_built: 0
   qty_redesigned: 0
   files:
     source: original/tech2c/stl/XY_Joiner_v1.1.stl
+    cad_sc: cad/parametric/XY_Joiner.sc
     datasheet: docs/parts/XY-004.md
-  geometry_type: mesh_only
+    design_spec: docs/design_specs/XY_Joiner_v1.1.md
+  geometry_type: parametric_sc
   status: legacy_superseded
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  configurations:
+  - Joiner_8mm_AsBuilt
+  - Joiner_10mm_AsBuilt
+  - Joiner_8mm_Reforged
+  parameters:
+  - name: x_rod_bore_d
+    expr: 10.30 mm
+    unit: mm
+  - name: slit_x_in
+    expr: 2.50 mm
+    unit: mm
+  - name: belt_plane_gap
+    expr: 13.00 mm
+    unit: mm
   interfaces:
     x_rod_d_mm: 10.0
     x_rod_pitch_mm: 51.5
     y_bearing_cradle_mm: 15.45
     belt_gap_mm: 13.0
+    config_name: Joiner_10mm_AsBuilt
     note: Superseded on physical printer by XY-004-8MM
 - id: XY-004-8MM
-  name: XY joiner (8mm X-rod as-built variant)
+  name: XY joiner (8mm X-rod as-built variant — unified XY_Joiner family)
   category: as_built_printed
   qty_as_built: 2
   qty_redesigned: 2
   files:
     source: original/community/XY_Joiner_8mm_v1.1.stl
-    cad_sc: cad/as_built/printed_parts/XY_Joiner_8mm_v1.1.sc
-  geometry_type: converted_mesh_sc
+    cad_sc: cad/parametric/XY_Joiner.sc
+    converted_mesh_sc: cad/as_built/printed_parts/XY_Joiner_8mm_v1.1.sc
+    design_spec: docs/design_specs/XY_Joiner_8mm_v1.1.md
+  geometry_type: parametric_sc
   status: active
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream source
-  parameters: []
+  configurations:
+  - Joiner_8mm_AsBuilt
+  - Joiner_10mm_AsBuilt
+  - Joiner_8mm_Reforged
+  parameters:
+  - name: x_rod_bore_d
+    expr: 8.30 mm
+    unit: mm
+  - name: x_rod_pitch
+    expr: 51.50 mm
+    unit: mm
+  - name: rod_boss_r
+    expr: 8.25 mm
+    unit: mm
+  - name: rod_tower_h
+    expr: 16.50 mm
+    unit: mm
+  - name: y_bearing_od
+    expr: 15.45 mm
+    unit: mm
+  - name: clamp_l
+    expr: 40.00 mm
+    unit: mm
+  - name: clamp_w
+    expr: 29.00 mm
+    unit: mm
+  - name: z_bot
+    expr: -2.25 mm
+    unit: mm
+  - name: pad_z_top
+    expr: 6.50 mm
+    unit: mm
+  - name: base_z_top
+    expr: 9.00 mm
+    unit: mm
+  - name: base_bar_w
+    expr: 16.00 mm
+    unit: mm
+  - name: tower_w
+    expr: 22.00 mm
+    unit: mm
+  - name: corner_chamfer
+    expr: 3.00 mm
+    unit: mm
+  - name: clamp_pitch_x
+    expr: 30.50 mm
+    unit: mm
+  - name: clamp_pitch_y
+    expr: 22.50 mm
+    unit: mm
+  - name: m3_clamp_d
+    expr: 3.30 mm
+    unit: mm
+  - name: slit_x_in
+    expr: 2.00 mm
+    unit: mm
+  - name: slit_w
+    expr: 1.25 mm
+    unit: mm
+  - name: slit_relief_y
+    expr: 1.00 mm
+    unit: mm
+  - name: pinch_y
+    expr: 18.75 mm
+    unit: mm
+  - name: pinch_z
+    expr: 6.00 mm
+    unit: mm
+  - name: pinch_hole_d
+    expr: 3.50 mm
+    unit: mm
+  - name: belt_plane_gap
+    expr: 13.00 mm
+    unit: mm
+  - name: lower_axle_x
+    expr: 6.00 mm
+    unit: mm
+  - name: lower_axle_z
+    expr: 18.75 mm
+    unit: mm
+  - name: upper_axle_x
+    expr: -6.00 mm
+    unit: mm
+  - name: idler_axle_d
+    expr: 3.50 mm
+    unit: mm
+  - name: idler_slot_w
+    expr: 9.00 mm
+    unit: mm
+  - name: fork_wall_t
+    expr: 2.75 mm
+    unit: mm
+  - name: spacer_d
+    expr: 5.50 mm
+    unit: mm
+  - name: spacer_h
+    expr: 0.30 mm
+    unit: mm
+  - name: tower_top_margin
+    expr: 5.00 mm
+    unit: mm
+  - name: bottom_chamfer
+    expr: 0.50 mm
+    unit: mm
   interfaces:
     mates_with:
     - XY-005
@@ -235,7 +568,8 @@ parts:
     x_rod_d_mm: 8.0
     x_rod_pitch_mm: 51.5
     y_bearing_cradle_mm: 15.45
-    note: Right joiner rotated 180° around Y to match photos; 0.707mm³ F623ZZ flange-lip graze
+    config_name: Joiner_8mm_AsBuilt
+    note: Right joiner rotated 180° around Y to match photos; Joiner_8mm_Reforged config sets belt_plane_gap=14.0mm + symmetric -Y bottom chamfer
     swappable_module: xy_gantry_rod_size
 - id: XY-005
   name: XY Y-bearing clamp
@@ -244,60 +578,182 @@ parts:
   qty_redesigned: 2
   files:
     source: original/tech2c/stl/XY_Clamp_v1.1.stl
-    cad_sc: cad/as_built/printed_parts/XY_Clamp_v1.1.sc
+    cad_sc: cad/parametric/XY_Clamp_v1.1.sc
+    converted_mesh_sc: cad/as_built/printed_parts/XY_Clamp_v1.1.sc
     datasheet: docs/parts/XY-005.md
-  geometry_type: converted_mesh_sc
+    design_spec: docs/design_specs/XY_Clamp_v1.1.md
+  geometry_type: parametric_sc
   status: active
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  parameters:
+  - name: clamp_l
+    expr: 40.00 mm
+    unit: mm
+  - name: clamp_w
+    expr: 29.00 mm
+    unit: mm
+  - name: clamp_h
+    expr: 10.00 mm
+    unit: mm
+  - name: flange_h
+    expr: 7.00 mm
+    unit: mm
+  - name: center_rib_l
+    expr: 22.00 mm
+    unit: mm
+  - name: center_bar_w
+    expr: 15.00 mm
+    unit: mm
+  - name: corner_chamfer
+    expr: 3.00 mm
+    unit: mm
+  - name: y_bearing_od
+    expr: 15.45 mm
+    unit: mm
+  - name: clamp_pitch_x
+    expr: 30.50 mm
+    unit: mm
+  - name: clamp_pitch_y
+    expr: 22.50 mm
+    unit: mm
+  - name: m3_hole_d
+    expr: 3.30 mm
+    unit: mm
+  - name: bottom_chamfer
+    expr: 0.50 mm
+    unit: mm
   interfaces:
     mates_with:
     - XY-004-8MM
     - HW-LM8LUU
     y_bearing_cradle_mm: 15.45
-    clamp_bolts: 4x M3 (3.3mm)
+    clamp_bolts: 4x M3 (3.3mm, 30.5x22.5mm pitch)
 - id: XY-006
-  name: Y shaft clamp (standard)
+  name: Y shaft clamp (standard — unified Y_Shaft_Clamp family)
   category: as_built_printed
   qty_as_built: 3
   qty_redesigned: 3
   files:
     source: original/tech2c/stl/Y_Shaft_Clamp.stl
-    cad_sc: cad/as_built/printed_parts/Y_Shaft_Clamp.sc
+    cad_sc: cad/parametric/Y_Shaft_Clamp.sc
+    converted_mesh_sc: cad/as_built/printed_parts/Y_Shaft_Clamp.sc
     datasheet: docs/parts/XY-006.md
-  geometry_type: converted_mesh_sc
+    design_spec: docs/design_specs/Y_Shaft_Clamp.md
+  geometry_type: parametric_sc
   status: active
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  configurations:
+  - Standard
+  - Left_Motor
+  parameters:
+  - name: rod_bore_d
+    expr: 8.20 mm
+    unit: mm
+  - name: collar_wall
+    expr: 2.00 mm
+    unit: mm
+  - name: collar_h
+    expr: 8.00 mm
+    unit: mm
+  - name: flange_w
+    expr: 10.00 mm
+    unit: mm
+  - name: flange_h
+    expr: 5.00 mm
+    unit: mm
+  - name: ear_l_len
+    expr: 17.00 mm
+    unit: mm
+  - name: ear_r_len
+    expr: 17.00 mm
+    unit: mm
+  - name: ear_r_h
+    expr: 5.00 mm
+    unit: mm
+  - name: step_x
+    expr: 7.25 mm
+    unit: mm
+  - name: m5_l_x
+    expr: 11.25 mm
+    unit: mm
+  - name: m5_r_x
+    expr: 11.25 mm
+    unit: mm
+  - name: m5_hole_d
+    expr: 5.20 mm
+    unit: mm
+  - name: shoulder_x_in
+    expr: 4.50 mm
+    unit: mm
+  - name: shoulder_x_out
+    expr: 10.25 mm
+    unit: mm
+  - name: pinch_hw
+    expr: 3.50 mm
+    unit: mm
+  - name: pinch_y
+    expr: 11.00 mm
+    unit: mm
+  - name: slit_w
+    expr: 1.00 mm
+    unit: mm
+  - name: m3_hole_d
+    expr: 3.30 mm
+    unit: mm
+  - name: m3_y
+    expr: 8.00 mm
+    unit: mm
+  - name: m3_z
+    expr: 4.75 mm
+    unit: mm
+  - name: bottom_chamfer
+    expr: 0.50 mm
+    unit: mm
   interfaces:
     mates_with:
     - FRM-2020
     - Y-RODS-8MM
     bore_d_mm: 8.2
     frame_mount: 2x M5 (5.2mm, 22.5mm pitch)
+    config_name: Standard
 - id: XY-007
-  name: Y shaft clamp (left motor side)
+  name: Y shaft clamp (left motor side — unified Y_Shaft_Clamp family)
   category: as_built_printed
   qty_as_built: 1
   qty_redesigned: 1
   files:
     source: original/tech2c/stl/Y_Shaft_Clamp_Left_Motor.stl
-    cad_sc: cad/as_built/printed_parts/Y_Shaft_Clamp_Left_Motor.sc
+    cad_sc: cad/parametric/Y_Shaft_Clamp.sc
+    converted_mesh_sc: cad/as_built/printed_parts/Y_Shaft_Clamp_Left_Motor.sc
     datasheet: docs/parts/XY-007.md
-  geometry_type: converted_mesh_sc
+    design_spec: docs/design_specs/Y_Shaft_Clamp_Left_Motor.md
+  geometry_type: parametric_sc
   status: active
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  configurations:
+  - Standard
+  - Left_Motor
+  parameters:
+  - name: ear_r_len
+    expr: 23.25 mm
+    unit: mm
+  - name: m5_r_x
+    expr: 18.50 mm
+    unit: mm
+  - name: ear_r_h
+    expr: 2.00 mm
+    unit: mm
   interfaces:
     mates_with:
     - FRM-2020
     - XY-001
     - Y-RODS-8MM
     bore_d_mm: 8.2
-    frame_mount: 2x M5 asymmetric 29.75mm pitch
+    frame_mount: 2x M5 asymmetric 29.75mm pitch (-11.25mm / +18.50mm)
+    config_name: Left_Motor
 - id: XY-008
   name: Y endstop mount (Tech2C original)
   category: original_printed
@@ -305,33 +761,134 @@ parts:
   qty_redesigned: 0
   files:
     source: original/tech2c/stl/Y_EndStop.stl
+    cad_sc: cad/parametric/optional/Y_EndStop.sc
     datasheet: docs/parts/XY-008.md
-  geometry_type: mesh_only
+    design_spec: docs/design_specs/Y_EndStop.md
+  geometry_type: parametric_sc
   status: legacy_superseded
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  parameters:
+  - name: rod_d
+    expr: 7.90 mm
+    unit: mm
+  - name: wall_t
+    expr: 2.00 mm
+    unit: mm
+  - name: slot_gap
+    expr: 6.40 mm
+    unit: mm
+  - name: plate_w
+    expr: 24.00 mm
+    unit: mm
+  - name: ear_y_front
+    expr: -5.50 mm
+    unit: mm
+  - name: height
+    expr: 5.00 mm
+    unit: mm
+  - name: switch_pitch
+    expr: 19.00 mm
+    unit: mm
+  - name: hole_d
+    expr: 3.00 mm
+    unit: mm
   interfaces:
-    note: Superseded on physical printer by XY-008-ALT
+    rod_d_mm: 7.9
+    switch_pitch_mm: 19.0
+    note: Superseded on physical printer by XY-008-ALT; native parametric rebuild saved in cad/parametric/optional/
 - id: XY-008-ALT
-  name: EndStopNano 8mm clip-on block (X & Y endstops)
+  name: EndStopNano 8mm clip-on block (X & Y endstops — unified Rod_Endstop_Holder family)
   category: as_built_printed
   qty_as_built: 2
   qty_redesigned: 2
   files:
     source: original/community/EndStopNano_8mm.stl
-    cad_sc: cad/as_built/printed_parts/EndStopNano_8mm.sc
-  geometry_type: converted_mesh_sc
+    cad_sc: cad/parametric/Rod_Endstop_Holder.sc
+    converted_mesh_sc: cad/as_built/printed_parts/EndStopNano_8mm.sc
+    design_spec: docs/design_specs/EndStopNano_8mm.md
+  geometry_type: parametric_sc
   status: active
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream source
-  parameters: []
+  configurations:
+  - EndStopNano_8mm
+  - EndStopNano_10mm
+  - Z_Endstop_12mm
+  parameters:
+  - name: rod_d
+    expr: 8.00 mm
+    unit: mm
+  - name: rod_clearance
+    expr: 0.10 mm
+    unit: mm
+  - name: clip_open_ratio
+    expr: '0.8335'
+    unit: ''
+  - name: rod_to_switch_wall
+    expr: 1.50 mm
+    unit: mm
+  - name: switch_w
+    expr: 13.20 mm
+    unit: mm
+  - name: switch_d
+    expr: 6.20 mm
+    unit: mm
+  - name: switch_h
+    expr: 6.00 mm
+    unit: mm
+  - name: part_height
+    expr: 14.00 mm
+    unit: mm
+  - name: back_wall
+    expr: 2.25 mm
+    unit: mm
+  - name: side_wall_min
+    expr: 2.40 mm
+    unit: mm
+  - name: clip_wall
+    expr: 3.95 mm
+    unit: mm
+  - name: jaw_lead_in
+    expr: 1.20 mm
+    unit: mm
+  - name: front_r
+    expr: 3.00 mm
+    unit: mm
+  - name: back_chamfer
+    expr: 2.00 mm
+    unit: mm
+  - name: back_fillet
+    expr: 1.00 mm
+    unit: mm
+  - name: wire_cav_w
+    expr: 11.00 mm
+    unit: mm
+  - name: pin_slot_w
+    expr: 12.00 mm
+    unit: mm
+  - name: slit_w
+    expr: 2.00 mm
+    unit: mm
+  - name: slit_r
+    expr: 1.00 mm
+    unit: mm
+  - name: arch_r
+    expr: 3.00 mm
+    unit: mm
+  - name: cav_blend_r
+    expr: 1.00 mm
+    unit: mm
+  - name: z_shift
+    expr: 0.00 mm
+    unit: mm
   interfaces:
     mates_with:
     - X-RODS-8MM
     - Y-RODS-8MM
+    - Z-RODS-12MM
     rod_d_mm: 8.0
-    note: X_EndStop_Nano placed at y_rod_x_l + 47mm for [-98, +100]mm clean X travel
+    note: Unified parametric family (8/10/12mm configs); X_EndStop_Nano placed at y_rod_x_l + 47mm for [-98, +100]mm clean X travel; Z_Endstop_12mm config also unifies Z-007-APPROX
 - id: XY-009
   name: X carriage
   category: as_built_printed
@@ -339,13 +896,201 @@ parts:
   qty_redesigned: 1
   files:
     source: original/tech2c/stl/X_Carriage_v1.2.stl
-    cad_sc: cad/as_built/printed_parts/X_Carriage_v1.2.sc
+    cad_sc: cad/parametric/X_Carriage_v1.2.sc
+    converted_mesh_sc: cad/as_built/printed_parts/X_Carriage_v1.2.sc
     datasheet: docs/parts/XY-009.md
-  geometry_type: converted_mesh_sc
+    design_spec: docs/design_specs/X_Carriage_v1.2.md
+  geometry_type: parametric_sc
   status: active
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  parameters:
+  - name: plate_w
+    expr: 56.00 mm
+    unit: mm
+  - name: plate_h
+    expr: 75.00 mm
+    unit: mm
+  - name: base_t
+    expr: 6.00 mm
+    unit: mm
+  - name: corner_r
+    expr: 3.00 mm
+    unit: mm
+  - name: x_rod_pitch
+    expr: 51.50 mm
+    unit: mm
+  - name: bearing_od_d
+    expr: 15.50 mm
+    unit: mm
+  - name: cradle_cz
+    expr: 13.80 mm
+    unit: mm
+  - name: cradle_z_top
+    expr: 12.75 mm
+    unit: mm
+  - name: cradle_l
+    expr: 40.00 mm
+    unit: mm
+  - name: cradle_inner_l
+    expr: 18.00 mm
+    unit: mm
+  - name: cradle_y_out
+    expr: 35.50 mm
+    unit: mm
+  - name: cradle_y_in
+    expr: 16.00 mm
+    unit: mm
+  - name: rod_clamp_pitch_x
+    expr: 30.50 mm
+    unit: mm
+  - name: rod_clamp_y
+    expr: 37.00 mm
+    unit: mm
+  - name: clamp_ear_w
+    expr: 8.00 mm
+    unit: mm
+  - name: clamp_ear_y_max
+    expr: 40.00 mm
+    unit: mm
+  - name: ctr_boss_w
+    expr: 8.00 mm
+    unit: mm
+  - name: ctr_boss_y_in
+    expr: 11.50 mm
+    unit: mm
+  - name: ctr_hole_y
+    expr: 14.50 mm
+    unit: mm
+  - name: toolhead_pitch_x
+    expr: 17.00 mm
+    unit: mm
+  - name: toolhead_pitch_y
+    expr: 19.00 mm
+    unit: mm
+  - name: m3_hole_d
+    expr: 3.30 mm
+    unit: mm
+  - name: m3_tap_d
+    expr: 3.00 mm
+    unit: mm
+  - name: cbore_d
+    expr: 6.50 mm
+    unit: mm
+  - name: e3d_cbore_z
+    expr: 3.50 mm
+    unit: mm
+  - name: ctr_cbore_z
+    expr: 2.50 mm
+    unit: mm
+  - name: belt_clamp_w
+    expr: 6.00 mm
+    unit: mm
+  - name: belt_clamp_h
+    expr: 13.75 mm
+    unit: mm
+  - name: belt_clamp_y
+    expr: 16.00 mm
+    unit: mm
+  - name: clamp_gusset_w
+    expr: 5.00 mm
+    unit: mm
+  - name: belt_clamp_pitch
+    expr: 13.25 mm
+    unit: mm
+  - name: belt_grip_z
+    expr: 13.00 mm
+    unit: mm
+  - name: belt_grip_y1
+    expr: 4.00 mm
+    unit: mm
+  - name: belt_grip_y2
+    expr: 10.50 mm
+    unit: mm
+  - name: clamp_nut_af
+    expr: 5.60 mm
+    unit: mm
+  - name: clamp_nut_z_hi
+    expr: 8.50 mm
+    unit: mm
+  - name: clamp_nut_top_z
+    expr: 10.00 mm
+    unit: mm
+  - name: clamp_bore_z_bot
+    expr: 3.75 mm
+    unit: mm
+  - name: bridge_x1
+    expr: 13.00 mm
+    unit: mm
+  - name: bridge_t
+    expr: 5.00 mm
+    unit: mm
+  - name: bridge_h
+    expr: 16.75 mm
+    unit: mm
+  - name: bridge_y
+    expr: 16.00 mm
+    unit: mm
+  - name: bridge_ch
+    expr: 1.00 mm
+    unit: mm
+  - name: bridge_gusset_w
+    expr: 5.00 mm
+    unit: mm
+  - name: belt_slot_y1
+    expr: 3.50 mm
+    unit: mm
+  - name: belt_slot_y2
+    expr: 10.00 mm
+    unit: mm
+  - name: belt_slot_z1
+    expr: 11.00 mm
+    unit: mm
+  - name: belt_slot_z2
+    expr: 13.50 mm
+    unit: mm
+  - name: ear_cx
+    expr: 32.00 mm
+    unit: mm
+  - name: ear_r
+    expr: 3.50 mm
+    unit: mm
+  - name: ear1_cy
+    expr: -17.75 mm
+    unit: mm
+  - name: ear2_cy
+    expr: 1.25 mm
+    unit: mm
+  - name: pcb_rec_depth
+    expr: 2.00 mm
+    unit: mm
+  - name: pcb_rec1_x
+    expr: 24.00 mm
+    unit: mm
+  - name: pcb_rec1_y1
+    expr: -15.75 mm
+    unit: mm
+  - name: pcb_rec1_y2
+    expr: -0.75 mm
+    unit: mm
+  - name: pcb_rec2_x
+    expr: 21.00 mm
+    unit: mm
+  - name: pcb_rec2_y1
+    expr: 4.75 mm
+    unit: mm
+  - name: pcb_rec2_y2
+    expr: 9.75 mm
+    unit: mm
+  - name: tr_hole_x
+    expr: 24.75 mm
+    unit: mm
+  - name: tr_hole_y
+    expr: 34.50 mm
+    unit: mm
+  - name: bottom_chamfer
+    expr: 0.50 mm
+    unit: mm
   interfaces:
     mates_with:
     - XY-010
@@ -363,13 +1108,42 @@ parts:
   qty_redesigned: 1
   files:
     source: original/tech2c/stl/X_Carriage_beltclamp.stl
-    cad_sc: cad/as_built/printed_parts/X_Carriage_beltclamp.sc
+    cad_sc: cad/parametric/X_Carriage_beltclamp.sc
+    converted_mesh_sc: cad/as_built/printed_parts/X_Carriage_beltclamp.sc
     datasheet: docs/parts/XY-010.md
-  geometry_type: converted_mesh_sc
+    design_spec: docs/design_specs/X_Carriage_beltclamp.md
+  geometry_type: parametric_sc
   status: active
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  parameters:
+  - name: bar_w
+    expr: 6.00 mm
+    unit: mm
+  - name: hole_pitch
+    expr: 13.25 mm
+    unit: mm
+  - name: end_margin
+    expr: 2.75 mm
+    unit: mm
+  - name: bar_t
+    expr: 2.50 mm
+    unit: mm
+  - name: hole_d
+    expr: 3.00 mm
+    unit: mm
+  - name: bottom_chamfer
+    expr: 0.50 mm
+    unit: mm
+  - name: hole_chamfer
+    expr: 0.50 mm
+    unit: mm
+  - name: bar_l
+    expr: 2 * (hole_pitch + end_margin)
+    unit: mm
+  - name: straight_h
+    expr: bar_t - bottom_chamfer
+    unit: mm
   interfaces:
     mates_with:
     - XY-009
@@ -381,17 +1155,52 @@ parts:
   qty_redesigned: 0
   files:
     source: original/tech2c/stl/Dual_bushing_holder.stl
-    cad_sc: archive/unused_cad/Dual_bushing_holder.sc
+    cad_sc: cad/parametric/optional/Dual_bushing_holder.sc
+    converted_mesh_sc: archive/unused_cad/Dual_bushing_holder.sc
     datasheet: docs/parts/XY-011.md
-  geometry_type: converted_mesh_sc
+    design_spec: docs/design_specs/Dual_bushing_holder.md
+  geometry_type: parametric_sc
   status: unused_archived
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  parameters:
+  - name: od
+    expr: 15.00 mm
+    unit: mm
+  - name: id
+    expr: 12.30 mm
+    unit: mm
+  - name: length
+    expr: 40.00 mm
+    unit: mm
+  - name: ear_t
+    expr: 2.00 mm
+    unit: mm
+  - name: ear_span_x
+    expr: 29.00 mm
+    unit: mm
+  - name: hole_x
+    expr: 11.25 mm
+    unit: mm
+  - name: right_hole_pitch
+    expr: 30.50 mm
+    unit: mm
+  - name: hole_d
+    expr: 3.30 mm
+    unit: mm
+  - name: right_ear_flat_h
+    expr: 7.75 mm
+    unit: mm
+  - name: left_ear_tip_h
+    expr: 3.50 mm
+    unit: mm
+  - name: left_ear_root_h
+    expr: 23.00 mm
+    unit: mm
   interfaces:
     od_mm: 15.0
     id_mm: 12.3
-    note: Unused in assembly (X uses 4x LM8UU)
+    note: Unused in assembly (X uses 4x LM8UU); native parametric rebuild saved in cad/parametric/optional/
 - id: Z-001
   name: Z carriage (original — As_Built config)
   category: as_built_printed
@@ -399,13 +1208,69 @@ parts:
   qty_redesigned: 0
   files:
     source: original/tech2c/stl/Z_Carriage_v1.1.stl
-    cad_sc: cad/as_built/printed_parts/Z_Carriage_v1.1.sc
+    cad_sc: cad/parametric/Z_Carriage_v1.1.sc
+    converted_mesh_sc: cad/as_built/printed_parts/Z_Carriage_v1.1.sc
     datasheet: docs/parts/Z-001.md
-  geometry_type: converted_mesh_sc
+    design_spec: docs/design_specs/Z_Carriage_v1.1.md
+  geometry_type: parametric_sc
   status: legacy_installed
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  configurations:
+  - As_Built_STL
+  - Reforged_Symmetric
+  parameters:
+  - name: rod_offset
+    expr: 12.00 mm
+    unit: mm
+  - name: mount_pitch
+    expr: 32.00 mm
+    unit: mm
+  - name: flange_t
+    expr: 5.00 mm
+    unit: mm
+  - name: carriage_L
+    expr: 63.00 mm
+    unit: mm
+  - name: bearing_L
+    expr: 57.40 mm
+    unit: mm
+  - name: bearing_od
+    expr: 21.30 mm
+    unit: mm
+  - name: rod_pass_d
+    expr: 13.00 mm
+    unit: mm
+  - name: ear_r
+    expr: 5.00 mm
+    unit: mm
+  - name: ear_wing_y
+    expr: 12.00 mm
+    unit: mm
+  - name: trough_flat_hw
+    expr: 5.00 mm
+    unit: mm
+  - name: trough_slope_run
+    expr: 3.00 mm
+    unit: mm
+  - name: m5_hole_d
+    expr: 5.30 mm
+    unit: mm
+  - name: m3_hole_d
+    expr: 3.30 mm
+    unit: mm
+  - name: clamp_pitch_x
+    expr: 26.00 mm
+    unit: mm
+  - name: clamp_pitch_y
+    expr: 29.25 mm
+    unit: mm
+  - name: clamp_y_asym
+    expr: -0.125 mm
+    unit: mm
+  - name: bottom_chamfer
+    expr: 0.50 mm
+    unit: mm
   interfaces:
     mates_with:
     - Z-002
@@ -417,6 +1282,7 @@ parts:
     flange_t_mm: 5.0
     axial_length_mm: 63.0
     swappable_module: z_carriage_bearing
+    note: Includes As_Built_STL (-0.125mm Y asymmetry matching Tech2C STL) and Reforged_Symmetric (0.000mm clean symmetric) configs
 - id: Z-002
   name: Z carriage clamp (original — As_Built config)
   category: as_built_printed
@@ -424,13 +1290,66 @@ parts:
   qty_redesigned: 0
   files:
     source: original/tech2c/stl/Z_Carriage_clamp_v1.1.stl
-    cad_sc: cad/as_built/printed_parts/Z_Carriage_clamp_v1.1.sc
+    cad_sc: cad/parametric/Z_Carriage_clamp_v1.1.sc
+    converted_mesh_sc: cad/as_built/printed_parts/Z_Carriage_clamp_v1.1.sc
     datasheet: docs/parts/Z-002.md
-  geometry_type: converted_mesh_sc
+    design_spec: docs/design_specs/Z_Carriage_clamp_v1.1.md
+  geometry_type: parametric_sc
   status: legacy_installed
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  parameters:
+  - name: bearing_od
+    expr: 21.00 mm
+    unit: mm
+  - name: wall_t
+    expr: 3.00 mm
+    unit: mm
+  - name: bolt_pitch
+    expr: 26.00 mm
+    unit: mm
+  - name: ear_margin
+    expr: 3.00 mm
+    unit: mm
+  - name: clamp_h
+    expr: 12.00 mm
+    unit: mm
+  - name: flange_t
+    expr: 5.00 mm
+    unit: mm
+  - name: ear_y
+    expr: 8.00 mm
+    unit: mm
+  - name: bolt_hole_d
+    expr: 3.30 mm
+    unit: mm
+  - name: pocket_inner_x
+    expr: 10.00 mm
+    unit: mm
+  - name: pocket_flat_h
+    expr: 3.00 mm
+    unit: mm
+  - name: r_in
+    expr: bearing_od / 2
+    unit: mm
+  - name: r_out
+    expr: r_in + wall_t
+    unit: mm
+  - name: half_w
+    expr: bolt_pitch / 2 + ear_margin
+    unit: mm
+  - name: ear_dist
+    expr: hypot(half_w, ear_y)
+    unit: mm
+  - name: tang_len
+    expr: sqrt(ear_dist * ear_dist - r_out * r_out)
+    unit: mm
+  - name: tang_x
+    expr: (r_out * r_out * half_w - r_out * ear_y * tang_len) / (ear_dist * ear_dist)
+    unit: mm
+  - name: tang_y
+    expr: (r_out * r_out * ear_y + r_out * half_w * tang_len) / (ear_dist * ear_dist)
+    unit: mm
   interfaces:
     mates_with:
     - Z-001
@@ -608,19 +1527,81 @@ parts:
   qty_redesigned: 1
   files:
     source: original/tech2c/stl/Z_Motor_v1.1.stl
-    cad_sc: cad/as_built/printed_parts/Z_Motor_v1.1.sc
+    cad_sc: cad/parametric/Z_Motor_v1.1.sc
+    converted_mesh_sc: cad/as_built/printed_parts/Z_Motor_v1.1.sc
     datasheet: docs/parts/Z-004.md
-  geometry_type: converted_mesh_sc
+    design_spec: docs/design_specs/Z_Motor_v1.1.md
+  geometry_type: parametric_sc
   status: active
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  parameters:
+  - name: ls_offset
+    expr: 22.50 mm
+    unit: mm
+  - name: rail_w
+    expr: 20.00 mm
+    unit: mm
+  - name: motor_plate_w
+    expr: 44.00 mm
+    unit: mm
+  - name: motor_front_y
+    expr: 21.50 mm
+    unit: mm
+  - name: motor_plate_t
+    expr: 6.00 mm
+    unit: mm
+  - name: rail_flange_t
+    expr: 5.00 mm
+    unit: mm
+  - name: ear_t
+    expr: 5.00 mm
+    unit: mm
+  - name: ear_ext_w
+    expr: 17.50 mm
+    unit: mm
+  - name: ear_bevel
+    expr: 10.00 mm
+    unit: mm
+  - name: gusset_t
+    expr: 5.00 mm
+    unit: mm
+  - name: mount_pitch
+    expr: 65.00 mm
+    unit: mm
+  - name: m5_hole_d
+    expr: 5.30 mm
+    unit: mm
+  - name: motor_pitch
+    expr: 31.00 mm
+    unit: mm
+  - name: pilot_d
+    expr: 22.20 mm
+    unit: mm
+  - name: m3_hole_d
+    expr: 3.30 mm
+    unit: mm
+  - name: slot_mid_w
+    expr: 10.00 mm
+    unit: mm
+  - name: slot_mid_d
+    expr: 6.50 mm
+    unit: mm
+  - name: slot_arc_cx
+    expr: 11.00 mm
+    unit: mm
+  - name: slot_end_d
+    expr: 5.50 mm
+    unit: mm
+  - name: bottom_chamfer
+    expr: 0.50 mm
+    unit: mm
   interfaces:
     mates_with:
     - FRM-2020
     - HW-NEMA17-Z
     leadscrew_offset_from_rear_rail_mm: 22.5
-    frame_mount: 2x M5 (65.0mm pitch)
+    frame_mount: 2x M5 (65.0mm pitch) + rear stepped stadium rail slot (27.5x6.5/5.5mm)
 - id: Z-005
   name: Z leadscrew nut mount
   category: as_built_printed
@@ -628,19 +1609,84 @@ parts:
   qty_redesigned: 1
   files:
     source: original/tech2c/stl/Z_nut_mount_v1.1.stl
-    cad_sc: cad/as_built/printed_parts/Z_nut_mount_v1.1.sc
+    cad_sc: cad/parametric/Z_nut_mount_v1.1.sc
+    converted_mesh_sc: cad/as_built/printed_parts/Z_nut_mount_v1.1.sc
     datasheet: docs/parts/Z-005.md
-  geometry_type: converted_mesh_sc
+    design_spec: docs/design_specs/Z_nut_mount_v1.1.md
+  geometry_type: parametric_sc
   status: active
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  parameters:
+  - name: ls_offset
+    expr: 16.00 mm
+    unit: mm
+  - name: rail_rear_y
+    expr: -9.00 mm
+    unit: mm
+  - name: rail_w
+    expr: 20.00 mm
+    unit: mm
+  - name: body_w
+    expr: 42.00 mm
+    unit: mm
+  - name: base_t
+    expr: 5.00 mm
+    unit: mm
+  - name: nut_shelf_t
+    expr: 4.00 mm
+    unit: mm
+  - name: ear_t
+    expr: 5.00 mm
+    unit: mm
+  - name: ear_w
+    expr: 15.00 mm
+    unit: mm
+  - name: ear_r
+    expr: 3.00 mm
+    unit: mm
+  - name: mount_pitch
+    expr: 27.00 mm
+    unit: mm
+  - name: m5_hole_d
+    expr: 5.30 mm
+    unit: mm
+  - name: nut_flange_d
+    expr: 22.00 mm
+    unit: mm
+  - name: nut_barrel_d
+    expr: 10.30 mm
+    unit: mm
+  - name: nut_bcd
+    expr: 16.00 mm
+    unit: mm
+  - name: m3_hole_d
+    expr: 3.30 mm
+    unit: mm
+  - name: gusset_top_z
+    expr: 9.50 mm
+    unit: mm
+  - name: front_nose_w
+    expr: 10.00 mm
+    unit: mm
+  - name: front_tip_r
+    expr: 3.00 mm
+    unit: mm
+  - name: slot_w
+    expr: 10.00 mm
+    unit: mm
+  - name: slot_d
+    expr: 6.50 mm
+    unit: mm
+  - name: bottom_chamfer
+    expr: 0.50 mm
+    unit: mm
   interfaces:
     mates_with:
     - BED-CROSS-RAIL
     - HW-T8-NUT
     leadscrew_offset_from_cross_rail_mm: 16.0
-    nut_flange_mm: 22.0 OD, 10.2 barrel, 4x M3 on 16.0 BCD
+    nut_flange_mm: 22.0 OD, 10.3 barrel, 4x M3 on 16.0 BCD
     frame_mount: 2x M5 (27.0mm pitch)
 - id: Z-006
   name: Z shaft clamp
@@ -649,13 +1695,75 @@ parts:
   qty_redesigned: 4
   files:
     source: original/tech2c/stl/Z_Shaft_Clamp_v1.2.stl
-    cad_sc: cad/as_built/printed_parts/Z_Shaft_Clamp_v1.2.sc
+    cad_sc: cad/parametric/Z_Shaft_Clamp_v1.2.sc
+    converted_mesh_sc: cad/as_built/printed_parts/Z_Shaft_Clamp_v1.2.sc
     datasheet: docs/parts/Z-006.md
-  geometry_type: converted_mesh_sc
+    design_spec: docs/design_specs/Z_Shaft_Clamp_v1.2.md
+  geometry_type: parametric_sc
   status: active
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  parameters:
+  - name: z_rod_d
+    expr: 12.30 mm
+    unit: mm
+  - name: rod_offset_y
+    expr: 23.75 mm
+    unit: mm
+  - name: rail_w
+    expr: 20.00 mm
+    unit: mm
+  - name: rail_inner_y
+    expr: -22.50 mm
+    unit: mm
+  - name: body_w
+    expr: 18.50 mm
+    unit: mm
+  - name: base_t
+    expr: 5.00 mm
+    unit: mm
+  - name: clamp_h
+    expr: 7.00 mm
+    unit: mm
+  - name: tab_t
+    expr: 5.00 mm
+    unit: mm
+  - name: gusset_size
+    expr: 2.50 mm
+    unit: mm
+  - name: corner_r
+    expr: 5.00 mm
+    unit: mm
+  - name: bottom_chamfer
+    expr: 0.50 mm
+    unit: mm
+  - name: m5_hole_d
+    expr: 5.30 mm
+    unit: mm
+  - name: m3_hole_d
+    expr: 3.30 mm
+    unit: mm
+  - name: slit_w
+    expr: 1.75 mm
+    unit: mm
+  - name: slit_x_inner
+    expr: 2.50 mm
+    unit: mm
+  - name: cross_slit_w
+    expr: 1.00 mm
+    unit: mm
+  - name: head_pocket_d
+    expr: 1.50 mm
+    unit: mm
+  - name: head_pocket_l
+    expr: 7.00 mm
+    unit: mm
+  - name: window_w
+    expr: 10.00 mm
+    unit: mm
+  - name: window_h
+    expr: 6.50 mm
+    unit: mm
   interfaces:
     mates_with:
     - FRM-2020
@@ -669,14 +1777,102 @@ parts:
   qty_redesigned: 0
   files:
     source: original/tech2c/stl/Z_EndStop_v1.2.stl
+    cad_sc: cad/parametric/optional/Z_EndStop_v1.2.sc
     datasheet: docs/parts/Z-007.md
-  geometry_type: mesh_only
+    design_spec: docs/design_specs/Z_EndStop_v1.2.md
+  geometry_type: parametric_sc
   status: legacy_superseded
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  parameters:
+  - name: plate_x_min
+    expr: -35.00 mm
+    unit: mm
+  - name: plate_x_max
+    expr: 5.00 mm
+    unit: mm
+  - name: plate_w_y
+    expr: 16.00 mm
+    unit: mm
+  - name: base_t
+    expr: 5.00 mm
+    unit: mm
+  - name: corner_r
+    expr: 3.00 mm
+    unit: mm
+  - name: bottom_chamfer
+    expr: 0.25 mm
+    unit: mm
+  - name: z_rod_d
+    expr: 12.00 mm
+    unit: mm
+  - name: collar_wall
+    expr: 5.00 mm
+    unit: mm
+  - name: collar_cx
+    expr: -6.00 mm
+    unit: mm
+  - name: collar_cz
+    expr: 11.00 mm
+    unit: mm
+  - name: collar_t_y
+    expr: 10.00 mm
+    unit: mm
+  - name: split_w
+    expr: 3.00 mm
+    unit: mm
+  - name: jaw_t
+    expr: 2.50 mm
+    unit: mm
+  - name: clamp_bolt_d
+    expr: 3.00 mm
+    unit: mm
+  - name: clamp_bolt_z
+    expr: 19.50 mm
+    unit: mm
+  - name: clamp_pocket_w
+    expr: 5.75 mm
+    unit: mm
+  - name: clamp_pocket_z
+    expr: 16.00 mm
+    unit: mm
+  - name: switch_hole1_x
+    expr: -33.00 mm
+    unit: mm
+  - name: switch_hole_pitch
+    expr: 19.00 mm
+    unit: mm
+  - name: switch_hole_y
+    expr: 6.00 mm
+    unit: mm
+  - name: switch_hole_d
+    expr: 3.00 mm
+    unit: mm
+  - name: pcb_rec_depth
+    expr: 2.00 mm
+    unit: mm
+  - name: left_rec_x1
+    expr: -31.00 mm
+    unit: mm
+  - name: left_rec_x2
+    expr: -16.00 mm
+    unit: mm
+  - name: left_rec_w_y
+    expr: 4.00 mm
+    unit: mm
+  - name: right_rec_x1
+    expr: -10.50 mm
+    unit: mm
+  - name: right_rec_x2
+    expr: -5.50 mm
+    unit: mm
+  - name: right_rec_w_y
+    expr: 12.00 mm
+    unit: mm
   interfaces:
-    note: Not installed; physical printer uses Z-007-APPROX
+    z_rod_d_mm: 12.0
+    switch_pitch_mm: 19.0
+    note: Not installed; physical printer uses Z-007-APPROX; native parametric rebuild saved in cad/parametric/optional/
 - id: Z-007-APPROX
   name: Z endstop microswitch holder (parametric remodel)
   category: as_built_printed
@@ -774,13 +1970,74 @@ parts:
   qty_redesigned: 0
   files:
     source: original/tech2c/stl/Z_EndStop_Adjust_v1.1.stl
+    cad_sc: cad/parametric/optional/Z_EndStop_Adjust_v1.1.sc
     datasheet: docs/parts/Z-008.md
-  geometry_type: mesh_only
+    design_spec: docs/design_specs/Z_EndStop_Adjust_v1.1.md
+  geometry_type: parametric_sc
   status: optional_not_installed
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
-  interfaces: {}
+  parameters:
+  - name: origin_x
+    expr: -7.75 mm
+    unit: mm
+  - name: origin_y
+    expr: -10.25 mm
+    unit: mm
+  - name: height
+    expr: 20.00 mm
+    unit: mm
+  - name: flange_t
+    expr: 5.00 mm
+    unit: mm
+  - name: flange_l
+    expr: 15.00 mm
+    unit: mm
+  - name: total_w
+    expr: 20.00 mm
+    unit: mm
+  - name: boss_w
+    expr: 8.00 mm
+    unit: mm
+  - name: boss_d
+    expr: 8.00 mm
+    unit: mm
+  - name: corner_ch
+    expr: 5.00 mm
+    unit: mm
+  - name: bottom_bevel_h
+    expr: 5.00 mm
+    unit: mm
+  - name: m5_hole_d
+    expr: 5.30 mm
+    unit: mm
+  - name: m5_y_offset
+    expr: 10.00 mm
+    unit: mm
+  - name: m5_z
+    expr: 10.00 mm
+    unit: mm
+  - name: m3_hole_d
+    expr: 3.00 mm
+    unit: mm
+  - name: m3_y_from_front
+    expr: 3.00 mm
+    unit: mm
+  - name: m3_z
+    expr: 12.50 mm
+    unit: mm
+  - name: nut_af
+    expr: 5.75 mm
+    unit: mm
+  - name: nut_t
+    expr: 2.50 mm
+    unit: mm
+  interfaces:
+    mates_with:
+    - BED-RAILS
+    frame_mount: 1x M5 (5.30mm)
+    adjust_screw: 1x M3 (3.00mm) + side-entry hex nut trap (5.75mm AF x 2.50mm)
+    note: Native parametric rebuild saved in cad/parametric/optional/
 - id: BED-001
   name: Bed support bracket
   category: as_built_printed
@@ -788,13 +2045,63 @@ parts:
   qty_redesigned: 4
   files:
     source: original/tech2c/stl/Bed_Support_v1.1.stl
-    cad_sc: cad/as_built/printed_parts/Bed_Support_v1.1.sc
+    cad_sc: cad/parametric/Bed_Support_v1.1.sc
+    converted_mesh_sc: cad/as_built/printed_parts/Bed_Support_v1.1.sc
     datasheet: docs/parts/BED-001.md
-  geometry_type: converted_mesh_sc
+    design_spec: docs/design_specs/Bed_Support_v1.1.md
+  geometry_type: parametric_sc
   status: active
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  parameters:
+  - name: bed_arm_len
+    expr: 15.00 mm
+    unit: mm
+  - name: slot_arm_len
+    expr: 25.00 mm
+    unit: mm
+  - name: total_y
+    expr: 25.00 mm
+    unit: mm
+  - name: part_h
+    expr: 10.00 mm
+    unit: mm
+  - name: spine_t
+    expr: 5.00 mm
+    unit: mm
+  - name: bed_arm_t
+    expr: 4.50 mm
+    unit: mm
+  - name: slot_arm_t
+    expr: 5.00 mm
+    unit: mm
+  - name: bend_r
+    expr: 3.00 mm
+    unit: mm
+  - name: end_r
+    expr: 3.00 mm
+    unit: mm
+  - name: m5_y
+    expr: 15.00 mm
+    unit: mm
+  - name: m5_hole_d
+    expr: 5.30 mm
+    unit: mm
+  - name: m3_x
+    expr: -11.50 mm
+    unit: mm
+  - name: m3_hole_d
+    expr: 3.30 mm
+    unit: mm
+  - name: slot_x
+    expr: 15.00 mm
+    unit: mm
+  - name: slot_w
+    expr: 5.50 mm
+    unit: mm
+  - name: slot_floor_z
+    expr: 2.50 mm
+    unit: mm
   interfaces:
     mates_with:
     - BED-RAILS
@@ -808,17 +2115,46 @@ parts:
   qty_redesigned: 8
   files:
     source: original/community/3-way-2020.stl
-    cad_sc: cad/as_built/printed_parts/3-way-2020.sc
-  geometry_type: converted_mesh_sc
+    cad_sc: cad/parametric/3-way-2020.sc
+    converted_mesh_sc: cad/as_built/printed_parts/3-way-2020.sc
+    design_spec: docs/design_specs/3-way-2020.md
+  geometry_type: parametric_sc
   status: active
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream source
-  parameters: []
+  parameters:
+  - name: ext_size
+    expr: 20.00 mm
+    unit: mm
+  - name: wall_t
+    expr: 5.00 mm
+    unit: mm
+  - name: arm_len
+    expr: 50.00 mm
+    unit: mm
+  - name: m5_hole_d
+    expr: 5.50 mm
+    unit: mm
+  - name: center_hole_d
+    expr: 6.50 mm
+    unit: mm
+  - name: hole_offset_far
+    expr: 38.00 mm
+    unit: mm
+  - name: rib_w
+    expr: 6.00 mm
+    unit: mm
+  - name: rib_h
+    expr: 5.00 mm
+    unit: mm
+  - name: rib_hole_clr
+    expr: 3.50 mm
+    unit: mm
   interfaces:
     mates_with:
     - FRM-2020
     envelope_mm: 55x55x55 (5mm outer wrap)
-    fasteners: 2x M5x10 per corner (10mm & 38mm offsets)
+    fasteners: 6x M5 clearance (Ø5.50mm at 10mm & 38mm offsets) + 1x Ø6.50mm Z-post center access hole
 - id: FRM-BRK-BED
   name: 2020 bed corner bracket (M4)
   category: as_built_printed
@@ -826,16 +2162,63 @@ parts:
   qty_redesigned: 4
   files:
     source: original/community/2020-extrusion-corner-bracket-guides-rotated_M4.stl
-    cad_sc: cad/as_built/printed_parts/Bed_Corner_Bracket_M4.sc
-  geometry_type: converted_mesh_sc
+    cad_sc: cad/parametric/Bed_Corner_Bracket_M4.sc
+    converted_mesh_sc: cad/as_built/printed_parts/Bed_Corner_Bracket_M4.sc
+    design_spec: docs/design_specs/2020-extrusion-corner-bracket-guides-rotated_M4.md
+  geometry_type: parametric_sc
   status: active
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream source
-  parameters: []
+  parameters:
+  - name: leg_len
+    expr: 18.00 mm
+    unit: mm
+  - name: bracket_w
+    expr: 18.00 mm
+    unit: mm
+  - name: flange_t
+    expr: 4.00 mm
+    unit: mm
+  - name: side_wall_t
+    expr: 3.00 mm
+    unit: mm
+  - name: end_flat
+    expr: 2.50 mm
+    unit: mm
+  - name: end_bevel_y
+    expr: 0.50 mm
+    unit: mm
+  - name: guide_w
+    expr: 4.70 mm
+    unit: mm
+  - name: guide_depth
+    expr: 1.00 mm
+    unit: mm
+  - name: guide_tip_setback
+    expr: 1.00 mm
+    unit: mm
+  - name: guide_nose
+    expr: 2.00 mm
+    unit: mm
+  - name: hole_offset
+    expr: 12.50 mm
+    unit: mm
+  - name: bolt_d
+    expr: 4.40 mm
+    unit: mm
+  - name: bevel_x0
+    expr: leg_len - guide_tip_setback * end_bevel_y / (guide_depth + end_bevel_y)
+    unit: mm
+  - name: recess_w
+    expr: bracket_w - 2 * side_wall_t
+    unit: mm
   interfaces:
     mates_with:
     - BED-RAILS
-    note: Minor coplanar tangent STL noise (0.055mm³) vs bed side rail
+    hole_offset_mm: 12.5
+    bolt_d_mm: 4.4
+    guide_w_mm: 4.7
+    note: Rebuilt natively in de-rotated upright orientation matching assembly; eliminates 0.055mm³ faceted STL noise
 - id: HE-001
   name: E3D hotend mount
   category: as_built_printed
@@ -843,21 +2226,168 @@ parts:
   qty_redesigned: 1
   files:
     source: original/tech2c/stl/E3D_mount_v1.1.stl
-    cad_sc: cad/as_built/printed_parts/E3D_mount_v1.1.sc
+    cad_sc: cad/parametric/E3D_mount_v1.1.sc
+    converted_mesh_sc: cad/as_built/printed_parts/E3D_mount_v1.1.sc
     datasheet: docs/parts/HE-001.md
-  geometry_type: converted_mesh_sc
+    design_spec: docs/design_specs/E3D_mount_v1.1.md
+  geometry_type: parametric_sc
   status: active
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  parameters:
+  - name: base_w
+    expr: 45.00 mm
+    unit: mm
+  - name: base_h
+    expr: 45.00 mm
+    unit: mm
+  - name: base_t
+    expr: 7.00 mm
+    unit: mm
+  - name: base_r
+    expr: 4.00 mm
+    unit: mm
+  - name: br_tab_w
+    expr: 8.00 mm
+    unit: mm
+  - name: br_tab_ext
+    expr: 8.00 mm
+    unit: mm
+  - name: br_tab_r
+    expr: 1.00 mm
+    unit: mm
+  - name: fan_arm_x
+    expr: -5.75 mm
+    unit: mm
+  - name: fan_arm_w
+    expr: 9.00 mm
+    unit: mm
+  - name: fan_hole_y
+    expr: 49.50 mm
+    unit: mm
+  - name: fan_hole_d
+    expr: 4.50 mm
+    unit: mm
+  - name: arm_slot_x1
+    expr: -8.50 mm
+    unit: mm
+  - name: arm_slot_w
+    expr: 2.00 mm
+    unit: mm
+  - name: arm_slot_y1
+    expr: 43.00 mm
+    unit: mm
+  - name: arm_slot_h
+    expr: 3.00 mm
+    unit: mm
+  - name: mount_pitch_x
+    expr: 17.00 mm
+    unit: mm
+  - name: mount_pitch_y
+    expr: 19.00 mm
+    unit: mm
+  - name: m3_hole_d
+    expr: 3.30 mm
+    unit: mm
+  - name: hex_af
+    expr: 5.60 mm
+    unit: mm
+  - name: hex_floor_z
+    expr: 3.00 mm
+    unit: mm
+  - name: duct_hole_x
+    expr: 13.50 mm
+    unit: mm
+  - name: duct_hole_y
+    expr: -18.50 mm
+    unit: mm
+  - name: duct_hole_d
+    expr: 2.90 mm
+    unit: mm
+  - name: tower_y_w
+    expr: 12.00 mm
+    unit: mm
+  - name: tower_top_w
+    expr: 38.00 mm
+    unit: mm
+  - name: tower_r
+    expr: 2.50 mm
+    unit: mm
+  - name: tower_taper_z
+    expr: 27.00 mm
+    unit: mm
+  - name: tower_top_z
+    expr: 32.50 mm
+    unit: mm
+  - name: window_w
+    expr: 19.50 mm
+    unit: mm
+  - name: window_z_top
+    expr: 22.20 mm
+    unit: mm
+  - name: groove_cz
+    expr: 33.00 mm
+    unit: mm
+  - name: groove_outer_d
+    expr: 16.20 mm
+    unit: mm
+  - name: groove_neck_d
+    expr: 12.20 mm
+    unit: mm
+  - name: neck_y_lo
+    expr: -3.00 mm
+    unit: mm
+  - name: neck_y_hi
+    expr: 2.00 mm
+    unit: mm
+  - name: clamp_pitch
+    expr: 26.00 mm
+    unit: mm
+  - name: clamp_bore_z_bot
+    expr: 18.50 mm
+    unit: mm
+  - name: clamp_nut_w
+    expr: 6.00 mm
+    unit: mm
+  - name: clamp_nut_z_lo
+    expr: 24.50 mm
+    unit: mm
+  - name: clamp_nut_h
+    expr: 3.00 mm
+    unit: mm
+  - name: sensor_y1
+    expr: -25.375 mm
+    unit: mm
+  - name: sensor_y2
+    expr: -18.025 mm
+    unit: mm
+  - name: sensor_z
+    expr: 3.75 mm
+    unit: mm
+  - name: sensor_bore_x0
+    expr: 16.50 mm
+    unit: mm
+  - name: sensor_nut_x1
+    expr: 17.50 mm
+    unit: mm
+  - name: sensor_nut_w
+    expr: 2.60 mm
+    unit: mm
+  - name: sensor_nut_af
+    expr: 5.75 mm
+    unit: mm
+  - name: bottom_chamfer
+    expr: 0.50 mm
+    unit: mm
   interfaces:
     mates_with:
     - XY-009
     - HE-002
     - HW-E3D-V6
     - HW-FAN-5015
-    toolhead_pattern: 4x M3 on 17.0x19.0mm
-    groove_mount_mm: 16.2 / 12.2
+    toolhead_pattern: 4x M3 on 17.0x19.0mm (5.60mm AF hex nut traps)
+    groove_mount_mm: 16.2 / 12.2 (Z=33.0mm)
+    clamp_bolts: 2x M3 at 26.0mm pitch with 6.0mm slide-in nut slots + 45° bridges
     swappable_module: hotend
 - id: HE-002
   name: E3D groove clamp
@@ -866,18 +2396,62 @@ parts:
   qty_redesigned: 1
   files:
     source: original/tech2c/stl/E3D_clamp.stl
-    cad_sc: cad/as_built/printed_parts/E3D_clamp.sc
+    cad_sc: cad/parametric/E3D_clamp.sc
+    converted_mesh_sc: cad/as_built/printed_parts/E3D_clamp.sc
     datasheet: docs/parts/HE-002.md
-  geometry_type: converted_mesh_sc
+    design_spec: docs/design_specs/E3D_clamp.md
+  geometry_type: parametric_sc
   status: active
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  parameters:
+  - name: clamp_l
+    expr: 38.00 mm
+    unit: mm
+  - name: clamp_w
+    expr: 12.00 mm
+    unit: mm
+  - name: clamp_h
+    expr: 11.75 mm
+    unit: mm
+  - name: corner_r
+    expr: 2.45 mm
+    unit: mm
+  - name: groove_cz
+    expr: 12.00 mm
+    unit: mm
+  - name: groove_outer_d
+    expr: 16.20 mm
+    unit: mm
+  - name: groove_neck_d
+    expr: 12.20 mm
+    unit: mm
+  - name: neck_y_lo
+    expr: -3.00 mm
+    unit: mm
+  - name: neck_y_hi
+    expr: 2.00 mm
+    unit: mm
+  - name: bolt_pitch
+    expr: 26.00 mm
+    unit: mm
+  - name: bolt_hole_d
+    expr: 3.00 mm
+    unit: mm
+  - name: cbore_d
+    expr: 6.50 mm
+    unit: mm
+  - name: cbore_depth
+    expr: 3.25 mm
+    unit: mm
+  - name: bottom_chamfer
+    expr: 0.50 mm
+    unit: mm
   interfaces:
     mates_with:
     - HE-001
     - HW-E3D-V6
-    bolts: 2x M3x16 at 26.0mm pitch
+    bolts: 2x M3x16 at 26.0mm pitch (Ø6.5mm counterbore + 45° printable cone to Ø3.0mm)
     groove_mount_mm: 16.2 / 12.2
     swappable_module: hotend
 - id: HE-003
@@ -887,15 +2461,66 @@ parts:
   qty_redesigned: 0
   files:
     source: original/tech2c/stl/E3D_sensor_mount_v1.2.stl
+    cad_sc: cad/parametric/optional/E3D_sensor_mount_v1.2.sc
     datasheet: docs/parts/HE-003.md
-  geometry_type: mesh_only
+    design_spec: docs/design_specs/E3D_sensor_mount_v1.2.md
+  geometry_type: parametric_sc
   status: optional_not_installed
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  parameters:
+  - name: probe_d
+    expr: 12.30 mm
+    unit: mm
+  - name: collar_wall
+    expr: 2.00 mm
+    unit: mm
+  - name: height
+    expr: 13.00 mm
+    unit: mm
+  - name: tab_x_right
+    expr: -0.50 mm
+    unit: mm
+  - name: tab_t
+    expr: 5.00 mm
+    unit: mm
+  - name: tab_y_max
+    expr: 23.00 mm
+    unit: mm
+  - name: step_y
+    expr: 16.00 mm
+    unit: mm
+  - name: step_w
+    expr: 2.00 mm
+    unit: mm
+  - name: left_join_y
+    expr: -1.48 mm
+    unit: mm
+  - name: inner_fillet_r
+    expr: 1.00 mm
+    unit: mm
+  - name: hole_y
+    expr: 19.25 mm
+    unit: mm
+  - name: hole1_z
+    expr: 3.00 mm
+    unit: mm
+  - name: hole2_z
+    expr: 10.35 mm
+    unit: mm
+  - name: hole_d
+    expr: 3.30 mm
+    unit: mm
+  - name: bottom_chamfer
+    expr: 0.50 mm
+    unit: mm
   interfaces:
+    mates_with:
+    - HE-001
     bore_d_mm: 12.3
+    bolts: 2x M3 (3.30mm at Z=3.00 & 10.35mm, Y=19.25mm)
     swappable_module: bed_probe
+    note: Native parametric rebuild saved in cad/parametric/optional/
 - id: HE-004
   name: Part-cooling fan duct (not installed)
   category: original_printed
@@ -903,31 +2528,237 @@ parts:
   qty_redesigned: 0
   files:
     source: original/tech2c/stl/Fan_Duct_v1.2.stl
+    cad_sc: cad/parametric/optional/Fan_Duct_v1.2.sc
     datasheet: docs/parts/HE-004.md
-  geometry_type: mesh_only
+    design_spec: docs/design_specs/Fan_Duct_v1.2.md
+  geometry_type: parametric_sc
   status: optional_not_installed
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  parameters:
+  - name: duct_w
+    expr: 19.00 mm
+    unit: mm
+  - name: wall_t
+    expr: 0.70 mm
+    unit: mm
+  - name: intake_y_max
+    expr: 17.50 mm
+    unit: mm
+  - name: intake_h
+    expr: 14.80 mm
+    unit: mm
+  - name: ramp_y_hi
+    expr: 7.50 mm
+    unit: mm
+  - name: trunk_h
+    expr: 9.80 mm
+    unit: mm
+  - name: nozzle_y0
+    expr: -35.0054 mm
+    unit: mm
+  - name: nozzle_h
+    expr: 11.80 mm
+    unit: mm
+  - name: nozzle_ang
+    expr: 25 deg
+    unit: mm
+  - name: nozzle_slot_w
+    expr: 2.60 mm
+    unit: mm
+  - name: elbow_r
+    expr: 10.00 mm
+    unit: mm
+  - name: bevel_dx
+    expr: 0.80 mm
+    unit: mm
+  - name: bevel_dz
+    expr: 1.60 mm
+    unit: mm
+  - name: ear_pitch_x
+    expr: 27.00 mm
+    unit: mm
+  - name: ear_cy
+    expr: -4.00 mm
+    unit: mm
+  - name: ear_r
+    expr: 3.50 mm
+    unit: mm
+  - name: ear_h
+    expr: 5.00 mm
+    unit: mm
+  - name: ear_hole_d
+    expr: 3.00 mm
+    unit: mm
+  - name: hole_chamfer
+    expr: 0.50 mm
+    unit: mm
   interfaces:
     mates_with:
     - HE-001
     - HW-FAN-5015
+    mounts: 2x M3 ears at X=±13.50, Y=-4.00mm (27.0mm pitch)
+    note: Native parametric rebuild saved in cad/parametric/optional/
 - id: HE-005
-  name: Bowden motor mount (Tech2C original — NON-WATERTIGHT)
+  name: Bowden motor mount (Tech2C original — repaired watertight parametric)
   category: original_printed
   qty_as_built: 0
   qty_redesigned: 0
   files:
     source: original/tech2c/stl/Bowden_Motor_v1.1.stl
+    cad_sc: cad/parametric/optional/Bowden_Motor_v1.1.sc
     datasheet: docs/parts/HE-005.md
-  geometry_type: mesh_only
+    design_spec: docs/design_specs/Bowden_Motor_v1.1.md
+  geometry_type: parametric_sc
   status: legacy_superseded
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  parameters:
+  - name: origin_x
+    expr: 100.00 mm
+    unit: mm
+  - name: origin_y
+    expr: 102.50 mm
+    unit: mm
+  - name: flange_w
+    expr: 62.00 mm
+    unit: mm
+  - name: flange_t
+    expr: 5.00 mm
+    unit: mm
+  - name: flange_h
+    expr: 15.00 mm
+    unit: mm
+  - name: flange_corner_r
+    expr: 5.00 mm
+    unit: mm
+  - name: m5_pitch
+    expr: 52.00 mm
+    unit: mm
+  - name: m5_z
+    expr: 8.00 mm
+    unit: mm
+  - name: m5_hole_d
+    expr: 5.30 mm
+    unit: mm
+  - name: motor_plate_w
+    expr: 42.00 mm
+    unit: mm
+  - name: base_t
+    expr: 6.00 mm
+    unit: mm
+  - name: rear_step_t
+    expr: 3.40 mm
+    unit: mm
+  - name: rear_corner_ch
+    expr: 5.00 mm
+    unit: mm
+  - name: motor_pitch
+    expr: 31.00 mm
+    unit: mm
+  - name: m3_hole_d
+    expr: 3.30 mm
+    unit: mm
+  - name: pilot_d
+    expr: 22.30 mm
+    unit: mm
+  - name: cutout_hw
+    expr: 6.854 mm
+    unit: mm
+  - name: left_cutout_y_bend
+    expr: 12.00 mm
+    unit: mm
+  - name: left_cutout_rear_x
+    expr: -8.875 mm
+    unit: mm
+  - name: housing_h
+    expr: 16.00 mm
+    unit: mm
+  - name: fil_y
+    expr: 4.75 mm
+    unit: mm
+  - name: fil_z
+    expr: 8.50 mm
+    unit: mm
+  - name: coupler_bore_d
+    expr: 9.50 mm
+    unit: mm
+  - name: coupler_depth
+    expr: 6.50 mm
+    unit: mm
+  - name: ptfe_bore_d
+    expr: 4.40 mm
+    unit: mm
+  - name: ptfe_x_in
+    expr: 6.70 mm
+    unit: mm
+  - name: filament_bore_d
+    expr: 2.50 mm
+    unit: mm
+  - name: front_fillet_r
+    expr: 4.00 mm
+    unit: mm
+  - name: top_front_r
+    expr: 5.00 mm
+    unit: mm
+  - name: right_y_back
+    expr: 18.50 mm
+    unit: mm
+  - name: left_step_y
+    expr: 10.75 mm
+    unit: mm
+  - name: left_ear_y
+    expr: 18.75 mm
+    unit: mm
+  - name: left_ear_x_in
+    expr: -12.60 mm
+    unit: mm
+  - name: left_ear_inner_ch
+    expr: 2.12 mm
+    unit: mm
+  - name: left_ramp_z0
+    expr: 5.40 mm
+    unit: mm
+  - name: tension_x
+    expr: 10.62 mm
+    unit: mm
+  - name: tension_nut_af
+    expr: 5.75 mm
+    unit: mm
+  - name: tension_nut_t
+    expr: 2.75 mm
+    unit: mm
+  - name: tension_nut_y1
+    expr: 13.95 mm
+    unit: mm
+  - name: nose_tip_x
+    expr: 3.344 mm
+    unit: mm
+  - name: nose_tip_y
+    expr: 2.881 mm
+    unit: mm
+  - name: nose_mid_x
+    expr: 5.125 mm
+    unit: mm
+  - name: nose_mid_y
+    expr: 6.625 mm
+    unit: mm
+  - name: nose_front_x
+    expr: 17.22 mm
+    unit: mm
+  - name: bottom_chamfer
+    expr: 0.40 mm
+    unit: mm
   interfaces:
-    note: Non-watertight STL; superseded by HE-005-ALT
+    mates_with:
+    - FRM-2020
+    - HW-NEMA17
+    - HE-006
+    - HE-007
+    frame_mount: 2x M5 (5.30mm, 52.0mm pitch)
+    motor_pattern: NEMA 17 31.0x31.0mm (4x Ø3.30mm) + Ø22.30mm pilot
+    coupler_ports: 2x clean smooth Ø9.50mm PC4-M10 tap bores (replaces fragile non-manifold STL threads; configurable to M6/M10)
+    note: Watertight single-solid parametric repair of non-watertight source STL (eliminates 4 non-manifold edges, 4 overlapping shells, and stray 3.41mm³ artifact); superseded on physical printer by HE-005-ALT
 - id: HE-005-ALT
   name: 2020 Bowden extruder motor mount (as-built pink)
   category: as_built_printed
@@ -935,18 +2766,84 @@ parts:
   qty_redesigned: 1
   files:
     source: original/community/2020_Extruder_Motor_Mount.stl
-    cad_sc: cad/as_built/printed_parts/2020_Extruder_Motor_Mount.sc
-  geometry_type: converted_mesh_sc
+    cad_sc: cad/parametric/2020_Extruder_Motor_Mount.sc
+    converted_mesh_sc: cad/as_built/printed_parts/2020_Extruder_Motor_Mount.sc
+    design_spec: docs/design_specs/2020_Extruder_Motor_Mount.md
+  geometry_type: parametric_sc
   status: active
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream source
-  parameters: []
+  parameters:
+  - name: total_w
+    expr: 86.00 mm
+    unit: mm
+  - name: flange_d
+    expr: 20.00 mm
+    unit: mm
+  - name: flange_t
+    expr: 3.00 mm
+    unit: mm
+  - name: back_y
+    expr: 2.00 mm
+    unit: mm
+  - name: front_y
+    expr: -39.00 mm
+    unit: mm
+  - name: plate_h
+    expr: 42.00 mm
+    unit: mm
+  - name: wall_t
+    expr: 1.50 mm
+    unit: mm
+  - name: motor_box_w
+    expr: 46.00 mm
+    unit: mm
+  - name: ear_r
+    expr: 5.00 mm
+    unit: mm
+  - name: corner_r
+    expr: 0.75 mm
+    unit: mm
+  - name: notch_w
+    expr: 18.00 mm
+    unit: mm
+  - name: notch_y
+    expr: -26.00 mm
+    unit: mm
+  - name: mount_pitch
+    expr: 66.00 mm
+    unit: mm
+  - name: m5_y
+    expr: -8.00 mm
+    unit: mm
+  - name: m5_hole_d
+    expr: 5.20 mm
+    unit: mm
+  - name: motor_cz
+    expr: 21.50 mm
+    unit: mm
+  - name: motor_pitch
+    expr: 31.00 mm
+    unit: mm
+  - name: pilot_d
+    expr: 23.00 mm
+    unit: mm
+  - name: m3_hole_d
+    expr: 3.0755 mm
+    unit: mm
+  - name: bottom_chamfer
+    expr: 0.50 mm
+    unit: mm
+  - name: inner_r
+    expr: 0.50 mm
+    unit: mm
   interfaces:
     mates_with:
     - FRM-2020
     - HW-NEMA17-E
     - HW-MK8
-    frame_mount: 2x M5x8 on rear-right column +X face
+    frame_mount: 2x M5x8 on rear-right column +X face (66.0mm pitch)
+    motor_pattern: NEMA 17 31x31mm (Ø3.08mm toroidal throat), Ø23.0mm pilot at Z=21.5mm
     swappable_module: extruder
 - id: HE-006
   name: Bowden idler (Tech2C original)
@@ -955,13 +2852,123 @@ parts:
   qty_redesigned: 0
   files:
     source: original/tech2c/stl/Bowden_Idler.stl
+    cad_sc: cad/parametric/optional/Bowden_Idler.sc
     datasheet: docs/parts/HE-006.md
-  geometry_type: mesh_only
+    design_spec: docs/design_specs/Bowden_Idler.md
+  geometry_type: parametric_sc
   status: legacy_superseded
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
-  interfaces: {}
+  parameters:
+  - name: origin_x
+    expr: 54.257130 mm
+    unit: mm
+  - name: origin_y
+    expr: 32.314472 mm
+    unit: mm
+  - name: arm_w
+    expr: 12.60 mm
+    unit: mm
+  - name: arm_l
+    expr: 39.25 mm
+    unit: mm
+  - name: tongue_t
+    expr: 2.25 mm
+    unit: mm
+  - name: clevis_y_front
+    expr: 14.25 mm
+    unit: mm
+  - name: clevis_y_back
+    expr: 22.25 mm
+    unit: mm
+  - name: axle_z
+    expr: 11.00 mm
+    unit: mm
+  - name: ear_r
+    expr: 4.00 mm
+    unit: mm
+  - name: left_ear_t
+    expr: 2.20 mm
+    unit: mm
+  - name: bearing_slot_w
+    expr: 4.80 mm
+    unit: mm
+  - name: right_ear_t
+    expr: 3.00 mm
+    unit: mm
+  - name: washer_t
+    expr: 0.40 mm
+    unit: mm
+  - name: washer_od
+    expr: 4.90 mm
+    unit: mm
+  - name: washer_id
+    expr: 3.30 mm
+    unit: mm
+  - name: axle_bore_d
+    expr: 2.75 mm
+    unit: mm
+  - name: cradle_r
+    expr: 7.717 mm
+    unit: mm
+  - name: cradle_z_top
+    expr: 8.00 mm
+    unit: mm
+  - name: rear_h
+    expr: 9.233 mm
+    unit: mm
+  - name: rear_top_bevel
+    expr: 3.00 mm
+    unit: mm
+  - name: rear_bot_bevel
+    expr: 5.00 mm
+    unit: mm
+  - name: rear_step_y
+    expr: 30.55 mm
+    unit: mm
+  - name: rear_cut_x
+    expr: 8.00 mm
+    unit: mm
+  - name: rear_cut_z_lo
+    expr: 0.875 mm
+    unit: mm
+  - name: rear_bevel_sum
+    expr: 12.048 mm
+    unit: mm
+  - name: rear_corner_c
+    expr: 48.584 mm
+    unit: mm
+  - name: pivot_y
+    expr: 33.75 mm
+    unit: mm
+  - name: pivot_z
+    expr: 5.50 mm
+    unit: mm
+  - name: pivot_d
+    expr: 3.30 mm
+    unit: mm
+  - name: slot_cx
+    expr: 5.10 mm
+    unit: mm
+  - name: slot_y1
+    expr: 6.875 mm
+    unit: mm
+  - name: slot_y2
+    expr: 8.375 mm
+    unit: mm
+  - name: slot_w
+    expr: 3.30 mm
+    unit: mm
+  - name: chamfer
+    expr: 0.40 mm
+    unit: mm
+  interfaces:
+    mates_with:
+    - HE-005
+    - HE-007
+    pivot_bore_mm: 3.30
+    bearing_axle_bore_mm: 2.75
+    note: Native parametric rebuild saved in cad/parametric/optional/ (cleanly fuses accidental 0.018mm internal CAD slit from source STL)
 - id: HE-007
   name: Bowden knob (Tech2C original)
   category: original_printed
@@ -969,13 +2976,58 @@ parts:
   qty_redesigned: 0
   files:
     source: original/tech2c/stl/Bowden_Knob.stl
+    cad_sc: cad/parametric/optional/Bowden_Knob.sc
     datasheet: docs/parts/HE-007.md
-  geometry_type: mesh_only
+    design_spec: docs/design_specs/Bowden_Knob.md
+  geometry_type: parametric_sc
   status: legacy_superseded
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
-  interfaces: {}
+  parameters:
+  - name: origin_x
+    expr: 78.022125 mm
+    unit: mm
+  - name: origin_y
+    expr: 40.235565 mm
+    unit: mm
+  - name: knob_od
+    expr: 15.00 mm
+    unit: mm
+  - name: knob_h
+    expr: 6.00 mm
+    unit: mm
+  - name: chamfer
+    expr: 0.50 mm
+    unit: mm
+  - name: hub_od
+    expr: 9.50 mm
+    unit: mm
+  - name: total_h
+    expr: 9.00 mm
+    unit: mm
+  - name: flute_d
+    expr: 1.00 mm
+    unit: mm
+  - name: cbore_d
+    expr: 6.50 mm
+    unit: mm
+  - name: cbore_h
+    expr: 5.20 mm
+    unit: mm
+  - name: bore_d
+    expr: 3.30 mm
+    unit: mm
+  - name: nut_floor_z
+    expr: 6.60 mm
+    unit: mm
+  - name: nut_af
+    expr: 5.40 mm
+    unit: mm
+  interfaces:
+    mates_with:
+    - HE-005
+    fastener: M3 bolt + press-fit M3 hex nut (5.40mm AF trap)
+    note: Native parametric rebuild saved in cad/parametric/optional/ (set origin_x=0, origin_y=0 for centered export)
 - id: HE-008
   name: Spool axle clamp (Tech2C original)
   category: original_printed
@@ -983,14 +3035,71 @@ parts:
   qty_redesigned: 0
   files:
     source: original/tech2c/stl/Spool_Axle_Clamp.stl
+    cad_sc: cad/parametric/optional/Spool_Axle_Clamp.sc
     datasheet: docs/parts/HE-008.md
-  geometry_type: mesh_only
+    design_spec: docs/design_specs/Spool_Axle_Clamp.md
+  geometry_type: parametric_sc
   status: optional_not_installed
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream Tech2C (Thingiverse 1752766)
-  parameters: []
+  parameters:
+  - name: plate_w
+    expr: 20.00 mm
+    unit: mm
+  - name: plate_l
+    expr: 40.00 mm
+    unit: mm
+  - name: base_t
+    expr: 5.00 mm
+    unit: mm
+  - name: corner_r
+    expr: 3.00 mm
+    unit: mm
+  - name: bottom_chamfer
+    expr: 0.50 mm
+    unit: mm
+  - name: m5_pitch
+    expr: 29.00 mm
+    unit: mm
+  - name: m5_hole_d
+    expr: 5.30 mm
+    unit: mm
+  - name: axle_d
+    expr: 8.20 mm
+    unit: mm
+  - name: collar_r_out
+    expr: 9.00 mm
+    unit: mm
+  - name: axle_cz
+    expr: 9.00 mm
+    unit: mm
+  - name: split_w
+    expr: 2.00 mm
+    unit: mm
+  - name: jaw_t
+    expr: 3.00 mm
+    unit: mm
+  - name: clamp_pitch_x
+    expr: 10.00 mm
+    unit: mm
+  - name: clamp_bolt_z
+    expr: 15.50 mm
+    unit: mm
+  - name: clamp_bolt_d
+    expr: 3.00 mm
+    unit: mm
+  - name: pocket_w_x
+    expr: 6.00 mm
+    unit: mm
+  - name: pocket_z_floor
+    expr: 12.50 mm
+    unit: mm
   interfaces:
+    mates_with:
+    - FRM-2020
     bore_d_mm: 8.2
+    frame_mount: 2x M5 (5.30mm, 29.0mm pitch)
+    note: Native parametric rebuild saved in cad/parametric/optional/
 - id: EL-RAMPS-MNT
   name: RAMPS 1.4 / Arduino Mega mount (as-built pink)
   category: as_built_printed
@@ -998,17 +3107,85 @@ parts:
   qty_redesigned: 1
   files:
     source: original/community/RAMPS_mount.stl
-    cad_sc: cad/as_built/printed_parts/RAMPS_mount.sc
-  geometry_type: converted_mesh_sc
+    cad_sc: cad/parametric/RAMPS_mount.sc
+    converted_mesh_sc: cad/as_built/printed_parts/RAMPS_mount.sc
+    design_spec: docs/design_specs/RAMPS_mount.md
+  geometry_type: parametric_sc
   status: active
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream source
-  parameters: []
+  parameters:
+  - name: wall_t
+    expr: 5.00 mm
+    unit: mm
+  - name: wall_h
+    expr: 17.00 mm
+    unit: mm
+  - name: wall_x_out
+    expr: -9.00 mm
+    unit: mm
+  - name: wall_y_bot
+    expr: -111.00 mm
+    unit: mm
+  - name: wall_y_top
+    expr: 5.00 mm
+    unit: mm
+  - name: pcb_w
+    expr: 53.30 mm
+    unit: mm
+  - name: pad_h
+    expr: 5.00 mm
+    unit: mm
+  - name: pad_r
+    expr: 5.00 mm
+    unit: mm
+  - name: m3_hole_d
+    expr: 3.50 mm
+    unit: mm
+  - name: hole2_y
+    expr: -82.50 mm
+    unit: mm
+  - name: hole3_x
+    expr: 48.30 mm
+    unit: mm
+  - name: hole3_y
+    expr: -81.20 mm
+    unit: mm
+  - name: arm_t
+    expr: 5.00 mm
+    unit: mm
+  - name: arm1_y1
+    expr: -15.25 mm
+    unit: mm
+  - name: arm_pitch_y
+    expr: 57.00 mm
+    unit: mm
+  - name: arm_h
+    expr: 20.50 mm
+    unit: mm
+  - name: win_w
+    expr: 10.00 mm
+    unit: mm
+  - name: win_h
+    expr: 6.50 mm
+    unit: mm
+  - name: win_cz
+    expr: 10.00 mm
+    unit: mm
+  - name: bottom_chamfer
+    expr: 0.50 mm
+    unit: mm
+  - name: end_bevel
+    expr: 5.00 mm
+    unit: mm
+  - name: arm_gusset
+    expr: 1.50 mm
+    unit: mm
   interfaces:
     mates_with:
     - FRM-2020
     - HW-RAMPS14
-    frame_mount: 2x M3x10 (Ø3.5mm holes w/ counterbore) on rear-right column +Y face
+    frame_mount: 3x 10.0x6.5mm 2020 rail/zip-tie windows + twin 57.0mm-pitch snap-clip cross-arms; 3x M3 (Ø3.50mm) Arduino Mega PCB pads at (0,0), (0,-82.5), (48.3,-81.2)
     swappable_module: controller_board
 - id: EL-LCD-MNT
   name: RepRapDiscount LCD2004 mount bracket (as-built pink)
@@ -1017,17 +3194,81 @@ parts:
   qty_redesigned: 2
   files:
     source: original/community/RepRapDiscount_Smart_Controller_mount.stl
-    cad_sc: cad/as_built/printed_parts/RepRapDiscount_LCD_mount.sc
-  geometry_type: converted_mesh_sc
+    cad_sc: cad/parametric/RepRapDiscount_LCD_mount.sc
+    converted_mesh_sc: cad/as_built/printed_parts/RepRapDiscount_LCD_mount.sc
+    design_spec: docs/design_specs/RepRapDiscount_Smart_Controller_mount.md
+  geometry_type: parametric_sc
   status: active
-  confidence: STL
+  confidence: CAD
   licence: unknown — verify upstream source
-  parameters: []
+  parameters:
+  - name: tilt_deg
+    expr: '33.00'
+    unit: ''
+  - name: ext_size
+    expr: 20.00 mm
+    unit: mm
+  - name: bracket_t
+    expr: 10.00 mm
+    unit: mm
+  - name: spine_t
+    expr: 5.00 mm
+    unit: mm
+  - name: spine_top_y
+    expr: 60.00 mm
+    unit: mm
+  - name: clamp_wall_t
+    expr: 5.00 mm
+    unit: mm
+  - name: gusset_t
+    expr: 4.00 mm
+    unit: mm
+  - name: clip_u_shift
+    expr: -0.13164 mm
+    unit: mm
+  - name: boss_h
+    expr: 4.00 mm
+    unit: mm
+  - name: boss_w
+    expr: 8.00 mm
+    unit: mm
+  - name: hole1_y
+    expr: 6.25 mm
+    unit: mm
+  - name: hole2_y
+    expr: 56.00 mm
+    unit: mm
+  - name: m3_hole_d
+    expr: 3.50 mm
+    unit: mm
+  - name: m3_drill_past
+    expr: 1.00 mm
+    unit: mm
+  - name: nut_x_start
+    expr: 1.00 mm
+    unit: mm
+  - name: nut_t
+    expr: 2.50 mm
+    unit: mm
+  - name: nut_af
+    expr: 6.00 mm
+    unit: mm
+  - name: m5_slot_w
+    expr: 5.00 mm
+    unit: mm
+  - name: slot_floor_z
+    expr: 4.00 mm
+    unit: mm
+  - name: bottom_chamfer
+    expr: 0.50 mm
+    unit: mm
   interfaces:
     mates_with:
     - FRM-2020
     - HW-LCD2004
-    tilt_deg: 32.7
+    tilt_deg: 33.0
+    pcb_holes_mm: 2x M3 (Ø3.50mm, 49.75mm pitch) with 6.00mm AF hex nut drop-in traps
+    rail_mount: 2020 L-clip with dual 5.00mm open M5/wrench slots (Z=4..10mm)
     swappable_module: display
 - id: HW-NEMA17
   name: NEMA 17 stepper motor (40mm body)
